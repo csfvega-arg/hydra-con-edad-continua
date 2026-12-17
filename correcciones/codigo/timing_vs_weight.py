@@ -51,7 +51,7 @@ def crossing(R0, rho, ad):
 def job(args):
     case, ad = args
     rho = 20.0 if case == 'A' else 20.0 * 0.3 / (ad - 0.6)
-    M = Model(2.0, 1, 1, rho, ad=ad)
+    M = Model(2.0, 1, 1, rho, ad=ad)   # senior share reported at R0=2 (same for all a_dag in case B at any R0)
     share = rho * M.St / M.v
     Rc = thr(rho, ad)
     zc = crossing(Rc * 1.0002, rho, ad) if Rc else None
