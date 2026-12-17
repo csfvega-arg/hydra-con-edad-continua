@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{revblue}{rgb}{0,0,1}
+% text describing changes made in the manuscript (blue, as in the revised manuscript)
+\newcommand{\rev}[1]{{\color{revblue}#1}}
+% placeholders for the points that depend on the other members of the team (to be completed)
+\newcommand{\pending}[1]{{\color{red}\textbf{[PENDING: #1]}}}
+
+\newenvironment{comment}[1]
+  {\medskip\noindent\textbf{#1}\par\begin{quote}\itshape}
+  {\end{quote}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Response to the referees}\\[0.6em]
+{\large Manuscript: \emph{Non-local vital rate dynamics in a three-stage population}}\\[0.4em]
+Rodrigo Moreno and Constanza S\'anchez de la Vega
+\end{center}
+
+\bigskip
+
+We thank both referees for their careful reading of the manuscript and for their constructive comments, which have helped us to improve it. Below we reply point by point to each comment. The referee comments are reproduced in italics. In the revised manuscript every new or modified piece of text is typeset in \rev{blue}; in this letter, the text describing changes made in the manuscript is also in \rev{blue}. Section, equation, theorem and reference numbers refer to the revised manuscript, unless stated otherwise.
+
+\bigskip
+\hrule
+\section*{Referee 1}
+
+\begin{comment}{R1.0 \quad General comment}
+The organization of the paper, the way the results are prioritized, and the conflation of technical points with the expected outcomes make reading it rather unpleasant.
+
+A clearer and more concise presentation, one that highlights the results and organizes the supporting evidence in a logical manner, would improve this work.
+\end{comment}
+
+\textbf{Response:} We agree that the presentation can be made clearer and more concise. We have followed the referee's concrete suggestions: the Abstract has been shortened and freed of formulas (see R1.1--R1.3 below). In the Introduction, a new paragraph separates what follows from the weighted feedback alone from what depends on the age distribution within each stage (see R2.1). The suggestions on the organization of Sections~2--5 are addressed in R1.4--R1.7. \pending{matem\'atico/programador: description of the reorganization of Sections 2--5 once their changes are complete}
+
+\textbf{Changes in the manuscript:} \rev{Abstract (rewritten); Section~1 (items (ii)--(iii) and two new paragraphs before the outline of the paper).} \pending{matem\'atico/programador: reorganization of Sections 2--5, see R1.4--R1.7}
+
+\bigskip
+\subsection*{Abstract}
+
+\begin{comment}{R1.1 \quad Formulas in the Abstract}
+AVOID $K=\alpha J+\beta A+\rho S$, $K^*=\dots$ or mathematical terms (you have defined in the paper).
+\end{comment}
+
+\textbf{Response:} Done. The Abstract no longer contains any formula or symbol defined in the paper: the size $K$, its equilibrium value $K^*$, the weights $\alpha,\beta,\rho$, the thresholds $\rho_c$ and $R_0^c$ and the parameters $\mu_1,a_1$ have been replaced by verbal descriptions (``a weighted measure of population size'', ``the senior weight'', ``a weighted mean of the juvenile and adult weights'', ``the equilibrium size'').
+
+\textbf{Changes in the manuscript:} \rev{Abstract rewritten without formulas.}
+
+\begin{comment}{R1.2 \quad Use of $R_0$}
+$R_0$ can be keeped only if it clearly understandable in the context.
+\end{comment}
+
+\textbf{Response:} We have removed the symbol and written ``the net reproduction number'' in words, which is understandable without further definition in the Abstract. (The symbol $R_0$ is of course defined and used in the body of the paper.)
+
+\textbf{Changes in the manuscript:} \rev{Abstract: ``net reproduction number'' and ``reproduction numbers'' instead of $R_0$.}
+
+\begin{comment}{R1.3 \quad Length of the Abstract}
+The abstract seems too long; it could be more concise.
+\end{comment}
+
+\textbf{Response:} We have shortened the Abstract from 278 to about 225 words, keeping only the main results: existence and size of the equilibrium, the loss of stability (stated with the qualification requested by Referee~2, see R2.3), the Hydra criterion and its scope (see R2.4), and the contrast with juvenile and adult mortality. We deleted the statements on the invariance of the characteristic equation under a rescaling of the weights, on the monotonicity of the stability threshold with respect to the weights and senior mortality, on the closed form of the equilibrium, and on the weak Hydra effect in adult mortality at larger reproduction numbers; these results remain in the body of the paper and in the Conclusions.
+
+\textbf{Changes in the manuscript:} \rev{Abstract rewritten and shortened.}
+
+\bigskip
+\subsection*{Suggestions for the structure of the paper}
+
+\begin{comment}{R1.4 \quad Section 2, Model formulation}
+Let \dots\ Master Equations. Assumptions: $\mu\in C^1(\mathbb R_+,L^1_{loc}([0,a_+[,\mathbb R_+))$, $b\in C^1(\mathbb R_+,L^\infty_{loc}([0,a_+[,\mathbb R_+))$. Prop: Under Assumptions, there exists an unique solution to Master.
+\end{comment}
+
+\textbf{Response:} \pending{matem\'atico}
+
+\textbf{Changes in the manuscript:} \pending{matem\'atico}
+
+\begin{comment}{R1.5 \quad Section 3, Equilibrium: existence and uniqueness}
+Assumptions 1: $\partial_x\mu>0$, $\partial_x b<0$ and $\lim_{x\to\infty}b(a,x)=0$, $\lim_{x\to\infty}\mu(a,x)=\infty$ (or other formulation). Th: Under Assumption 1 there exists an unique equilibrium to Master equation $(p^*,K^*,B^*)$ satisfying Master Equilibrium Equations. [Proof] --> few words to explain that in the next section you'll study the stability (local\dots)
+\end{comment}
+
+\textbf{Response:} \pending{matem\'atico}
+
+\textbf{Changes in the manuscript:} \pending{matem\'atico}
+
+\begin{comment}{R1.6 \quad Section 4, Equilibrium: stability analysis}
+Let $(p,K,b)=(p^*,K^*,B^*)+(u,k,\eta)$, at first order we have $\mu(a,K)=\mu(a,K^*)+\partial_x\mu(a,K^*)k$ => so, the assumptions that $\mu(a,K)=\mu_0+\mu_1(a)x$ is useless (you have developped at the first order, you have it directly). $b(a,K)=b(a,K^*)+\partial_x b(a,K^*)k$ => so, the assumptions that $\phi=\exp(-x)$ is only that $\partial_x b(a,K^*)=-b(a,K^*)$, no? Master First Order Equation. Th: We let $A_{00}\dots$ Then $u(t,a)=U(a)e^{\lambda t}$ is a solution to Master First Order Equation iff $\lambda$ is a root of $\Delta(\lambda)=\dots$ and $p^*$ is locally asymptotically stable if all roots $\mathrm{Re}<0$ and unstable if there exists $\mathrm{Re}(\lambda)>0$. [few words to explain the main line of the proof -> you develop it at the end of the section]. Corollary: Since $\rho\mapsto C\rho$ does not change roots of $\Delta(\lambda)$ stability of $p^*$ is unchanged. [proof of corollary is quite direct, you can give few words to explain it]. [proof of th]: here you can develop the proof. --> few words to explain that in the next section you'll study the stability numerically since you cannot have any analytic result.
+\end{comment}
+
+\textbf{Response:} \pending{matem\'atico}
+
+\textbf{Changes in the manuscript:} \pending{matem\'atico}
+
+\begin{comment}{R1.7 \quad Section 5, Numerical stability analysis}
+You can put here the Proposition 4.1 since you use it intensely in this section\dots
+\end{comment}
+
+\textbf{Response:} \pending{matem\'atico/programador}
+
+\textbf{Changes in the manuscript:} \pending{matem\'atico/programador}
+
+\bigskip
+\hrule
+\section*{Referee 2}
+
+\begin{comment}{R2.1 \quad Major comment 1}
+The Introduction should explain what the continuous age structure in Equation (2.2) adds to the three-stage compartmental model already discussed by the authors. Which conclusions about the Hydra effect follow from the weighted feedback alone, and which dynamical conclusions depend on retaining the distribution of ages within each stage? The authors should also discuss how kinetic models represent age-dependent birth and death and connect individual heterogeneity to aggregate dynamics. The following papers address these questions: C.~D. Greenman and T. Chou, Kinetic theory of age-structured stochastic birth-death processes, Physical Review E (2016); M. Menale and E. Venturino, A kinetic theory approach to modeling prey--predator ecosystems with expertise levels: analysis, simulations and stability considerations, Computational and Applied Mathematics (2024); A. Bondesan, M. Menale, G. Toscani, and M. Zanella, Lotka--Volterra-type kinetic equations for interacting species, Nonlinearity (2025). The authors should relate these approaches to the aggregate quantities defined in Equation (2.7) and clarify what their choice of age structure captures.
+\end{comment}
+
+\textbf{Response:} We thank the referee for this suggestion. We have added two paragraphs at the end of the Introduction (before the outline of the paper).
+
+The first paragraph states what the continuous age structure adds to the compartmental three-stage model of Sierra et al. The equilibrium results (Section~3) and the Hydra criterion (Section~6) depend on the age distribution only through the equilibrium size $K^*$ and the expected times $\widetilde J$, $\widetilde A$, $\widetilde S$ spent in each stage per birth, Eq.~(3.4); they follow from the weighted feedback and these three numbers, and are in this sense of a compartmental nature. The dynamical conclusions (the characteristic equation, the oscillatory loss of stability, the periods and the thresholds of Section~5) depend instead on retaining the distribution of ages within each stage: the characteristic equation is built from Laplace transforms of age-dependent kernels, i.e.\ from distributed delays determined by the stage durations and by the age-dependent mortality of the senior stage, whereas in a compartmental ODE model the time spent in each stage is exponentially distributed.
+
+The second paragraph discusses kinetic models and cites the three papers suggested. We describe each of them only according to what is stated in its abstract: Greenman and Chou derive a hierarchy of kinetic equations for interacting age-structured populations with stochastic birth and death and compare its solutions with mean-field results; Menale and Venturino describe a prey--predator ecosystem in which individuals are characterized by an expertise level (a discrete ``activity'' variable), which leads to ordinary differential equations for four populations; Bondesan et al.\ start from binary interaction rules and obtain, under a suitable scaling, Fokker--Planck-type equations whose mean values follow a Lotka--Volterra system. We then relate them to the aggregate quantities of Eq.~(2.7) (the size $K$) and Eq.~(2.1) (the stage densities $J,A,S$): in our model they are weighted moments of the age density $p(a,t)$, so that the connection between individuals and aggregates is deterministic and the heterogeneity captured by our choice of structure is that due to age, and to the stage to which each age belongs; it does not include demographic stochasticity or individual-level variables other than age.
+
+\textbf{Changes in the manuscript:} \rev{Section~1: two new paragraphs before ``The paper is organized as follows''; three new references (Greenman and Chou 2016, Menale and Venturino 2024, Bondesan et al.\ 2025) added to the bibliography, with volume, article number and DOI checked against the publishers' and indexing records.}
+
+\bigskip
+\begin{comment}{R2.2 \quad Major comment 2}
+The use of the argument principle for the characteristic equation (4.5) is appropriate. The numerical procedure in Section 5.1 requires further justification before the root counts can be described as certified. The authors should explain how they control the frequency truncation and the change in argument between sampled points. They should also account for roots close to the imaginary axis when the contour is shifted into the right half-plane. If these controls are unavailable, the stability boundaries should be presented as numerical estimates and the limitations of the procedure should be stated.
+\end{comment}
+
+\textbf{Response:} We have removed the word ``certified'' from the Abstract, from item (ii) of the Introduction and from the Conclusions, where the root count is now described as ``a count based on the argument principle''. \pending{programador: description of the justification (frequency truncation, change of argument between samples, roots close to the imaginary axis) or of the limitations in Section 5.1, and final wording on ``certified''}
+
+\textbf{Changes in the manuscript:} \rev{Abstract, Section~1 item (ii) and Section~7: ``certified by the argument principle'' replaced by ``based on the argument principle''.} \pending{programador: Section 5.1}
+
+\bigskip
+\begin{comment}{R2.3 \quad Major comment 3}
+The simulations in Figure 4 are consistent with a supercritical Hopf bifurcation. This interpretation should be qualified throughout the manuscript unless the authors verify the conditions that determine the type of bifurcation. A grid refinement check of the cycle amplitudes close to the critical point would strengthen the numerical evidence. The explanation based on the timing of senior feedback also deserves closer examination. Changing the duration of the senior stage changes both the timing and its weighted equilibrium contribution. One informative comparison would vary the duration while adjusting the senior weight to keep that contribution fixed.
+\end{comment}
+
+\textbf{Response:} We agree. We have not verified the conditions that determine the type of the bifurcation, and the manuscript now says so: in the Abstract, in item (ii) of the Introduction and in the Conclusions the Hopf bifurcation is described as ``consistent with a supercritical one'' according to the simulations, and the Conclusions state explicitly that the conditions determining its type have not been verified. A rigorous verification is listed among the future research perspectives (see R2.5). \pending{programador: qualification in Section 5.3, grid-refinement check of the cycle amplitudes and the comparison varying the senior-stage duration at fixed weighted contribution (or the reasons why they are not included)}
+
+\textbf{Changes in the manuscript:} \rev{Abstract; Section~1 item (ii); Section~7 (second paragraph and perspectives).} \pending{programador: Sections 5.2--5.3}
+
+\bigskip
+\begin{comment}{R2.4 \quad Major comment 4}
+The scope of the Hydra criterion in Equation (6.3) should be clarified. The criterion has the same form throughout the class of feedback functions considered, but its threshold depends on the juvenile and adult equilibrium occupancies and can therefore change with the feedback functions. The authors should revise the Conclusions accordingly. The Abstract should also specify that the strict increase in juvenile density, adult density, and birth rate requires a positive senior weight, as stated in Theorem 6.1.
+\end{comment}
+
+\textbf{Response:} We thank the referee for this precise observation. The Abstract now states that the criterion has the same form for the whole class of monotone feedback functions but that its threshold depends on the expected times spent as a juvenile and as an adult at equilibrium, and hence on the feedback functions; and that the strict increase of juvenile density, adult density and birth rate with senior mortality holds if the senior weight is positive. The same clarification has been made in item (iii) of the Introduction and in the Conclusions, where we removed the statement that the criterion holds ``independently of the form of the feedback functions'' and added that the threshold $\rho_c$ depends on $\widetilde J$ and $\widetilde A$, which depend on the feedback functions through $K^*$. \pending{matem\'atico: corresponding clarification in Section 6 (Theorem 6.1 and Corollary 6.2)}
+
+\textbf{Changes in the manuscript:} \rev{Abstract; Section~1 item (iii); Section~7 (third paragraph).} \pending{matem\'atico: Section 6}
+
+\bigskip
+\begin{comment}{R2.5 \quad Minor comment 1}
+Which are the main future research perspectives?
+\end{comment}
+
+\textbf{Response:} We have turned the last paragraph of the Conclusions into an explicit answer. The main perspectives are those that the analysis leaves open: (a) a rigorous verification of the type of the Hopf bifurcation, through the nondegeneracy conditions of the bifurcation theory for age-structured models; (b) a mechanistic explanation of the period of the oscillations and of the destabilizing mechanism as functions of the stage durations $a_1$, $a_2$ and $a^\dagger$; and (c) the study of optimal control problems with age-specific harvesting as the control variable. No new directions have been added to those already mentioned in the manuscript. \pending{programador/coordinador: adjust (a) and (b) if the new analyses of Section 5 change what remains open}
+
+\textbf{Changes in the manuscript:} \rev{Section~7, last paragraph.}
+
+\bigskip
+\begin{comment}{R2.6 \quad Misprints and typos}
+Finally, I suggest that the authors revise the manuscript for misprints and typos.
+\end{comment}
+
+\textbf{Response:} We have proofread the manuscript. The corrections made so far are the following (all are marked in blue). In the bibliography, we completed the data of three existing entries (issue number of the paper by Ainseba, Ani\c{t}a and Langlais; supplement number of the paper by Veprauskas and Cushing; the complete list of authors of the paper by Sierra et al., which was abbreviated with ``et al.''). \pending{escritor (phase 2): list of remaining misprints corrected in Sections 2--6}
+
+\textbf{Changes in the manuscript:} \rev{Bibliography (three entries completed).} \pending{escritor (phase 2)}
+
+\end{document}

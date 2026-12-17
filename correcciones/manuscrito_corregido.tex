@@ -66,7 +66,7 @@
 \corraddr{Email: RMoreno@austral.edu.ar.}
 
 \begin{abstract}
-We analyze a nonlinear age-structured model of Gurtin--MacCamy type for a population divided into juveniles, adults and post-reproductive seniors, in which juvenile mortality and adult fertility are regulated by a single non-local size $K=\alpha J+\beta A+\rho S$. Because density-dependent mortality acts on juveniles only, a non-trivial equilibrium exists if and only if the net reproduction number $R_0$ exceeds one, and its size $K^*$ depends neither on the weights nor on the senior life history; for the exponential feedback considered here, $K^*=\ln R_0/(1+\mu_1a_1)$ and every equilibrium quantity is explicit. We derive the characteristic equation of the linearization, show that it is invariant under a common rescaling of the weights, count its unstable roots with the argument principle and validate them against direct simulations of the partial differential equation. Stability is lost through a pair of complex roots, in a Hopf bifurcation that the simulations indicate to be supercritical; the critical value of $R_0$ decreases with the relative senior weight, increases with the relative juvenile weight and depends non-monotonically on senior mortality. Since $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. Consequently, for any monotone feedback functions, the total population increases with senior mortality (Hydra effect) if and only if $\rho$ exceeds a weighted mean $\rho_c$ of $\alpha$ and $\beta$ that does not depend on senior mortality, whereas juvenile density, adult density and the birth rate increase with senior mortality for every choice of weights. Juvenile and adult mortality carry an additional, strictly negative reproductive term; hence, near the persistence threshold the Hydra effect is exclusive to the senior stage, while for larger $R_0$ adult mortality can also produce a weak Hydra effect at stable equilibria.
+\rev{We analyze a nonlinear age-structured model of Gurtin--MacCamy type for a population of juveniles, adults and post-reproductive seniors, in which juvenile mortality and adult fertility are regulated by a weighted measure of population size. A non-trivial equilibrium exists if and only if the net reproduction number exceeds one, and its size depends neither on the weights nor on the senior life history. We derive the characteristic equation of the linearization, count its unstable roots with a procedure based on the argument principle and compare the results with direct simulations of the partial differential equation: stability is lost through an oscillatory (Hopf) bifurcation that, according to the simulations, is consistent with a supercritical one. Since the equilibrium size is fixed, the total population increases with senior mortality (Hydra effect) if and only if the senior weight exceeds a weighted mean of the juvenile and adult weights. This criterion has the same form for the whole class of monotone feedback functions, but its threshold depends on the expected times spent as a juvenile and as an adult at equilibrium, and hence on the feedback functions. If the senior weight is positive, juvenile density, adult density and the birth rate increase strictly with senior mortality. Juvenile and adult mortality carry an additional negative reproductive effect, so that near the persistence threshold the Hydra effect is exclusive to the senior stage.}
 \end{abstract}
 
 \keywords{age-structured population; non-local density dependence; Gurtin--MacCamy model; characteristic equation; Hopf bifurcation; Hydra effect; stage-specific overcompensation; post-reproductive stage}
@@ -86,10 +86,16 @@ In parallel, the theory of age-structured population dynamics based on partial d
 In this paper we study a population divided into juveniles, adults and seniors, in which a single size, given by a weighted sum of the three stages, increases juvenile mortality and decreases adult fertility. The model can be rewritten as a delay integro-differential equation, but we work directly with the PDE formulation, following the approach of~\cite{IannelliMilner2017} for the two-stage model. Our contributions are the following.
 \begin{enumerate}
 \item[(i)] The non-trivial equilibrium exists if and only if $R_0>1$ and is given in closed form. Its size $K^*$ does not depend on the weights or on the senior life history, for any monotone feedback functions.
-\item[(ii)] We derive the characteristic equation, prove that it is invariant under a common rescaling of the weights, and map the stability boundary with a root count certified by the argument principle. The roots are validated against direct simulations of the PDE, which also show that the oscillatory loss of stability is a supercritical Hopf bifurcation.
-\item[(iii)] Since $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. This yields a necessary and sufficient condition for a Hydra effect in senior mortality that holds for any monotone feedback functions, and shows that juvenile density, adult density and the birth rate always increase with senior mortality.
+\item[(ii)] We derive the characteristic equation, prove that it is invariant under a common rescaling of the weights, and map the stability boundary with a root count \rev{based on the argument principle}. The roots are validated against direct simulations of the PDE, which \rev{are consistent with a supercritical Hopf bifurcation at the oscillatory loss of stability}.
+\item[(iii)] Since $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. This yields a necessary and sufficient condition for a Hydra effect in senior mortality \rev{that has the same form for any monotone feedback functions (its threshold depends on the expected times spent as a juvenile and as an adult at equilibrium, and therefore on the feedback functions)}, and shows that juvenile density, adult density and the birth rate \rev{increase strictly with senior mortality whenever the senior weight is positive}.
 \item[(iv)] Comparing with juvenile and adult mortality, we separate a reproductive effect, which only these mortalities carry, from a compositional effect shared by all stages, and we quantify when each stage can produce a Hydra effect.
 \end{enumerate}
+
+{\color{blue}
+A natural question is what the continuous age structure of~\eqref{eq:model} adds to the three-stage compartmental model of~\cite{Sierra2025}. The equilibrium results of Section~\ref{sec:equilibrium} and the Hydra criterion of Section~\ref{sec:hydra} depend on the age distribution only through the equilibrium size $K^*$ and the expected times $\Jt$, $\At$, $\St$ spent in each stage per birth, defined in~\eqref{eq:occ}; they follow from the weighted feedback and these three numbers, and in this sense they are of a compartmental nature. The dynamical conclusions, on the other hand, depend on retaining the distribution of ages within each stage. The characteristic equation~\eqref{eq:char} is built from Laplace transforms of age-dependent kernels, that is, from distributed delays determined by the stage durations $a_1$, $a_2-a_1$ and $\adag-a_2$ and by the age-dependent mortality $\mu_s/(\adag-a)$ of the senior stage; the oscillatory loss of stability, the periods and the thresholds of Section~\ref{sec:numerics} depend on these ingredients, whereas in a compartmental ODE model the time spent in each stage is exponentially distributed.
+
+Kinetic models offer a complementary way of representing age-dependent birth and death and of connecting individual heterogeneity with aggregate dynamics: the population is described by a distribution over an individual-level variable, and the aggregate quantities are moments of that distribution. Greenman and Chou~\cite{GreenmanChou2016} derive, for interacting populations structured by age and undergoing stochastic birth and death, a hierarchy of kinetic equations, and compare its solutions with mean-field results. Menale and Venturino~\cite{MenaleVenturino2024} describe a prey--predator ecosystem in which the expertise of individuals is represented by a discrete ``activity'' variable, which leads to a system of ordinary differential equations for four populations. Bondesan et al.~\cite{Bondesan2025} start from binary interaction rules between individuals and obtain, under a suitable scaling, Fokker--Planck-type equations whose mean values follow a Lotka--Volterra system. In the present model the connection between individuals and aggregates is deterministic: the individual variable is age, the vital rates depend on age, and the aggregate quantities are the stage densities $J$, $A$, $S$ in~\eqref{eq:stages} and the size $K$ in~\eqref{eq:size}, which are weighted moments of the age density $p(a,t)$. The choice of age structure therefore captures the heterogeneity among individuals that is due to age, and to the stage to which each age belongs; it does not include demographic stochasticity or individual-level variables other than age, which some of the kinetic approaches above incorporate.
+}
 
 The paper is organized as follows. Section~\ref{sec:model} formulates the model. Section~\ref{sec:equilibrium} obtains the equilibrium. Section~\ref{sec:linear} derives the characteristic equation and its main properties. Section~\ref{sec:numerics} maps the stability boundary and validates it against simulations of the PDE. Section~\ref{sec:hydra} analyzes the sensitivity of the equilibrium to stage-specific mortality and the Hydra effect. Section~\ref{sec:conclusions} concludes. The closed forms of the Laplace transforms are derived in the Appendix.
 
@@ -568,11 +574,11 @@ The stage dependence reported in~\cite{Sierra2025} is therefore reproduced by th
 
 We have analyzed a non-local, age-structured population model with three stages (juveniles, adults and seniors) of Gurtin--MacCamy type, in which fertility and juvenile mortality depend on a size $K(t)$ defined as a weighted sum of the stage densities. Because density-dependent mortality acts on juveniles only, the equilibrium size is fixed by the condition $R(K^*)=1$: it exists if and only if $R_0>1$, it depends neither on the weights nor on the senior life history, and all equilibrium quantities are explicit.
 
-By linearizing the system we derived a characteristic equation that is invariant under a common rescaling of the weights. We computed its roots with a count certified by the argument principle and validated them against direct simulations of the PDE. For the life history considered, a larger relative senior weight is destabilizing and a larger relative juvenile weight is stabilizing; stability is lost through an oscillatory crossing that the simulations identify as a supercritical Hopf bifurcation, with large-amplitude cycles close to the threshold. The threshold depends non-monotonically on senior mortality, and the type of the destabilizing mode changes with the length of the senior stage, so the mechanism behind the oscillations deserves further study.
+By linearizing the system we derived a characteristic equation that is invariant under a common rescaling of the weights. We computed its roots with a count \rev{based on the argument principle} and validated them against direct simulations of the PDE. For the life history considered, a larger relative senior weight is destabilizing and a larger relative juvenile weight is stabilizing; stability is lost through an oscillatory crossing \rev{whose nature is consistent, according to the simulations, with a supercritical Hopf bifurcation (the conditions that determine the type of the bifurcation have not been verified)}, with large-amplitude cycles close to the threshold. The threshold depends non-monotonically on senior mortality, and the type of the destabilizing mode changes with the length of the senior stage, so the mechanism behind the oscillations deserves further study.
 
-The most ecologically relevant result is the characterization of the Hydra effect. Because $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. An increase of senior mortality raises the total population if and only if the senior weight $\rho$ exceeds a weighted mean $\rho_c$ of the juvenile and adult weights, independently of senior mortality itself and of the form of the feedback functions; juvenile density, adult density and the birth rate increase for every choice of weights. Comparing with juvenile and adult mortality, we separated a reproductive effect, which only these mortalities carry and which dominates near the persistence threshold, from a compositional effect shared by all stages. Close to $R_0=1$ the Hydra effect is exclusive to the senior stage, while for larger reproduction numbers adult mortality can also produce a weak Hydra effect at stable equilibria. The emergence of compensatory population growth thus depends on how differently the age classes consume resources and on how far the population is from its persistence threshold.
+The most ecologically relevant result is the characterization of the Hydra effect. Because $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. An increase of senior mortality raises the total population if and only if the senior weight $\rho$ exceeds a weighted mean $\rho_c$ of the juvenile and adult weights, independently of senior mortality itself; \rev{this criterion has the same form for the whole class of feedback functions considered, but its threshold $\rho_c$ depends on the expected times $\Jt$ and $\At$ spent as a juvenile and as an adult at equilibrium, which in turn depend on the feedback functions through $K^*$. When the senior weight is positive}, juvenile density, adult density and the birth rate increase \rev{strictly} for every choice of \rev{the other} weights. Comparing with juvenile and adult mortality, we separated a reproductive effect, which only these mortalities carry and which dominates near the persistence threshold, from a compositional effect shared by all stages. Close to $R_0=1$ the Hydra effect is exclusive to the senior stage, while for larger reproduction numbers adult mortality can also produce a weak Hydra effect at stable equilibria. The emergence of compensatory population growth thus depends on how differently the age classes consume resources and on how far the population is from its persistence threshold.
 
-These results suggest that uncalibrated interventions targeting the senior class could have counter-productive effects on population size. A natural continuation is the study of optimal control problems~\cite{FisterLenhart2004,Fu2014,Ainseba2003,Anita2000,Anita2009}, in which age-specific harvesting is the control variable: applying Pontryagin's maximum principle to this non-local system could reveal non-intuitive management strategies and the conditions under which targeted culling benefits long-term persistence.
+These results suggest that uncalibrated interventions targeting the senior class could have counter-productive effects on population size. \rev{The main perspectives for future research are those that this analysis leaves open: (a) a rigorous verification of the type of the Hopf bifurcation, through the nondegeneracy conditions of the bifurcation theory for age-structured models~\cite{MagalRuan2009}; (b) a mechanistic explanation of the period of the oscillations and of the destabilizing mechanism as functions of the stage durations $a_1$, $a_2$ and $\adag$; and (c) the study of optimal control problems~\cite{FisterLenhart2004,Fu2014,Ainseba2003,Anita2000,Anita2009}}, in which age-specific harvesting is the control variable: applying Pontryagin's maximum principle to this non-local system could reveal non-intuitive management strategies and the conditions under which targeted culling benefits long-term persistence.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %          AI TOOLS, USE AND LOCATION
@@ -647,7 +653,7 @@ The authors declare there is no conflict of interest.
 \bibitem{VeprauskasCushing2017}
 \newblock A. Veprauskas, J. M. Cushing,
 \newblock A juvenile--adult population model: climate change, cannibalism, reproductive synchrony, and strong Allee effects,
-\newblock \emph{J. Biol. Dyn.}, \textbf{11} (2017), 1--24.
+\newblock \emph{J. Biol. Dyn.}, \textbf{11} (2017), \rev{Suppl.~1,} 1--24.
 \doilink{https://doi.org/10.1080/17513758.2015.1131853}
 
 \bibitem{deRoos2018}
@@ -657,7 +663,7 @@ The authors declare there is no conflict of interest.
 \doilink{https://doi.org/10.1007/s12080-018-0374-3}
 
 \bibitem{Sierra2025}
-\newblock C. Sierra, J. Maxwell, N. Flaibani, C. S\'anchez de la Vega, A. C. Ventura, N. J. Lavagnino, et al.,
+\newblock C. Sierra, J. Maxwell, N. Flaibani, C. S\'anchez de la Vega, A. C. Ventura, N. J. Lavagnino, \rev{M. Blaustein,}
 \newblock Coevolution of cooperative lifestyles and reduced cancer prevalence in mammals,
 \newblock \emph{Sci. Adv.}, \textbf{11} (2025), eadw0685.
 \doilink{https://doi.org/10.1126/sciadv.adw0685}
@@ -716,6 +722,24 @@ The authors declare there is no conflict of interest.
 \newblock \emph{J. Anim. Ecol.}, \textbf{43} (1974), 747--770.
 \doilink{https://doi.org/10.2307/3535}
 
+\bibitem{GreenmanChou2016}
+\newblock \rev{C. D. Greenman, T. Chou,}
+\newblock \rev{Kinetic theory of age-structured stochastic birth-death processes,}
+\newblock \rev{\emph{Phys. Rev. E}, \textbf{93} (2016), 012112.}
+\doilink{https://doi.org/10.1103/PhysRevE.93.012112}
+
+\bibitem{MenaleVenturino2024}
+\newblock \rev{M. Menale, E. Venturino,}
+\newblock \rev{A kinetic theory approach to modeling prey--predator ecosystems with expertise levels: analysis, simulations and stability considerations,}
+\newblock \rev{\emph{Comput. Appl. Math.}, \textbf{43} (2024), Paper No. 216.}
+\doilink{https://doi.org/10.1007/s40314-024-02726-2}
+
+\bibitem{Bondesan2025}
+\newblock \rev{A. Bondesan, M. Menale, G. Toscani, M. Zanella,}
+\newblock \rev{Lotka--Volterra-type kinetic equations for interacting species,}
+\newblock \rev{\emph{Nonlinearity}, \textbf{38} (2025), 075026.}
+\doilink{https://doi.org/10.1088/1361-6544/addfa1}
+
 \bibitem{Virtanen2020}
 \newblock P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, D. Cournapeau, et al.,
 \newblock SciPy 1.0: fundamental algorithms for scientific computing in Python,
@@ -766,7 +790,7 @@ The authors declare there is no conflict of interest.
 \bibitem{Ainseba2003}
 \newblock B. Ainseba, S. Ani\c{t}a, M. Langlais,
 \newblock Optimal control for a nonlinear age-structured population dynamics model,
-\newblock \emph{Electron. J. Differ. Equ.}, \textbf{2003} (2003), 1--9.
+\newblock \emph{Electron. J. Differ. Equ.}, \textbf{2003} (2003), \rev{No.~28,} 1--9.
 
 \bibitem{Anita2000}
 \newblock S. Ani\c{t}a,

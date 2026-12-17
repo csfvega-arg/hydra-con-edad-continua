@@ -1,0 +1,15 @@
+N= 900 R0=5.05 amp=0.5227 (prev window 0.5227)  B/B* in [0.759, 1.282]
+N= 900 R0=5.10 amp=0.6699 (prev window 0.6699)  B/B* in [0.698, 1.368]
+N= 900 R0=5.25 amp=0.9794 (prev window 0.9794)  B/B* in [0.581, 1.561]
+N= 900 R0=5.50 amp=1.3259 (prev window 1.3259)  B/B* in [0.466, 1.792]
+N=900: c (exact Rc, 5.1-5.5)=1.918, c (exact Rc, all)=1.938; free fit Rc_N=4.9640, c=1.815
+N=1800 R0=5.05 amp=0.4818 (prev window 0.4818)  B/B* in [0.776, 1.258]
+N=1800 R0=5.10 amp=0.6385 (prev window 0.6385)  B/B* in [0.711, 1.350]
+N=1800 R0=5.25 amp=0.9582 (prev window 0.9582)  B/B* in [0.589, 1.547]
+N=1800 R0=5.50 amp=1.3103 (prev window 1.3103)  B/B* in [0.471, 1.781]
+N=1800: c (exact Rc, 5.1-5.5)=1.881, c (exact Rc, all)=1.893; free fit Rc_N=4.9764, c=1.815
+N=3600 R0=5.05 amp=0.4599 (prev window 0.4599)  B/B* in [0.786, 1.246]
+N=3600 R0=5.10 amp=0.6222 (prev window 0.6222)  B/B* in [0.718, 1.340]
+N=3600 R0=5.25 amp=0.9473 (prev window 0.9473)  B/B* in [0.593, 1.540]
+N=3600 R0=5.50 amp=1.3024 (prev window 1.3024)  B/B* in [0.473, 1.776]
+N=3600: c (exact Rc, 5.1-5.5)=1.862, c (exact Rc, all)=1.869; free fit Rc_N=4.9827, c=1.815
