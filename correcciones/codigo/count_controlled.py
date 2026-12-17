@@ -1,40 +1,33 @@
 """Root count of the characteristic equation (4.5) with explicit error control
 (Referee 2, Major 2).  Replaces count_rhp of model.py in the revised computations.
 
-Notation: Delta(lambda) as in model.py (closed forms of Section 4); the contour is the line
-Re(lambda)=eps (eps=1e-7 as in the submitted version) closed by a large half-circle.
+Delta(lambda) is evaluated with the closed forms of Section 4 (model.py).  The bounds and the
+sampling criterion are those of the Appendix of the revised manuscript ("Bounds used in the
+root count"): eq:tailbound (Phi), eq:lipbound (L), eq:sampling, eq:count.
 
-Three controls:
- 1. Frequency truncation (tail bound).  For Re(lambda)>=0 and |lambda|>=r,
-        |Delta(lambda)-1| <= C(r)   (explicit, decreasing in r; function tail_bound),
-    obtained by integrating by parts each transform (|L[f](lambda)| <= (|f(0+)|+TV(f))/|lambda|
-    for Re(lambda)>=0) and using |lambda+m|,|lambda+mu_a|>=|lambda|.  We take W with C(W)<=1/2;
-    then Re(Delta)>1/2 on the line for |omega|>=W and on the half-circle, so these parts of the
-    contour contribute exactly the principal value of the argument (no hidden turns).
- 2. Change of argument between samples (Lipschitz bound).  For Re(lambda)>=0,
-        |Delta'(lambda)| <= L,
-    L = n00'(1+n11) + (1+n00) n11' + n10'(B*+n01) + n10 n01',  n_ij = int|k_ij|, n_ij' = int a|k_ij|
-    (function lipschitz_bound; the kernels k_ij are those of (4.4), the lambda-dependence of
-    G(a,lambda) being bounded by mu1*min(a,a1) and mu1*int_0^min(a,a1)(a-s)ds).
-    Consecutive samples omega_k < omega_{k+1} on [0,W] are accepted only if
-        L (omega_{k+1}-omega_k) + 2 delta_eval <= theta |Delta(eps+i omega_k)|,  theta=1/2,
-    so Delta stays in the disc of radius theta|Delta_k| around Delta_k, which excludes 0:
-    the increment of arg Delta on that interval is the principal value of arg(Delta_{k+1}/Delta_k),
-    and |Delta| >= (1-theta)|Delta_k| - delta_eval on the interval.  delta_eval is an a-posteriori
-    estimate of the evaluation error (10 x the change of Delta when the Gauss-Legendre order of
-    I_S is doubled).
- 3. Roots near the imaginary axis.  With m_low = min over the contour of the lower bound of |Delta|,
-    if m_low > L*eps there is no root with 0 <= Re(lambda) <= eps (a root lambda_0 there would give
-    |Delta(eps+i Im lambda_0)| <= L*eps).  Then the count equals the number of roots with
-    Re(lambda) >= 0, and none lies on the imaginary axis.  strip_ok reports this check.
-
-The count (with multiplicity) of roots with Re(lambda)>eps is
-    N = (Arg Delta(eps+iW) - Phi(W))/pi,   Phi = continuous argument along [0,W], Phi(0)=0,
-by the symmetry Delta(conj)=conj(Delta) (Delta(eps) is real and positive, checked).
+By default the samples lie on the imaginary axis itself (eps = 0): no shift of the contour.
+ 1. Truncation in frequency: W is the smallest value 5*1.1^j with Phi(W) <= 0.9 < 1, so that
+    |Delta-1| < 1 on {Re lambda >= 0, |lambda| >= W}, in particular for |Im lambda| >= W.
+ 2. Change of argument between samples: starting from a uniform grid of step h0 on [0, W], the
+    grid is refined (bisection of intervals) until
+        L (omega_{k+1}-omega_k) + 2 eta <= theta |Delta(eps+i omega_k)|,   theta = 0.45,
+    where eta is an a posteriori estimate of the evaluation error of Delta (10 x the change of
+    Delta when the number of quadrature nodes for I_S is doubled; refinement restarts if eta grows).
+    This implies the criterion eq:sampling with the margin 2 eta,
+        L (omega_{k+1}-omega_k + 2 eps) + 2 eta < |Delta_k| + |Delta_{k+1}|,
+    which is checked explicitly (sampling_ok).
+ 3. Under eq:sampling the sampled change of argument is exact, Delta has no zero with
+    0 <= Re lambda <= eps (in particular on the imaginary axis), and
+        N = -(1/pi) [ sum_k Arg(Delta_{k+1}/Delta_k) - Arg Delta(eps+iW) ]
+    is the number of roots with Re lambda > 0, counted with multiplicity (eq:count).
+At lambda = 0 the closed forms are 0/0; the exact value Delta(0) = ln R0 (Proposition 4.1) is used.
+I_S is computed by Gauss-Legendre quadrature after the substitution s = u^3, which removes the
+singularity of s^{mu_s} at s = 0 (accurate also for mu_s < 1).
 The procedure is rigorous up to floating-point rounding (no interval arithmetic).
 """
 import numpy as np
 from scipy.integrate import quad
+from scipy.special import roots_legendre
 
 
 def _stage_int(M, f):
@@ -46,6 +39,7 @@ def _stage_int(M, f):
 
 
 def lipschitz_bound(M):
+    """L of eq:lipbound (moments computed by quadrature)"""
     a1 = M.a1
     beta_eq = M.R0 * M.bA * np.exp(-M.K)
     b = lambda a: beta_eq if M.a1 <= a < M.a2 else 0.0
@@ -54,76 +48,85 @@ def lipschitz_bound(M):
     mn = lambda a: min(a, a1)
     H = lambda a: a * a / 2 if a < a1 else a * a1 - a1 * a1 / 2
     Bs, mu1 = M.B, M.mu1
-    n00 = _stage_int(M, lambda a: b(a) * Pi(a))
-    n00p = _stage_int(M, lambda a: a * b(a) * Pi(a))
-    n10 = _stage_int(M, lambda a: g(a) * Pi(a))
-    n10p = _stage_int(M, lambda a: a * g(a) * Pi(a))
-    n01 = Bs * mu1 * _stage_int(M, lambda a: b(a) * Pi(a) * mn(a))
-    n01p = Bs * mu1 * _stage_int(M, lambda a: b(a) * Pi(a) * H(a))
-    n11 = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * mn(a))
-    n11p = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * H(a))
+    n00 = _stage_int(M, lambda a: b(a) * Pi(a))                       # = 1
+    n00p = _stage_int(M, lambda a: a * b(a) * Pi(a))                  # = a1 + s_A
+    n10 = _stage_int(M, lambda a: g(a) * Pi(a))                       # = v
+    n10p = _stage_int(M, lambda a: a * g(a) * Pi(a))                  # = v1
+    n01 = Bs * mu1 * _stage_int(M, lambda a: b(a) * Pi(a) * mn(a))    # = B* mu1 a1
+    n01p = Bs * mu1 * _stage_int(M, lambda a: b(a) * Pi(a) * H(a))    # = B* mu1 a1 (a1/2 + s_A)
+    n11 = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * mn(a))    # = B* mu1 q0
+    n11p = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * H(a))    # = B* mu1 q1
     return n00p * (1 + n11) + (1 + n00) * n11p + n10p * (Bs + n01) + n10 * n01p
 
 
-def tail_bound(M, r):
-    """upper bound of |Delta(lambda)-1| for Re(lambda)>=0, |lambda|>=r"""
+def phi_tail(M, r):
+    """Phi(r) of eq:tailbound: |Delta(lambda)-1| <= Phi(|lambda|) for Re(lambda) >= 0, lambda != 0.
+    Since |lambda| >= |Im lambda|, Phi(W) < 1 bounds |Delta-1| on {Re lambda >= 0, |Im lambda| >= W}."""
     a1, h, m, ma = M.a1, M.h, M.m, M.ma
     F0 = (1 - np.exp(-ma * h)) / ma
     cS = np.exp(-m * a1 - ma * h)
-    Fb = (1 + np.exp(-ma * h)) / r              # |F(lambda)|
-    Eb = np.exp(-m * a1)                        # |E(lambda)| <= e^{-m a1}
-    ISb = 2.0 / r                               # |I_S(lambda)| (f decreasing from 1 to 0)
-    b00 = Fb / F0
-    b01 = M.B * M.mu1 * (2.0 / r) * Fb / F0     # |g E F| / F0 style bound: |1-e^{-lambda a1}|<=2
-    b10 = M.al * (1 + Eb) / r + M.be * Eb * Fb + M.rho * cS * ISb
-    b11 = M.B * M.mu1 * (M.al / r * (M.Jt + (1 + Eb) / r) + M.be * Eb * (2.0 / r) * Fb
-                         + M.rho * cS * (2.0 / r) * ISb)
-    return b00 + b11 + b00 * b11 + b10 * (M.B + b01)
+    Em = np.exp(-m * a1)
+    c00 = (1 + np.exp(-ma * h)) / F0
+    c10 = M.al * (1 + Em) + M.be * Em * (1 + np.exp(-ma * h)) + 2 * M.rho * cS
+    c11 = M.al * (1 + Em) + 2 * M.be * Em * (1 + np.exp(-ma * h)) + 4 * M.rho * cS
+    e11 = M.mu1 * M.B * (M.al * M.Jt / r + c11 / r ** 2)
+    return c00 / r + e11 * (1 + c00 / r) + M.B * c10 / r * (1 + 2 * M.mu1 * c00 / r ** 2)
 
 
-def _delta(M, lam, nGL):
-    """Delta with nGL Gauss-Legendre nodes for I_S"""
-    from scipy.special import roots_legendre
-    x, w = roots_legendre(nGL)
+def _delta(M, lam, nGL, p=3):
+    """Delta(lam) with I_S by n-point Gauss-Legendre after s = u^p; Delta(0) = ln R0"""
+    x, wq = roots_legendre(nGL)
+    u = 0.5 * (x + 1)
     s0, w0 = M.gl_s, M.gl_w
-    M.gl_s, M.gl_w = 0.5 * (x + 1), 0.5 * w
+    M.gl_s, M.gl_w = u ** p, 0.5 * wq * p * u ** (p - 1)
     try:
-        return M.Delta(lam)
+        lam = np.atleast_1d(np.asarray(lam, complex))
+        out = np.empty(lam.shape, complex)
+        z = lam == 0
+        out[z] = np.log(M.R0)
+        if (~z).any():
+            out[~z] = M.Delta(lam[~z])
+        return out
     finally:
         M.gl_s, M.gl_w = s0, w0
 
 
-def count_rhp_controlled(M, eps=1e-7, theta=0.5, h0=0.02, max_iter=60, nGL=None):
+def count_rhp_controlled(M, eps=0.0, theta=0.45, h0=0.02, max_iter=80, nGL=None):
     L = lipschitz_bound(M)
-    # tail: smallest W (on a doubling/bisection search) with C(W) <= 1/2
-    W = 10.0
-    while tail_bound(M, W) > 0.5:
-        W *= 1.5
+    W = 5.0
+    while phi_tail(M, W) > 0.9:
+        W *= 1.1
     T = M.ad - M.a2
     if nGL is None:
-        nGL = int(max(200, 1.5 * W * T + 100))
+        nGL = int(max(300, 3 * W * T + 150))
     w = np.arange(0.0, W + h0 / 2, h0)
     w[-1] = W
     D = _delta(M, eps + 1j * w, nGL)
+    eta = 10 * np.max(np.abs(_delta(M, eps + 1j * w, 2 * nGL) - D))
     for it in range(max_iter):
-        bad = L * np.diff(w) > 0.9 * theta * np.abs(D[:-1])   # leave 10% for delta_eval
+        bad = L * np.diff(w) + 2 * eta > theta * np.abs(D[:-1])
         if not bad.any():
-            break
+            # final a posteriori error estimate on the accepted grid
+            eta2 = 10 * np.max(np.abs(_delta(M, eps + 1j * w, 2 * nGL) - D))
+            if eta2 <= eta:
+                break
+            eta = eta2
+            continue
         mid = 0.5 * (w[:-1] + w[1:])[bad]
+        if np.min(np.diff(w)[bad]) < 1e-13:
+            return dict(count=None, reason='root on or extremely close to the contour', W=W, L=L)
         w = np.concatenate([w, mid]); D = np.concatenate([D, _delta(M, eps + 1j * mid, nGL)])
         o = np.argsort(w); w, D = w[o], D[o]
-        if len(w) > 5_000_000:
-            return dict(count=None, reason='root on/near the contour', W=W, L=L)
     else:
         return dict(count=None, reason='max_iter', W=W, L=L)
-    D2 = _delta(M, eps + 1j * w, 2 * nGL)
-    delta_eval = 10 * np.max(np.abs(D2 - D))
-    ok_steps = bool(np.all(L * np.diff(w) + 2 * delta_eval <= theta * np.abs(D[:-1])))
     assert abs(D[0].imag) < 1e-12 and D[0].real > 0
-    inc = np.angle(D[1:] / D[:-1])
-    Phi = np.sum(inc)
-    N = (np.angle(D[-1]) - Phi) / np.pi
-    m_low = float(np.min((1 - theta) * np.abs(D[:-1]) - delta_eval))
-    return dict(count=int(round(N)), N_raw=float(N), W=float(W), C_W=float(tail_bound(M, W)), L=float(L),
-                nsamples=int(len(w)), delta_eval=float(delta_eval), ok_steps=ok_steps,
-                m_low=m_low, strip_ok=bool(m_low > L * eps), min_absD=float(np.min(np.abs(D))))
+    Phi = np.sum(np.angle(D[1:] / D[:-1]))
+    N = -(Phi - np.angle(D[-1])) / np.pi
+    aD = np.abs(D)
+    sampling_ok = bool(np.all(L * (np.diff(w) + 2 * eps) + 2 * eta < aD[:-1] + aD[1:]))
+    # lower bound of |Delta| on the sampled segment (eq:sampling proof), minus evaluation error
+    m_low = float(np.min((aD[:-1] + aD[1:] - L * np.diff(w)) / 2 - eta))
+    return dict(count=int(round(N)), N_raw=float(N), W=float(W), Phi_W=float(phi_tail(M, W)), L=float(L),
+                nsamples=int(len(w)), delta_eval=float(eta), sampling_ok=sampling_ok,
+                m_low=m_low, strip_ok=bool(m_low > L * eps), ok_steps=sampling_ok,
+                min_absD=float(np.min(aD)), eps=eps)

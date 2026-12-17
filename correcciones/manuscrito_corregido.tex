@@ -27,6 +27,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assumption}[theorem]{Assumption}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -120,15 +121,22 @@ where $p_0\in L^1(0,\adag)$, $p_0\ge0$, is the initial density and $B(t)$ is the
 \begin{equation}\label{eq:rates}
 \mu(a,x)=\mu_0(a)+\mu_1(a)\psi(x),\qquad b(a,x)=R_0\,b_0(a)\,\varphi(x),
 \end{equation}
-where $\mu_0\in L^1_{\mathrm{loc}}([0,\adag))$, $\mu_0\ge0$ and $\int_0^{\adag}\mu_0(\sigma)\dd\sigma=+\infty$ is the baseline mortality, $b_0$ is the baseline fertility and $R_0>0$ is the net reproduction number defined below. For the remaining functions we assume
-\begin{equation}\label{eq:hyp}
+where \rev{$\mu_0$} is the baseline mortality, $b_0$ is the baseline fertility\rev{,} $R_0>0$ is the net reproduction number defined below\rev{, and $\psi$ and $\varphi$ are the feedback functions through which the size acts on mortality and fertility. Throughout the paper we make the following assumption.}
+
+{\color{blue}
+\begin{assumption}\label{ass:reg}
+The functions in~\eqref{eq:model} and~\eqref{eq:rates} satisfy
+\begin{equation}\label{eq:reg}
 \begin{aligned}
-&\mu_1\in L^\infty(0,\adag),\ \mu_1\ge0;\qquad \psi,\varphi\in C[0,\infty)\cap C^1(0,\infty),\\
-&\psi\ge0,\ \psi'>0,\ \psi(0)=0,\ \psi(+\infty)=+\infty;\qquad
-\varphi\ge0,\ \varphi'<0,\ \varphi(0)=1,\ \varphi(+\infty)=0.
+&\mu_0\in L^1_{\mathrm{loc}}([0,\adag)),\quad \mu_0\ge0,\quad \int_0^{\adag}\mu_0(\sigma)\dd\sigma=+\infty;\qquad \mu_1,\,b_0,\,\gamma\in L^\infty(0,\adag),\quad \mu_1,\,b_0,\,\gamma\ge0;\\
+&\psi,\varphi\in C^1([0,\infty)),\qquad \psi\ge0,\qquad 0\le\varphi\le1 .
 \end{aligned}
 \end{equation}
-The equilibrium results of Section~\ref{sec:equilibrium} and the Hydra condition of Section~\ref{sec:hydra1} hold under~\eqref{eq:hyp}. For the linearization and the numerical computations we follow~\cite{IannelliMilner2017} and take
+In particular, $x\mapsto\mu(\cdot,x)$ belongs to $C^1\big(\mathbb{R}_+;L^1_{\mathrm{loc}}([0,\adag))\big)$ and $x\mapsto b(\cdot,x)$ belongs to $C^1\big(\mathbb{R}_+;L^\infty(0,\adag)\big)$.
+\end{assumption}
+}
+
+\rev{The equilibrium results of Section~\ref{sec:equilibrium}, the characteristic equation of Section~\ref{sec:linear} and the Hydra condition of Section~\ref{sec:hydra1} hold for all feedback functions that satisfy, in addition, the monotonicity conditions of Assumption~\ref{ass:mono} below. For the closed-form expressions and the numerical computations} we follow~\cite{IannelliMilner2017} and take
 \begin{equation}\label{eq:choices}
 \psi(x)=x,\qquad \varphi(x)=e^{-x}.
 \end{equation}
@@ -146,7 +154,7 @@ The size is
 \gamma(a)=\alpha\chi_{[0,a_1)}(a)+\beta\chi_{[a_1,a_2)}(a)+\rho\chi_{[a_2,\adag)}(a),\qquad
 K(t)=\alpha J(t)+\beta A(t)+\rho S(t),
 \end{equation}
-with $\alpha,\beta,\rho\ge0$ not all zero. $K$ can be interpreted as the amount of resource consumed per unit time: the weights $\alpha,\beta,\rho$ are the consumption of a juvenile, an adult and a senior, and a larger $K$ raises juvenile mortality and lowers adult fertility through~\eqref{eq:hyp}. A size dominated by seniors corresponds, for instance, to $\max\{\alpha,\beta\}\ll\rho$.
+with $\alpha,\beta,\rho\ge0$ not all zero. $K$ can be interpreted as the amount of resource consumed per unit time: the weights $\alpha,\beta,\rho$ are the consumption of a juvenile, an adult and a senior, and a larger $K$ raises juvenile mortality and lowers adult fertility through \rev{$\psi$ and $\varphi$ (Assumption~\ref{ass:mono})}. A size dominated by seniors corresponds, for instance, to $\max\{\alpha,\beta\}\ll\rho$.
 
 The survival probability from birth to age $a$ under the baseline mortality, and under the full mortality when the size is held at a constant value $x$, are
 \begin{equation}\label{eq:survival}
@@ -172,19 +180,46 @@ b_A\,e^{-\mu_ja_1}\,\frac{1-e^{-\mu_ah}}{\mu_a}=1,
 \end{equation}
 so that $R_0$ is the expected number of offspring of a newborn in the absence of density effects.
 
-The vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$. Under these conditions, existence and uniqueness of a nonnegative solution of~\eqref{eq:model} follow from~\cite[Theorem~5.1]{IannelliMilner2017}.
+{\color{blue}
+The three-stage rates~\eqref{eq:baseline}, the weights~\eqref{eq:size} and the choices~\eqref{eq:choices} satisfy Assumption~\ref{ass:reg}, under which the model is well posed.
+
+\begin{proposition}\label{prop:wellposed}
+Let Assumption~\ref{ass:reg} hold. Then, for every $p_0\in L^1(0,\adag)$ with $p_0\ge0$, problem~\eqref{eq:model} has a unique nonnegative solution.
+\end{proposition}
+}
+
+\rev{Indeed, under Assumption~\ref{ass:reg} the} vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$\rev{, so that they are locally Lipschitz continuous in the size, uniformly in age}. Under these conditions, existence and uniqueness of a nonnegative solution of~\eqref{eq:model} follow from~\cite[Theorem~5.1]{IannelliMilner2017}.
 
 %=====================================================================
-\section{Equilibrium}\label{sec:equilibrium}
+\section{\rev{Equilibrium: existence and uniqueness}}\label{sec:equilibrium}
 %=====================================================================
 
-An equilibrium is a time-independent solution $p(a,t)=p^*(a)$ with constant size $K^*=\int_0^{\adag}\gamma p^*$ and constant birth rate $B^*=\int_0^{\adag}b(\cdot,K^*)p^*$. It satisfies $(p^*)'(a)+\mu(a,K^*)p^*(a)=0$ and $p^*(0)=B^*$, so $p^*(a)=B^*\pi(a,K^*)$. The trivial equilibrium $p^*\equiv0$ always exists. When the size is held at $x$, the net reproduction number is
+An equilibrium is a time-independent solution $p(a,t)=p^*(a)$ \rev{of~\eqref{eq:model},} with constant size \rev{$K^*$} and constant birth rate \rev{$B^*$; that is, a triple $(p^*,K^*,B^*)$ satisfying the equilibrium equations
+\begin{equation}\tag{E}\label{eq:equil}
+(p^*)'(a)+\mu(a,K^*)\,p^*(a)=0,\qquad p^*(0)=B^*=\int_0^{\adag}b(a,K^*)\,p^*(a)\dd a,\qquad K^*=\int_0^{\adag}\gamma(a)\,p^*(a)\dd a .
+\end{equation}
+The first two relations give} $p^*(a)=B^*\pi(a,K^*)$. The trivial equilibrium $p^*\equiv0$ always exists. \rev{For the non-trivial equilibria we assume that the feedback functions are monotone.}
+
+{\color{blue}
+\begin{assumption}\label{ass:mono}
+The feedback functions satisfy
+\begin{equation*}
+\begin{aligned}
+&\psi(0)=0,\qquad \psi'(x)>0\ \text{ for }x>0,\qquad \lim_{x\to+\infty}\psi(x)=+\infty;\\
+&\varphi(0)=1,\qquad \varphi'(x)<0\ \text{ for }x>0,\qquad \lim_{x\to+\infty}\varphi(x)=0 .
+\end{aligned}
+\end{equation*}
+In terms of the vital rates~\eqref{eq:rates}, this means that $\partial_x\mu(a,x)=\mu_1(a)\psi'(x)\ge0$ and $\partial_xb(a,x)=R_0b_0(a)\varphi'(x)\le0$, with strict inequalities for $x>0$ at the ages where $\mu_1>0$ and $b_0>0$, respectively; at these ages $\mu(a,x)\to+\infty$ and $b(a,x)\to0$ as $x\to+\infty$, while $\mu(a,0)=\mu_0(a)$ and $b(a,0)=R_0b_0(a)$.
+\end{assumption}
+}
+
+When the size is held at $x$, the net reproduction number is
 \begin{equation}\label{eq:Rx}
 R(x)=\int_0^{\adag}b(a,x)\pi(a,x)\dd a .
 \end{equation}
 
 \begin{lemma}\label{lem:R}
-Under~\eqref{eq:rates}--\eqref{eq:hyp}, \eqref{eq:baseline} and~\eqref{eq:norm},
+\rev{Let Assumptions~\ref{ass:reg} and~\ref{ass:mono} hold, with the three-stage rates~\eqref{eq:baseline} and the normalization~\eqref{eq:norm}. Then}
 \begin{equation}\label{eq:Rx2}
 R(x)=R_0\,\varphi(x)\,e^{-\mu_1a_1\psi(x)}.
 \end{equation}
@@ -195,11 +230,11 @@ R(x)=R_0\,e^{-(1+\mu_1a_1)x},\qquad K^*=\frac{\ln R_0}{1+\mu_1a_1}.
 \end{lemma}
 
 \begin{proof}
-The integrand in~\eqref{eq:Rx} vanishes outside $[a_1,a_2)$, the support of $b_0$. For $a\in[a_1,a_2)$, $\int_0^a\mu_1=\mu_1a_1$, so by~\eqref{eq:survival} the logistic factor is the constant $e^{-\mu_1a_1\psi(x)}$ and, by~\eqref{eq:norm}, $R(x)=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}\int_0^{\adag}b_0\pi_0=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}$. By~\eqref{eq:hyp}, $R$ is continuous and strictly decreasing, with $R(0)=R_0$ and $R(+\infty)=0$; hence $R(x)=1$ has a positive solution if and only if $R_0>1$, and the solution is unique. With~\eqref{eq:choices}, solving $R_0e^{-(1+\mu_1a_1)K^*}=1$ gives~\eqref{eq:Kstar}.
+The integrand in~\eqref{eq:Rx} vanishes outside $[a_1,a_2)$, the support of $b_0$. For $a\in[a_1,a_2)$, $\int_0^a\mu_1=\mu_1a_1$, so by~\eqref{eq:survival} the logistic factor is the constant $e^{-\mu_1a_1\psi(x)}$ and, by~\eqref{eq:norm}, $R(x)=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}\int_0^{\adag}b_0\pi_0=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}$. By \rev{Assumption~\ref{ass:mono}}, $R$ is continuous and strictly decreasing, with $R(0)=R_0$ and $R(+\infty)=0$; hence $R(x)=1$ has a positive solution if and only if $R_0>1$, and the solution is unique. With~\eqref{eq:choices}, solving $R_0e^{-(1+\mu_1a_1)K^*}=1$ gives~\eqref{eq:Kstar}.
 \end{proof}
 
 \begin{remark}\label{rem:Kstar}
-The equilibrium size $K^*$ is determined by $R(K^*)=1$ alone. Since seniors do not reproduce and density dependence acts before age $a_2$, $K^*$ does not depend on the weights $(\alpha,\beta,\rho)$ nor on the senior parameters $\mu_s$ and $\adag$, for any $\psi,\varphi$ satisfying~\eqref{eq:hyp}. The weights only decide how a fixed amount of consumption $K^*$ is distributed among the stages. This structural fact drives the sensitivity analysis of Section~\ref{sec:hydra}.
+The equilibrium size $K^*$ is determined by $R(K^*)=1$ alone. Since seniors do not reproduce and density dependence acts before age $a_2$, $K^*$ does not depend on the weights $(\alpha,\beta,\rho)$ nor on the senior parameters $\mu_s$ and $\adag$, for any $\psi,\varphi$ satisfying \rev{Assumption~\ref{ass:mono} (the value of $K^*$ itself depends on $\psi$ and $\varphi$)}. The weights only decide how a fixed amount of consumption $K^*$ is distributed among the stages. This structural fact drives the sensitivity analysis of Section~\ref{sec:hydra}.
 \end{remark}
 
 Let $K^*$ be as in Lemma~\ref{lem:R}. We introduce the total juvenile mortality at equilibrium and the per-birth stage occupancies,
@@ -215,7 +250,7 @@ v:=\int_0^{\adag}\gamma(a)\pi(a,K^*)\dd a=\alpha\Jt+\beta\At+\rho\St .
 The expression for $\St$ follows from~\eqref{eq:pi} with the substitution $u=(\adag-a)/(\adag-a_2)$.
 
 \begin{theorem}\label{thm:equilibrium}
-Under the assumptions of Lemma~\ref{lem:R}, problem~\eqref{eq:model} has a non-trivial equilibrium if and only if $R_0>1$, and it is unique:
+\rev{Let the assumptions of Lemma~\ref{lem:R} hold. Then} problem~\eqref{eq:model} has a non-trivial equilibrium \rev{$(p^*,K^*,B^*)$, that is, a solution of~\eqref{eq:equil} with $B^*>0$,} if and only if $R_0>1$, and it is unique: \rev{$K^*$ is the unique positive solution of $R(K^*)=1$ given by Lemma~\ref{lem:R}, and}
 \begin{equation}\label{eq:pstar}
 p^*(a)=B^*\pi(a,K^*),\qquad B^*=\frac{K^*}{v},
 \end{equation}
@@ -237,44 +272,67 @@ Replacing the weights $(\alpha,\beta,\rho)$ by $(c\alpha,c\beta,c\rho)$, $c>0$, 
 $K^*$ and the occupancies do not depend on the weights (Remark~\ref{rem:Kstar}), while $v$ is multiplied by $c$. The claim follows from~\eqref{eq:pstar}--\eqref{eq:JAS}.
 \end{proof}
 
+\rev{Theorem~\ref{thm:equilibrium} does not say whether solutions that start close to the non-trivial equilibrium converge to it. In the next section we study its local stability by linearizing~\eqref{eq:model} around $p^*$.}
+
 %=====================================================================
-\section{Linearization and characteristic equation}\label{sec:linear}
+\section{\rev{Equilibrium: local stability and characteristic equation}}\label{sec:linear}
 %=====================================================================
 
-From now on we use the choices~\eqref{eq:choices}, so that $\psi'=1$ and $\partial_xb(a,x)=-b(a,x)$. Let $R_0>1$ and write $\Pi(a):=\pi(a,K^*)$. Setting $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$ and keeping first-order terms, we obtain
+{\color{blue}
+Let $R_0>1$, let $(p^*,K^*,B^*)$ be the non-trivial equilibrium of Theorem~\ref{thm:equilibrium}, and write $\Pi(a):=\pi(a,K^*)$. We set $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$. At first order in $k$,
+\begin{equation}\label{eq:expansion}
+\begin{aligned}
+\mu(a,K)&=\mu(a,K^*)+\partial_x\mu(a,K^*)\,k, &\qquad \partial_x\mu(a,K^*)&=\psi'(K^*)\,\mu_1(a)=:\kappa_\psi\,\mu_1(a),\\
+b(a,K)&=b(a,K^*)+\partial_xb(a,K^*)\,k, &\qquad \partial_xb(a,K^*)&=\frac{\varphi'(K^*)}{\varphi(K^*)}\,b(a,K^*)=:-\kappa_\varphi\,b(a,K^*),
+\end{aligned}
+\end{equation}
+where $\kappa_\psi=\psi'(K^*)>0$ and $\kappa_\varphi=-\varphi'(K^*)/\varphi(K^*)>0$ by Assumption~\ref{ass:mono}. Keeping first-order terms in~\eqref{eq:model}, we obtain the linearized problem
 \begin{equation}\label{eq:lin}
 \begin{aligned}
-&u_t+u_a+\mu(a,K^*)u=-\mu_1(a)\,p^*(a)\,k(t),\\
-&\eta(t)=u(0,t)=\int_0^{\adag}b(a,K^*)u(a,t)\dd a-B^*R(K^*)\,k(t),\qquad
+&u_t+u_a+\mu(a,K^*)u=-\kappa_\psi\,\mu_1(a)\,p^*(a)\,k(t),\\
+&\eta(t)=u(0,t)=\int_0^{\adag}b(a,K^*)u(a,t)\dd a-\kappa_\varphi B^*\,k(t),\qquad
 k(t)=\int_0^{\adag}\gamma(a)u(a,t)\dd a,
 \end{aligned}
 \end{equation}
-where we used $\int_0^{\adag}\partial_xb(a,K^*)p^*(a)\dd a=-B^*R(K^*)=-B^*$. We look for solutions $u=e^{\lambda t}U(a)$, $\eta=e^{\lambda t}\eta_0$, $k=e^{\lambda t}k_0$ with $\lambda\in\mathbb{C}$. The first equation in~\eqref{eq:lin} becomes $U'+(\lambda+\mu(a,K^*))U=-\mu_1(a)B^*\Pi(a)k_0$ with $U(0)=\eta_0$, whose solution is
-\begin{equation}\label{eq:eigenU}
-U(a)=\Pi(a)e^{-\lambda a}\big[\eta_0-B^*k_0\,G(a,\lambda)\big],\qquad
-G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^{\lambda s}\dd s .
+where we used $\int_0^{\adag}\partial_xb(a,K^*)p^*(a)\dd a=-\kappa_\varphi B^*R(K^*)=-\kappa_\varphi B^*$. Thus the feedback functions enter the linearization only through the equilibrium itself and the two numbers $\kappa_\psi$ and $\kappa_\varphi$, and no particular form of $\psi$ and $\varphi$ is needed at this stage; for the choices~\eqref{eq:choices}, $\kappa_\psi=\kappa_\varphi=1$. We also write
+\begin{equation}\label{eq:G}
+G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^{\lambda s}\dd s,\qquad \lambda\in\mathbb{C}.
 \end{equation}
-Substituting~\eqref{eq:eigenU} into the birth and size conditions gives the linear system
-\begin{equation}\label{eq:system}
-\eta_0=\Ah{00}(\lambda)\eta_0+\big(a_{01}+\Ah{01}(\lambda)\big)k_0,\qquad
-k_0=\Ah{10}(\lambda)\eta_0+\Ah{11}(\lambda)k_0,
-\end{equation}
-with $a_{01}=-B^*$ and
+
+\begin{theorem}\label{thm:char}
+Let Assumptions~\ref{ass:reg} and~\ref{ass:mono} hold, with the three-stage rates~\eqref{eq:baseline} and the normalization~\eqref{eq:norm}, and let $R_0>1$. Define $a_{01}:=-\kappa_\varphi B^*$ and
 \begin{equation}\label{eq:Ahat-def}
 \begin{aligned}
 \Ah{00}(\lambda)&=\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)\dd a, &
-\Ah{01}(\lambda)&=-B^*\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)G(a,\lambda)\dd a,\\
+\Ah{01}(\lambda)&=-\kappa_\psi B^*\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)G(a,\lambda)\dd a,\\
 \Ah{10}(\lambda)&=\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)\dd a, &
-\Ah{11}(\lambda)&=-B^*\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)G(a,\lambda)\dd a .
+\Ah{11}(\lambda)&=-\kappa_\psi B^*\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)G(a,\lambda)\dd a .
 \end{aligned}
 \end{equation}
-These functions are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}. Nontrivial solutions of~\eqref{eq:system} exist if and only if $\lambda$ is a root of the characteristic equation
+Then:
+\begin{enumerate}
+\item[(a)] the linearized problem~\eqref{eq:lin} has a non-trivial solution of the form $u(a,t)=e^{\lambda t}U(a)$, with $\lambda\in\mathbb{C}$, if and only if $\lambda$ is a root of the characteristic equation
 \begin{equation}\label{eq:char}
-\Delta(\lambda):=\big(1-\Ah{00}(\lambda)\big)\big(1-\Ah{11}(\lambda)\big)-\Ah{10}(\lambda)\big(a_{01}+\Ah{01}(\lambda)\big)=0 .
+\Delta(\lambda):=\big(1-\Ah{00}(\lambda)\big)\big(1-\Ah{11}(\lambda)\big)-\Ah{10}(\lambda)\big(a_{01}+\Ah{01}(\lambda)\big)=0 ;
 \end{equation}
-By~\cite[Theorem~6.1]{IannelliMilner2017}, $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
+\item[(b)] the equilibrium $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
+\end{enumerate}
+\end{theorem}
 
-\paragraph{Closed forms.} Let
+The proof is given at the end of this section. Its main line is the following. Solving the first equation of~\eqref{eq:lin} for $u=e^{\lambda t}U(a)$ expresses $U$ in terms of the two numbers $\eta_0=U(0)$ and $k_0=\int_0^{\adag}\gamma U$; the birth and size conditions then become a homogeneous $2\times2$ linear system for $(\eta_0,k_0)$, whose determinant is $\Delta(\lambda)$. The functions $\Ah{ij}$ are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}, and (b) is the corresponding principle of linearized stability~\cite[Theorem~6.1]{IannelliMilner2017}.
+
+A first consequence is that a common rescaling of the weights does not change the roots of~\eqref{eq:char}, and therefore does not change the stability of $p^*$.
+
+\begin{corollary}\label{prop:scaling}
+For every $c>0$, the characteristic function $\Delta$ is unchanged when $(\alpha,\beta,\rho)$ is replaced by $(c\alpha,c\beta,c\rho)$. Hence the stability of $p^*$ depends on the weights only through their ratios; when $\beta>0$, only through $\alpha/\beta$ and $\rho/\beta$.
+\end{corollary}
+}
+
+\begin{proof}
+By Proposition~\ref{prop:scaling-eq}, $B^*$ is divided by $c$, while \rev{$K^*$,} $m$ and $\Pi$ \rev{(and hence $\kappa_\psi$ and $\kappa_\varphi$)} are unchanged. Therefore $\Ah{00}$ is unchanged, $\Ah{10}$ is multiplied by $c$, $\Ah{11}$ (which is proportional to $B^*\gamma$) is unchanged, and $a_{01}+\Ah{01}$ (proportional to $B^*$) is divided by $c$. The product $\Ah{10}(a_{01}+\Ah{01})$, and hence $\Delta$, is unchanged.
+\end{proof}
+
+\paragraph{Closed forms.} \rev{From now on we use the choices~\eqref{eq:choices}, so that $\kappa_\psi=\kappa_\varphi=1$ and $a_{01}=-B^*$. The explicit form of $\psi$ and $\varphi$ is not needed for the linearization itself, but it gives $K^*$, and with it $m$, $B^*$ and $\Pi$, in closed form as functions of $R_0$ (Lemma~\ref{lem:R}), so that the characteristic equation can be evaluated explicitly.} Let
 \begin{equation}\label{eq:aux}
 E(\lambda)=e^{-(\lambda+m)a_1},\qquad F(\lambda)=\frac{1-e^{-(\lambda+\mu_a)h}}{\lambda+\mu_a},\qquad g(\lambda)=\frac{e^{\lambda a_1}-1}{\lambda},\qquad c_S=e^{-ma_1-\mu_ah},
 \end{equation}
@@ -294,35 +352,46 @@ I_S(\lambda):=\int_{a_2}^{\adag}e^{-\lambda t}\left(\frac{\adag-t}{\adag-a_2}\ri
 \end{equation}
 and $M$ is Kummer's confluent hypergeometric function. At $\lambda=0$ the bracket multiplying $\alpha/\lambda$ in $\Ah{11}$ is replaced by its limit $-\frac{\dd}{\dd m}\big[(1-e^{-ma_1})/m\big]$. Note that $\Ah{00}$ depends only on the adult stage: it is the Laplace transform of the age distribution of reproduction at equilibrium, and it depends neither on $R_0$ nor on the weights.
 
-\begin{proposition}\label{prop:Delta}
-Let $R_0>1$. The function $\Delta$ is entire, satisfies $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ and
-\begin{equation}\label{eq:Delta0}
-\Delta(0)=\ln R_0>0,
+\begin{proof}[\rev{Proof of Theorem~\ref{thm:char}}]
+\rev{(a)} We look for solutions $u=e^{\lambda t}U(a)$, $\eta=e^{\lambda t}\eta_0$, $k=e^{\lambda t}k_0$ \rev{of~\eqref{eq:lin}} with $\lambda\in\mathbb{C}$. The first equation in~\eqref{eq:lin} becomes $U'+(\lambda+\mu(a,K^*))U=-\rev{\kappa_\psi}\mu_1(a)B^*\Pi(a)k_0$ with $U(0)=\eta_0$, whose solution is
+\begin{equation}\label{eq:eigenU}
+U(a)=\Pi(a)e^{-\lambda a}\big[\eta_0-\rev{\kappa_\psi}B^*k_0\,G(a,\lambda)\big],
 \end{equation}
-and $\Delta(\lambda)\to1$ as $|\lambda|\to\infty$ with $\Rea\lambda\ge0$. Consequently, $\lambda=0$ is never a root and, if $\Delta$ has no zeros on the imaginary axis, the number of roots with $\Rea\lambda>0$, counted with multiplicity, equals minus the winding number of the curve $\omega\mapsto\Delta(i\omega)$, $\omega\in\mathbb{R}$, around the origin.
-\end{proposition}
+\rev{with $G$ as in~\eqref{eq:G}.} Substituting~\eqref{eq:eigenU} into the birth and size conditions \rev{in~\eqref{eq:lin}} gives the linear system
+\begin{equation}\label{eq:system}
+\eta_0=\Ah{00}(\lambda)\eta_0+\big(a_{01}+\Ah{01}(\lambda)\big)k_0,\qquad
+k_0=\Ah{10}(\lambda)\eta_0+\Ah{11}(\lambda)k_0,
+\end{equation}
+with \rev{$a_{01}$ and $\Ah{ij}$ as in the statement. Since $\eta_0=U(0)$ and $k_0=\int_0^{\adag}\gamma U$, we have $U\not\equiv0$ if and only if $(\eta_0,k_0)\neq(0,0)$, and~\eqref{eq:system} has a non-trivial solution if and only if its determinant $\Delta(\lambda)$ vanishes.}
 
-\begin{proof}
-Each $\Ah{ij}$ is the Laplace transform of a bounded function with compact support in $[0,\adag]$, hence entire, and the coefficients in~\eqref{eq:Ahat-def} are real. At $\lambda=0$, $\Ah{00}(0)=1$, so the first product in~\eqref{eq:char} vanishes, while $G(a,0)=\mu_1a_1$ on $[a_1,\adag)$ and $\Ah{10}(0)=v$ give $a_{01}+\Ah{01}(0)=-B^*(1+\mu_1a_1)$ and $\Delta(0)=B^*v(1+\mu_1a_1)=K^*(1+\mu_1a_1)=\ln R_0$ by Theorem~\ref{thm:equilibrium} and~\eqref{eq:Kstar}. For $\Rea\lambda\ge0$ and $|\lambda|\to\infty$, $\Ah{00}$, $\Ah{10}$ and the $\alpha$-term of $\Ah{11}$ are $O(1/|\lambda|)$. In the remaining terms, the growth $g(\lambda)\sim e^{\lambda a_1}/\lambda$ is compensated by the factors $e^{-\lambda a_1}$ and $e^{-\lambda a_2}$ coming from the supports, so these terms are $O(1/|\lambda|^2)$. Hence $\Delta\to1$. The last statement is the argument principle applied on the boundary of the half-disc $\{\Rea\lambda\ge0,\ |\lambda|\le M\}$ with $M\to\infty$; the contribution of the arc vanishes because $\Delta\to1$.
+\rev{(b) The functions~\eqref{eq:Ahat-def}} are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}\rev{, so that~\eqref{eq:char} is the characteristic equation of that theory, and the statement follows from}~\cite[Theorem~6.1]{IannelliMilner2017}.
 \end{proof}
 
-\begin{proposition}\label{prop:scaling}
-For every $c>0$, the characteristic function $\Delta$ is unchanged when $(\alpha,\beta,\rho)$ is replaced by $(c\alpha,c\beta,c\rho)$. Hence the stability of $p^*$ depends on the weights only through their ratios; when $\beta>0$, only through $\alpha/\beta$ and $\rho/\beta$.
-\end{proposition}
-
-\begin{proof}
-By Proposition~\ref{prop:scaling-eq}, $B^*$ is divided by $c$, while $m$ and $\Pi$ are unchanged. Therefore $\Ah{00}$ is unchanged, $\Ah{10}$ is multiplied by $c$, $\Ah{11}$ (which is proportional to $B^*\gamma$) is unchanged, and $a_{01}+\Ah{01}$ (proportional to $B^*$) is divided by $c$. The product $\Ah{10}(a_{01}+\Ah{01})$, and hence $\Delta$, is unchanged.
-\end{proof}
-
-Equation~\eqref{eq:char} is transcendental, combining exponentials of $\lambda$ with the confluent hypergeometric function in~\eqref{eq:IS}, and its roots cannot be found in closed form. In the next section we compute them numerically.
+Equation~\eqref{eq:char} is transcendental, combining exponentials of $\lambda$ with the confluent hypergeometric function in~\eqref{eq:IS}, and its roots cannot be found in closed form\rev{, so that we have no analytical criterion for the sign of their real parts. In the next section we therefore study the stability of $p^*$ numerically.}
 
 %=====================================================================
 \section{Numerical stability analysis}\label{sec:numerics}
 %=====================================================================
 
+{\color{blue}
+The numerical analysis of this section relies on the following properties of the characteristic function $\Delta$ defined in~\eqref{eq:char}, which reduce the count of the roots with positive real part to the computation of a winding number.
+
+\begin{proposition}\label{prop:Delta}
+Let $R_0>1$ and let $\psi$ and $\varphi$ be given by~\eqref{eq:choices}. The function $\Delta$ is entire, satisfies $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ and
+\begin{equation}\label{eq:Delta0}
+\Delta(0)=\ln R_0>0,
+\end{equation}
+and $\Delta(\lambda)\to1$ as $|\lambda|\to\infty$ with $\Rea\lambda\ge0$. Consequently, $\lambda=0$ is never a root and, if $\Delta$ has no zeros on the imaginary axis, the number of roots with $\Rea\lambda>0$, counted with multiplicity, equals minus the winding number of the curve $\omega\mapsto\Delta(i\omega)$, $\omega\in\mathbb{R}$, around the origin.
+\end{proposition}
+}
+
+\begin{proof}
+Each $\Ah{ij}$ is the Laplace transform of a bounded function with compact support in $[0,\adag]$, hence entire, and the coefficients in~\eqref{eq:Ahat-def} are real. At $\lambda=0$, $\Ah{00}(0)=1$, so the first product in~\eqref{eq:char} vanishes, while $G(a,0)=\mu_1a_1$ on $[a_1,\adag)$ and $\Ah{10}(0)=v$ give $a_{01}+\Ah{01}(0)=-B^*(1+\mu_1a_1)$ and $\Delta(0)=B^*v(1+\mu_1a_1)=K^*(1+\mu_1a_1)=\ln R_0$ by Theorem~\ref{thm:equilibrium} and~\eqref{eq:Kstar}. For $\Rea\lambda\ge0$ and $|\lambda|\to\infty$, $\Ah{00}$, $\Ah{10}$ and the $\alpha$-term of $\Ah{11}$ are $O(1/|\lambda|)$. In the remaining terms, the growth $g(\lambda)\sim e^{\lambda a_1}/\lambda$ is compensated by the factors $e^{-\lambda a_1}$ and $e^{-\lambda a_2}$ coming from the supports, so these terms are $O(1/|\lambda|^2)$. Hence $\Delta\to1$ \rev{(an explicit bound is given in~\eqref{eq:tailbound})}. The last statement is the argument principle applied on the boundary of the half-disc $\{\Rea\lambda\ge0,\ |\lambda|\le M\}$ with $M\to\infty$; the contribution of the arc vanishes because $\Delta\to1$.
+\end{proof}
+
 \subsection{Parameters and method}
 
-The parameters are listed in Table~\ref{tab:params}. Time is measured in arbitrary units, and the three stages have the same length $a_1=a_2-a_1=\adag-a_2=0.3$. With $\mu_s=4.1$, the mean time spent as a senior, $(\adag-a_2)/(\mu_s+1)\approx0.059$, is short, so the senior weight $\rho$ must be large for seniors to influence the size appreciably. By Proposition~\ref{prop:scaling}, fixing $\beta=1$ entails no loss of generality: the pair $(\alpha,\rho)$ then represents the relative weights $(\alpha/\beta,\rho/\beta)$. Increasing $\rho$ means a larger relative senior weight; increasing $\alpha$ with $\beta$ and $\rho$ fixed is equivalent to decreasing the relative weights of adults and seniors.
+The parameters are listed in Table~\ref{tab:params}. Time is measured in arbitrary units, and the three stages have the same length $a_1=a_2-a_1=\adag-a_2=0.3$. With $\mu_s=4.1$, the mean time spent as a senior, $(\adag-a_2)/(\mu_s+1)\approx0.059$, is short, so the senior weight $\rho$ must be large for seniors to influence the size appreciably. By \rev{Corollary}~\ref{prop:scaling}, fixing $\beta=1$ entails no loss of generality: the pair $(\alpha,\rho)$ then represents the relative weights $(\alpha/\beta,\rho/\beta)$. Increasing $\rho$ means a larger relative senior weight; increasing $\alpha$ with $\beta$ and $\rho$ fixed is equivalent to decreasing the relative weights of adults and seniors.
 
 \begin{table}[H]
 \begin{center}
@@ -334,7 +403,7 @@ $a_1$ & 0.3 & End of the juvenile stage \\
 $a_2$ & 0.6 & End of the adult (reproductive) stage \\
 $\adag$ & 0.9 & Maximum age \\
 $\alpha$ & variable & Weight of juveniles in $K$ \\
-$\beta$ & 1 & Weight of adults in $K$ (no loss of generality, Proposition~\ref{prop:scaling}) \\
+$\beta$ & 1 & Weight of adults in $K$ (no loss of generality, \rev{Corollary}~\ref{prop:scaling}) \\
 $\rho$ & variable & Weight of seniors in $K$ \\
 $\mu_j$ & 0.3 & Baseline juvenile mortality \\
 $\mu_a$ & 0.7 & Baseline adult mortality \\
@@ -346,7 +415,11 @@ $b_A$ & 4.0436 & Adult fertility, determined by~\eqref{eq:norm} \\\hline
 \end{center}
 \end{table}
 
-We evaluate $\Delta$ with the closed forms~\eqref{eq:Ahat}. The integral $I_S$ is computed by Gauss--Legendre quadrature in the form $I_S(\lambda)=(\adag-a_2)e^{-\lambda\adag}\int_0^1e^{\lambda(\adag-a_2)s}s^{\mu_s}\dd s$; the result agrees with the hypergeometric expression~\eqref{eq:IS} to machine precision. Since a local root solver can miss roots, every stability statement below relies on Proposition~\ref{prop:Delta}. We count the roots in the right half-plane as minus the winding number of $\Delta(\ep+i\omega)$, $\ep=10^{-7}$, for $|\omega|\le150$; by the symmetry $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$, this equals $-\pi^{-1}$ times the continuous change of $\arg\Delta(\ep+i\omega)$ over $0\le\omega\le150$, which we sample with step $0.02$. The counts are unchanged with $|\omega|\le800$ and with step $0.002$. Truncation at $|\omega|=150$ is justified because $|\Delta(\ep+i\omega)-1|\le0.38$ for $150\le|\omega|\le3000$ for every parameter set we examined, including the extreme ones, and $\Delta(i\omega)-1=O(1/|\omega|)$; hence the curve cannot wind around the origin for $|\omega|>150$. Individual roots are located with SciPy's root solver~\cite{Virtanen2020}, started from the local minima of $|\Delta|$ on a grid of the strip $-3\le\Rea\lambda\le1.5$, $0\le\Ima\lambda\le40$. For each $(\alpha,\rho)$ we define the threshold $R_0^c(\rho)$ as the smallest $R_0\le60$ at which the count becomes positive, and compute it by bisection on the count with relative tolerance $2\times10^{-4}$. The Python scripts that reproduce all computations and figures are available from the corresponding author.
+We evaluate $\Delta$ with the closed forms~\eqref{eq:Ahat}. The integral $I_S$ is computed by Gauss--Legendre quadrature in the form $I_S(\lambda)=(\adag-a_2)e^{-\lambda\adag}\int_0^1e^{\lambda(\adag-a_2)s}s^{\mu_s}\dd s$\rev{, after the substitution $s=u^3$, which removes the singularity of $s^{\mu_s}$ at $s=0$ (nodes and weights from SciPy~\cite{Virtanen2020})}; the result agrees with the hypergeometric expression~\eqref{eq:IS} \rev{to within $10^{-13}$ for all the values of $\mu_s$ and $|\lambda|\le400$ used here}. Since a local root solver can miss roots, every stability statement below relies on Proposition~\ref{prop:Delta}\rev{, applied with explicit control of the truncation in frequency, of the change of argument between sampled points and of roots close to the imaginary axis. We sample $\Delta$ on the imaginary axis itself, at points $0=\omega_0<\omega_1<\dots<\omega_n=\Omega$, using the exact value $\Delta(0)=\ln R_0$; no shift of the contour into the right half-plane is needed. The truncation frequency $\Omega$ is chosen so that $\Phi(\Omega)\le0.9$, where $\Phi$ is the explicit bound~\eqref{eq:tailbound} of $|\Delta-1|$ in the closed right half-plane derived in the Appendix. Then $\Rea\Delta>0$ for $\Rea\lambda\ge0$, $|\Ima\lambda|\ge\Omega$, so the curve $\omega\mapsto\Delta(i\omega)$ cannot wind around the origin for $|\omega|\ge\Omega$; for the parameter sets used in this paper, $8\le\Omega\le210$. Starting from a uniform grid of step $0.02$, the grid is refined by bisection of intervals until
+\[
+L\,(\omega_{k+1}-\omega_k)+2\eta\le0.45\,|\Delta(i\omega_k)|\qquad(k=0,\dots,n-1),
+\]
+where $L$ is the explicit bound~\eqref{eq:lipbound} of $|\Delta'|$ in the closed right half-plane ($0.37\le L\le4.3$ here) and $\eta$ is an a posteriori estimate of the error in the evaluation of $\Delta$ (ten times the change produced by doubling the number of quadrature nodes; $\eta<10^{-10}$ in all cases). This condition implies the sampling criterion~\eqref{eq:sampling} with $\ep=0$, with a margin $2\eta$ for evaluation errors. Hence the sampled change of argument is exact, $\Delta$ has no zeros on the imaginary axis, and~\eqref{eq:count} gives the number of roots with $\Rea\lambda>0$, counted with multiplicity. The procedure is rigorous up to rounding errors in the floating-point evaluation of $\Delta$; we did not use interval arithmetic.} Individual roots are located with \rev{Newton's method}, started from the local minima of $|\Delta|$ on a grid of the strip $-3\le\Rea\lambda\le1.5$, $0\le\Ima\lambda\le40$. For each $(\alpha,\rho)$ we define the threshold $R_0^c(\rho)$ as the smallest $R_0\le60$ at which the count becomes positive, and \rev{estimate} it by bisection on the count with relative tolerance $2\times10^{-4}$. \rev{The thresholds are therefore numerical estimates. The counts at the end points of the final bisection interval are zero and positive, respectively, so a root crosses the imaginary axis inside that interval; that the count vanishes for every smaller $R_0$ was checked on a grid of $40$ values of $R_0$ in $(1,60]$, on which the count is zero below and positive above each of the thresholds reported below.} The Python scripts that reproduce all computations and figures are available from the corresponding author.
 
 \subsection{Stability thresholds}
 
@@ -380,7 +453,27 @@ Figure~\ref{fig:leading} follows the leading root for $\alpha=\beta=1$, $\rho=20
 
 Since Section~\ref{sec:hydra} varies $\mu_s$, we also computed the threshold as a function of $\mu_s$ (Figure~\ref{fig:mus}). The dependence is not monotone: $R_0^c$ attains its minimum near $\mu_s\approx1$ for $\rho=10$ ($R_0^c=7.51$), near $\mu_s\approx2$ for $\rho=20$ ($R_0^c=4.37$) and near $\mu_s\approx3$ for $\rho=40$ ($R_0^c=3.33$), and grows quickly for large $\mu_s$, when seniors are short-lived and contribute little to the size. The type of the destabilizing mode also depends on the senior life history. With a longer senior stage, $\adag=1.5$, and $\alpha=\beta=1$, $\rho=20$, the threshold rises to $R_0^c=6.72$, and at $R_0=10$ the leading pair has period $\approx1.67$ instead of $\approx0.42$.
 
-\paragraph{Interpretation.} In the present model every contribution to the size acts simultaneously on juvenile survival and on adult fertility; juveniles, adults and seniors differ only in when and for how long they contribute to $K$. Therefore the contrasting effects of $\alpha$ and $\rho$ cannot be attributed to different regulated vital rates, as in the dichotomy of Ebenman~\cite{Ebenman1987}; they must arise from the timing of the feedback. A cohort contributes through its juvenile weight immediately after birth, whereas its senior contribution arrives only after age $a_2$. The period of the oscillations at the threshold, $0.40$--$0.43$, lies between $a_1$ and $2a_1$ and is close to the mean age at reproduction, $a_1+s_A=0.445$ (with $s_A$ defined in~\eqref{eq:tau}). This is the range that Gurney and Nisbet~\cite{GurneyNisbet1985} and Murdoch et al.~\cite{Murdoch2002} associate with single-generation (cohort) cycles. With $\adag=1.5$, on the other hand, the dominant period exceeds $2a_1$, as in delayed-feedback cycles. These observations suggest that the destabilizing mechanism changes with the senior life history; a mechanistic explanation, for example through a systematic study of the period as a function of $a_1$, $a_2$ and $\adag$, is left for future work. For juvenile--adult competition, related conclusions are discussed in~\cite{CushingLi1989,CushingLi1991,CushingLi1992}.
+\paragraph{Interpretation.} In the present model every contribution to the size acts simultaneously on juvenile survival and on adult fertility; juveniles, adults and seniors differ only in when and for how long they contribute to $K$\rev{, and in how much they contribute to it at equilibrium}. Therefore the contrasting effects of $\alpha$ and $\rho$ cannot be attributed to different regulated vital rates, as in the dichotomy of Ebenman~\cite{Ebenman1987}; they must arise from the timing of the feedback \rev{and from the weighted contributions of the stages}. A cohort contributes through its juvenile weight immediately after birth, whereas its senior contribution arrives only after age $a_2$. The period of the oscillations at the threshold, $0.40$--$0.43$, lies between $a_1$ and $2a_1$ and is close to the mean age at reproduction, $a_1+s_A=0.445$ (with $s_A$ defined in~\eqref{eq:tau}). This is the range that Gurney and Nisbet~\cite{GurneyNisbet1985} and Murdoch et al.~\cite{Murdoch2002} associate with single-generation (cohort) cycles. With $\adag=1.5$, on the other hand, the dominant period exceeds $2a_1$, as in delayed-feedback cycles. \rev{Changing $\adag$, however, changes both the timing of the senior feedback and the senior contribution $\rho S^*$ to $K^*$, because $\St$ is proportional to $\adag-a_2$ by~\eqref{eq:occ}. To separate the two effects, Table~\ref{tab:timing} compares $\rho=20$ with $\rho=20\cdot0.3/(\adag-a_2)$, which keeps $\rho\St$ fixed. Since $\Jt$ and $\At$ do not depend on $\adag$, this adjustment keeps $v$, $B^*$, $J^*$, $A^*$ and the senior share $\rho S^*/K^*=\rho\St/v=0.614$ of the equilibrium size equal to their values for $\adag=0.9$. For a given duration, a larger senior contribution lowers $R_0^c$, consistently with Figure~\ref{fig:thresholds}; for a given contribution, a longer senior stage raises $R_0^c$, from $4.31$ for $\adag=0.75$ to $54.8$ for $\adag=1.5$. The period of the critical pair is nearly the same with and without the adjustment for $\adag\le1.2$ ($0.41$--$0.44$), and the long-period mode appears at $\adag=1.5$ in both cases (periods $1.75$ and $1.38$). Thus, within this comparison, the change of the destabilizing mode is associated with the duration of the senior stage rather than with its weighted contribution, whereas the value of the threshold depends on both.} These observations suggest that the destabilizing mechanism changes with the senior life history; a mechanistic explanation, for example through a systematic study of the period as a function of $a_1$, $a_2$ and $\adag$, is left for future work. For juvenile--adult competition, related conclusions are discussed in~\cite{CushingLi1989,CushingLi1991,CushingLi1992}.
+
+{\color{blue}
+\begin{table}[H]
+\begin{center}
+\caption{Duration of the senior stage versus its weighted equilibrium contribution ($\alpha=\beta=1$, $\mu_s=4.1$). For each $\adag$: senior weight $\rho$, senior share $\rho S^*/K^*=\rho\St/v$ of the equilibrium size, stability threshold $R_0^c$ and period $2\pi/\Ima\lambda$ of the pair that crosses the imaginary axis at $R_0^c$. Upper block: $\rho=20$; lower block: $\rho=20\cdot0.3/(\adag-a_2)$, which keeps $\rho\St$ fixed}
+\label{tab:timing}
+\begin{tabular}{ccccc}\hline
+$\adag$ & $\rho$ & $\rho S^*/K^*$ & $R_0^c$ & Period at $R_0^c$ \\\hline
+0.75 & 20 & 0.443 & 9.51 & 0.408 \\
+0.9 & 20 & 0.614 & 5.00 & 0.426 \\
+1.2 & 20 & 0.761 & 6.00 & 0.442 \\
+1.5 & 20 & 0.827 & 6.72 & 1.754 \\\hline
+0.75 & 40 & 0.614 & 4.31 & 0.415 \\
+0.9 & 20 & 0.614 & 5.00 & 0.426 \\
+1.2 & 10 & 0.614 & 12.8 & 0.437 \\
+1.5 & 6.67 & 0.614 & 54.8 & 1.382 \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+}
 
 \subsection{Validation by direct simulation of the PDE}\label{sec:pde}
 
@@ -407,12 +500,12 @@ $R_0$ & $\Rea\lambda_1$ & PDE growth rate, $N=900$ / $1800$ / $3600$ & Period (r
 \begin{figure}[H]
 \begin{center}
 \includegraphics[width=\textwidth]{figures/fig4_pde_validation.pdf}
-\caption{Direct simulation of the PDE ($\alpha=\beta=1$, $\rho=20$, $N=1800$). (a) Peak-to-trough amplitude of $B(t)/B^*$ for $R_0=4.5$ and $R_0=5.5$; the grey bands have slope $\Rea\lambda_1$ given by the characteristic equation. (b) Limit cycle for $R_0=5.5$. (c) Amplitude of the limit cycle versus $R_0$; the dashed curve is $1.88\sqrt{R_0-R_0^c}$}
+\caption{Direct simulation of the PDE ($\alpha=\beta=1$, $\rho=20$, $N=1800$). (a) Peak-to-trough amplitude of $B(t)/B^*$ for $R_0=4.5$ and $R_0=5.5$; the grey bands have slope $\Rea\lambda_1$ given by the characteristic equation. (b) Limit cycle for $R_0=5.5$. (c) Amplitude of the limit cycle versus $R_0$; the dashed curve is $1.88\sqrt{R_0-R_0^c}$\rev{, fitted to the three points closest to $R_0^c$; the grid refinement of these amplitudes is discussed in the text}}
 \label{fig:pde}
 \end{center}
 \end{figure}
 
-Figure~\ref{fig:pde} shows the nonlinear behaviour beyond the linear regime. Above the threshold the perturbation grows at the rate predicted by the leading root and saturates on a limit cycle with period $\approx0.425$. The amplitude of the cycle grows like $\sqrt{R_0-R_0^c}$ near the threshold, as expected for a supercritical Hopf bifurcation. Below the threshold, at $R_0=4.8$, a perturbation of $50\%$ of the equilibrium density decays to the equilibrium, so we found no evidence of bistability. The cycles are large even close to the threshold: at $R_0=5.5$ the birth rate oscillates between about $0.48B^*$ and $1.79B^*$. A rigorous Hopf bifurcation theory for age-structured models is developed in~\cite{MagalRuan2009}; verifying its nondegeneracy conditions for the present model is beyond the scope of this paper.
+Figure~\ref{fig:pde} shows the nonlinear behaviour beyond the linear regime. Above the threshold the perturbation grows at the rate predicted by the leading root and saturates on a limit cycle with period $\approx0.425$. The amplitude of the cycle grows \rev{approximately} like $\sqrt{R_0-R_0^c}$ near the threshold\rev{. To check that this is not a discretization artifact, we repeated the computation of panel (c) for $R_0\in\{5.05,5.1,5.25,5.5\}$ with $N=900$, $1800$ and $3600$. The amplitudes change by at most $0.063$ (in units of $B^*$, at $R_0=5.05$) between $N=900$ and $N=3600$ and converge with first order in $\Delta a$. For each $N$ the squared amplitude is approximately linear in $R_0$, with the same slope for the three grids, so that the amplitude is $\approx1.82\sqrt{R_0-R_{0,N}^c}$; the fitted values $R_{0,N}^c=4.964$, $4.976$ and $4.983$ lie slightly below $R_0^c$ and approach it as $N$ increases, consistently with the $O(\Delta a)$ shift of the growth rates in Table~\ref{tab:pde}. With the exact $R_0^c$, the fitted coefficient of $\sqrt{R_0-R_0^c}$ is $1.92$, $1.88$ and $1.86$ for $N=900$, $1800$ and $3600$.} Below the threshold, at $R_0=4.8$, a perturbation of $50\%$ of the equilibrium density decays to the equilibrium, so we found no evidence of bistability. The cycles are large even close to the threshold: at $R_0=5.5$ the birth rate oscillates between about \rev{$0.47B^*$ and $1.78B^*$}. \rev{The square-root growth of the amplitude and the absence of bistability are consistent with a supercritical Hopf bifurcation. However, we have not verified the conditions that determine the type of the bifurcation: a} rigorous Hopf bifurcation theory for age-structured models is developed in~\cite{MagalRuan2009}\rev{, and verifying its nondegeneracy conditions, including the sign of the coefficient that decides between the supercritical and the subcritical case, for the present model is beyond the scope of this paper. The supercritical character of the bifurcation is therefore a numerical observation, not a proven result.}
 
 %=====================================================================
 \section{Sensitivity of the equilibrium and Hydra effect}\label{sec:hydra}
@@ -423,7 +516,7 @@ In this section we study how the stage densities $J^*$, $A^*$, $S^*$ and the tot
 \subsection{Senior mortality}\label{sec:hydra1}
 
 \begin{theorem}\label{thm:hydra}
-Assume~\eqref{eq:rates}--\eqref{eq:hyp},~\eqref{eq:baseline} and~\eqref{eq:norm}, and let $\Jt,\At,\St,v$ be as in~\eqref{eq:occ}. Then the total equilibrium population is
+\rev{Let Assumptions~\ref{ass:reg} and~\ref{ass:mono} hold, with the three-stage rates~\eqref{eq:baseline} and the normalization~\eqref{eq:norm},} and let $\Jt,\At,\St,v$ be as in~\eqref{eq:occ}. Then the total equilibrium population is
 \begin{equation}\label{eq:Pwbar}
 P^*=\frac{K^*}{\wb},\qquad \wb:=\frac{K^*}{P^*}=\frac{\alpha\Jt+\beta\At+\rho\St}{\Jt+\At+\St},
 \end{equation}
@@ -450,14 +543,14 @@ which is~\eqref{eq:dPdmus}. The factor in front of the bracket in~\eqref{eq:dPdm
 \begin{corollary}\label{cor:hydra}
 Under the assumptions of Theorem~\ref{thm:hydra}:
 \begin{enumerate}
-\item[(a)] $\rho_c=\theta\alpha+(1-\theta)\beta$ with $\theta=\Jt/(\Jt+\At)\in(0,1)$. The weight $\theta$ depends on $R_0$ and on the juvenile and adult parameters ($\mu_j$, $\mu_a$, $\mu_1$, $a_1$, $a_2$ and, through $K^*$, on $\psi$ and $\varphi$), but not on $\mu_s$, $\adag$ or the weights. For the parameters of Table~\ref{tab:params} and $R_0=1.3$, $\theta=0.5414$.
+\item[(a)] $\rho_c=\theta\alpha+(1-\theta)\beta$ with $\theta=\Jt/(\Jt+\At)\in(0,1)$. The weight $\theta$ depends on $R_0$ and on the juvenile and adult parameters ($\mu_j$, $\mu_a$, $\mu_1$, $a_1$, $a_2$ and, through $K^*$, on $\psi$ and $\varphi$), but not on $\mu_s$, $\adag$ or the weights. \rev{Thus the criterion~\eqref{eq:rhoc} has the same form for all feedback functions satisfying Assumption~\ref{ass:mono}, but its threshold $\rho_c$ depends on $\psi$ and $\varphi$ through the equilibrium juvenile mortality $m=\mu_j+\mu_1\psi(K^*)$, which determines the occupancies $\Jt$ and $\At$, and can therefore change with the feedback functions.} For the parameters of Table~\ref{tab:params} and $R_0=1.3$, \rev{with the choices~\eqref{eq:choices},} $\theta=0.5414$.
 \item[(b)] If $\rho\ge\max\{\alpha,\beta\}$ and the three weights are not all equal, $P^*$ is strictly increasing in $\mu_s$.
 \item[(c)] If $\rho\le\min\{\alpha,\beta\}$ and the three weights are not all equal, $P^*$ is strictly decreasing in $\mu_s$.
 \end{enumerate}
 \end{corollary}
 
 \begin{remark}\label{rem:interpretation}
-Theorem~\ref{thm:hydra} has a simple interpretation. The equilibrium consumption $K^*$ is fixed by $R_0$ (Remark~\ref{rem:Kstar}), so the total number of individuals is that consumption divided by the mean consumption per individual. Removing seniors frees consumption that is taken up by juveniles and adults, and the total population grows exactly when the mean weight $\wb$ decreases, that is, when each removed senior consumed more than the average juvenile or adult that replaces it. The Hydra effect therefore concerns the number of individuals $P^*$; the regulated quantity $K^*$ is invariant. The robust part of the result is that juvenile density, adult density and the birth rate increase with senior mortality for every choice of weights with $\rho>0$, a form of stage-specific overcompensation~\cite{deRoos2007}; see~\cite{Schroder2014} for a review of positive population-level effects of mortality. Because the result holds for any $\psi,\varphi$ satisfying~\eqref{eq:hyp}, it is not an artifact of the exponential feedback~\eqref{eq:choices}. In the ODE model of~\cite{Sierra2025}, the condition for a Hydra effect in the absence of control of the non-transitional interactions between stages is
+Theorem~\ref{thm:hydra} has a simple interpretation. The equilibrium consumption $K^*$ is fixed by $R_0$ (Remark~\ref{rem:Kstar}), so the total number of individuals is that consumption divided by the mean consumption per individual. Removing seniors frees consumption that is taken up by juveniles and adults, and the total population grows exactly when the mean weight $\wb$ decreases, that is, when each removed senior consumed more than the average juvenile or adult that replaces it. The Hydra effect therefore concerns the number of individuals $P^*$; the regulated quantity $K^*$ is invariant. The robust part of the result is that juvenile density, adult density and the birth rate increase with senior mortality for every choice of weights with $\rho>0$, a form of stage-specific overcompensation~\cite{deRoos2007}; see~\cite{Schroder2014} for a review of positive population-level effects of mortality. \rev{Regarding the scope of the criterion,~\eqref{eq:rhoc} has the same form for all feedback functions satisfying Assumption~\ref{ass:mono}, so the mechanism is not tied to the exponential feedback~\eqref{eq:choices}. Its threshold $\rho_c$, however, depends on the juvenile and adult equilibrium occupancies $\Jt$ and $\At$, and can therefore change with the feedback functions (Corollary~\ref{cor:hydra}(a)). In the cases (b) and (c) of Corollary~\ref{cor:hydra}, in which $\rho$ does not lie strictly between $\alpha$ and $\beta$, the sign of $\partial P^*/\partial\mu_s$ is the same for every $\psi$ and $\varphi$; otherwise it depends on the value of $\theta$.} In the ODE model of~\cite{Sierra2025}, the condition for a Hydra effect in the absence of control of the non-transitional interactions between stages is
 \begin{equation}\label{eq:sierra}
 \big(f_S(R^*)-f_J(R^*)\big)\,g_A\big(f_A(R^*)\big)+\big(f_S(R^*)-f_A(R^*)\big)\big(g_J(f_J(R^*))+\mu_J\big)>0,
 \end{equation}
@@ -510,7 +603,7 @@ because $\widetilde{O}_i/N=f_i$, $w_i\widetilde{O}_i/v=w_if_i/\wb$ and $\sum_if_
 (c) Adult mortality: $\partial_{\mu_a}L=\partial_{\mu_a}\ln[(1-e^{-\mu_ah})/\mu_a]=-s_A$, hence $\partial_{\mu_a}K^*=-cs_A$ and $\partial_{\mu_a}m=-c\mu_1s_A$. The juvenile occupancy depends on $\mu_a$ only through $m$; $\At$ carries in addition the factor $(1-e^{-\mu_ah})/\mu_a$ and $\St$ the factor $e^{-\mu_ah}$. This gives the vector $\delta$ in~\eqref{eq:sens-a}, using $-a_1\partial_{\mu_a}m-s_A=-cs_A$.
 \end{proof}
 
-Proposition~\ref{prop:sens} separates two mechanisms. The term $\partial L/L$ is the \emph{reproductive effect}: a higher juvenile or adult mortality lowers the expected lifetime fertility $R_0$, hence the equilibrium consumption $K^*$, and pushes $P^*$ down. It is strictly negative for $\mu_j$ and $\mu_a$, vanishes for $\mu_s$, and dominates as $R_0\downarrow1$ ($L\downarrow0$). The covariance term is the \emph{compositional effect} of Theorem~\ref{thm:hydra}: it is positive when the stages that lose individuals are the heavily weighted ones, so that the freed consumption is taken up by more numerous, lighter individuals. Since $\mu_s$ is dimensionless while $\mu_j$ and $\mu_a$ are rates, the signs of~\eqref{eq:sens-s}--\eqref{eq:sens-a} can be compared but their magnitudes cannot. With the general feedback~\eqref{eq:hyp} the same decomposition holds, with $\partial_\theta\ln K^*$ obtained by differentiating $R(K^*)=1$ in~\eqref{eq:Rx2}.
+Proposition~\ref{prop:sens} separates two mechanisms. The term $\partial L/L$ is the \emph{reproductive effect}: a higher juvenile or adult mortality lowers the expected lifetime fertility $R_0$, hence the equilibrium consumption $K^*$, and pushes $P^*$ down. It is strictly negative for $\mu_j$ and $\mu_a$, vanishes for $\mu_s$, and dominates as $R_0\downarrow1$ ($L\downarrow0$). The covariance term is the \emph{compositional effect} of Theorem~\ref{thm:hydra}: it is positive when the stages that lose individuals are the heavily weighted ones, so that the freed consumption is taken up by more numerous, lighter individuals. Since $\mu_s$ is dimensionless while $\mu_j$ and $\mu_a$ are rates, the signs of~\eqref{eq:sens-s}--\eqref{eq:sens-a} can be compared but their magnitudes cannot. With \rev{general feedback functions satisfying Assumption~\ref{ass:mono}} the same decomposition holds, with $\partial_\theta\ln K^*$ obtained by differentiating $R(K^*)=1$ in~\eqref{eq:Rx2}.
 
 \begin{corollary}\label{cor:juvadult}
 Under the assumptions of Proposition~\ref{prop:sens}:
@@ -812,7 +905,7 @@ The authors declare there is no conflict of interest.
 \renewcommand{\theequation}{A.\arabic{equation}}
 %=====================================================================
 
-We derive~\eqref{eq:Ahat} from the definitions~\eqref{eq:Ahat-def}, using~\eqref{eq:pi} with $x=K^*$ and the notation~\eqref{eq:aux}.
+We derive~\eqref{eq:Ahat} from the definitions~\eqref{eq:Ahat-def} \rev{with the choices~\eqref{eq:choices} (so that $\kappa_\psi=\kappa_\varphi=1$)}, using~\eqref{eq:pi} with $x=K^*$ and the notation~\eqref{eq:aux}.
 
 \emph{The transform $\Ah{00}$.} On $[a_1,a_2)$, $b(a,K^*)=R_0b_Ae^{-K^*}$ and $\Pi(a)=e^{-ma_1-\mu_a(a-a_1)}$, so
 \begin{equation}
@@ -833,5 +926,55 @@ which gives the expression in~\eqref{eq:Ahat}, with $I_S$ as in~\eqref{eq:IS}. T
 -B^*\mu_1\,\frac{\alpha}{\lambda}\int_0^{a_1}\big(e^{-ma}-e^{-(\lambda+m)a}\big)\dd a=-B^*\mu_1\,\frac{\alpha}{\lambda}\left[\frac{1-e^{-ma_1}}{m}-\frac{1-E(\lambda)}{\lambda+m}\right].
 \end{equation}
 Adding the three parts gives the expression for $\Ah{11}$ in~\eqref{eq:Ahat}. Equivalently, $\Ah{11}$ is the Laplace transform of the kernel $A_{11}(t)=-B^*\int_0^{\infty}\mu_1(\sigma)A_{10}(t+\sigma)\dd\sigma$ of~\cite{IannelliMilner2017}, with $A_{10}(t)=\gamma(t)\Pi(t)$; the same holds for $\Ah{01}$ with $A_{00}(t)=b(t,K^*)\Pi(t)$.
+
+{\color{blue}
+\emph{Bounds used in the root count.} The following explicit bounds, valid for $\Rea\lambda\ge0$, control the truncation in frequency and the change of argument between sampled points in the root count of Section~\ref{sec:numerics}. Let $T:=\adag-a_2$.
+
+\emph{(i) Decay.} Let $\lambda\neq0$; since $\Rea\lambda\ge0$, we have $|\lambda+m|,|\lambda+\mu_a|\ge|\lambda|$. In~\eqref{eq:Ahat}, $|1-E(\lambda)|\le1+e^{-ma_1}$, $|1-e^{-(\lambda+\mu_a)h}|\le1+e^{-\mu_ah}$ and $|1-e^{-\lambda a_1}|\le2$. For the senior integral, $w(t):=\big((\adag-t)/T\big)^{\mu_s}$ decreases from $1$ to $0$ on $[a_2,\adag]$, and an integration by parts gives $\big|\int_{a_2}^{\adag}e^{-\lambda(t-s)}w(t)\dd t\big|\le2/|\lambda|$ for $0\le s\le a_1$; this bounds both $I_S(\lambda)$ ($s=0$) and $e^{\lambda a_1}I_S(\lambda)$ ($s=a_1$). In the terms that contain $g$, the growth of $g$ is compensated by the supports of the kernels: $g\,\Ah{00}=\lambda^{-1}(1-e^{-\lambda a_1})F/F(0)$, $g\,E=e^{-ma_1}\lambda^{-1}(1-e^{-\lambda a_1})$ and $g\,I_S=\lambda^{-1}\big(e^{\lambda a_1}I_S-I_S\big)$. Hence
+\begin{equation}\label{eq:decay}
+|\Ah{00}|\le\frac{c_{00}}{|\lambda|},\qquad |\Ah{10}|\le\frac{c_{10}}{|\lambda|},\qquad |g\,\Ah{00}|\le\frac{2c_{00}}{|\lambda|^2},\qquad |\Ah{11}|\le e_{11}(|\lambda|),\qquad e_{11}(r):=\mu_1B^*\left(\frac{\alpha\Jt}{r}+\frac{c_{11}}{r^2}\right),
+\end{equation}
+with
+\begin{equation}\label{eq:decay-const}
+\begin{aligned}
+c_{00}&=\frac{1+e^{-\mu_ah}}{F(0)},\qquad c_{10}=\alpha(1+e^{-ma_1})+\beta e^{-ma_1}(1+e^{-\mu_ah})+2\rho c_S,\\
+c_{11}&=\alpha(1+e^{-ma_1})+2\beta e^{-ma_1}(1+e^{-\mu_ah})+4\rho c_S .
+\end{aligned}
+\end{equation}
+Since $\Delta-1=-\Ah{00}-\Ah{11}+\Ah{00}\Ah{11}+B^*\Ah{10}\big(1+\mu_1g\,\Ah{00}\big)$ by~\eqref{eq:char} and~\eqref{eq:Ahat}, we conclude that, for $\Rea\lambda\ge0$ and $\lambda\ne0$,
+\begin{equation}\label{eq:tailbound}
+|\Delta(\lambda)-1|\le\Phi(|\lambda|),\qquad \Phi(r):=\frac{c_{00}}{r}+e_{11}(r)\left(1+\frac{c_{00}}{r}\right)+\frac{B^*c_{10}}{r}\left(1+\frac{2\mu_1c_{00}}{r^2}\right),
+\end{equation}
+where $\Phi$ is decreasing and $\Phi(r)=O(1/r)$ as $r\to\infty$.
+
+\emph{(ii) Lipschitz constant.} By~\eqref{eq:eigenU} and~\eqref{eq:Ahat-def}, each transform is the integral of $e^{-\lambda\tau}$, $\tau\ge0$, against a function of constant sign; for instance, $\Ah{11}(\lambda)=-B^*\mu_1\int_0^{\adag}\gamma(a)\Pi(a)\int_0^{\min\{a,a_1\}}e^{-\lambda(a-s)}\dd s\dd a$. Using $|e^{-\lambda\tau}|\le1$ and $|\partial_\lambda e^{-\lambda\tau}|\le\tau$ we get
+\begin{equation}\label{eq:kernelbounds}
+\begin{aligned}
+&|\Ah{00}|\le1,\qquad |\Ah{00}'|\le a_1+s_A,\qquad |\Ah{10}|\le v,\qquad |\Ah{10}'|\le v_1,\\
+&|\Ah{01}|\le B^*\mu_1a_1,\qquad |\Ah{01}'|\le B^*\mu_1a_1\big(\tfrac{a_1}{2}+s_A\big),\qquad |\Ah{11}|\le B^*\mu_1q_0,\qquad |\Ah{11}'|\le B^*\mu_1q_1,
+\end{aligned}
+\end{equation}
+where $s_A$ is defined in~\eqref{eq:tau} and, writing $a\wedge a_1:=\min\{a,a_1\}$,
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+v_1&=\int_0^{\adag}a\,\gamma(a)\Pi(a)\dd a,\qquad q_0=\int_0^{\adag}(a\wedge a_1)\,\gamma(a)\Pi(a)\dd a,\\
+q_1&=\int_0^{\adag}\Big[a\,(a\wedge a_1)-\tfrac12(a\wedge a_1)^2\Big]\gamma(a)\Pi(a)\dd a
+\end{aligned}
+\end{equation}
+are elementary integrals of~\eqref{eq:pi}. Differentiating~\eqref{eq:char} and using $|1-\Ah{00}|\le2$, $|a_{01}+\Ah{01}|\le B^*(1+\mu_1a_1)$ and $B^*v=K^*$, we obtain, for $\Rea\lambda\ge0$,
+\begin{equation}\label{eq:lipbound}
+|\Delta'(\lambda)|\le L:=(a_1+s_A)\big(1+\mu_1B^*q_0\big)+2\mu_1B^*q_1+(1+\mu_1a_1)B^*v_1+\mu_1a_1\big(\tfrac{a_1}{2}+s_A\big)K^* .
+\end{equation}
+
+\emph{(iii) Sampling criterion.} Let $\ep\ge0$ and $z_k=\ep+i\omega_k$, with $0=\omega_0<\omega_1<\dots<\omega_n=\Omega$, and assume that
+\begin{equation}\label{eq:sampling}
+L\,(\omega_{k+1}-\omega_k+2\ep)<|\Delta(z_k)|+|\Delta(z_{k+1})|\quad(k=0,\dots,n-1)\qquad\text{and}\qquad\Phi(\Omega)<1 .
+\end{equation}
+Then (1) the change of the continuous argument of $\Delta(\ep+i\omega)$ over $[\omega_k,\omega_{k+1}]$ equals the principal value $\operatorname{Arg}\big(\Delta(z_{k+1})/\Delta(z_k)\big)\in(-\pi,\pi)$; (2) $|\Delta-1|<1$ on $\{\Rea\lambda\ge0,\ |\lambda|\ge\Omega\}$, so that $\Delta$ has no zeros there and the change of argument over $[\Omega,\infty)$ equals $-\operatorname{Arg}\Delta(z_n)$; (3) $\Delta$ has no zeros in the strip $0\le\Rea\lambda\le\ep$. Consequently,
+\begin{equation}\label{eq:count}
+N=-\frac1\pi\left[\sum_{k=0}^{n-1}\operatorname{Arg}\frac{\Delta(z_{k+1})}{\Delta(z_k)}-\operatorname{Arg}\Delta(z_n)\right]
+\end{equation}
+is exactly the number of roots of $\Delta$ with $\Rea\lambda>0$, counted with multiplicity, and $\Delta$ has no roots on the imaginary axis. Indeed, (2) is~\eqref{eq:tailbound}. For (1), set $d_k:=|\Delta(z_k)|$, $\delta_k:=\omega_{k+1}-\omega_k$ and $t_k:=(d_k-d_{k+1}+L\delta_k)/(2L)\in[0,\delta_k]$. By~\eqref{eq:lipbound}, the image of $[\omega_k,\omega_k+t_k]$ lies in the disc of centre $\Delta(z_k)$ and radius $Lt_k<d_k$, and the image of $[\omega_k+t_k,\omega_{k+1}]$ in the disc of centre $\Delta(z_{k+1})$ and radius $L(\delta_k-t_k)<d_{k+1}$. Neither disc contains the origin, so the argument changes by less than $\pi/2$ on each piece, and the total change, which lies in $(-\pi,\pi)$, must be the principal value. The same discs show that $|\Delta(\ep+i\omega)|\ge(d_k+d_{k+1}-L\delta_k)/2>L\ep$ on $[\omega_k,\omega_{k+1}]$, while $|\Delta(x+i\omega)-\Delta(\ep+i\omega)|\le L(\ep-x)$ for $0\le x\le\ep$; together with (2) and the symmetry $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ this gives (3). Finally,~\eqref{eq:count} follows from (1)--(3) and the argument principle applied on the line $\Rea\lambda=\ep$, as in Proposition~\ref{prop:Delta}.
+}
 
 \end{document}

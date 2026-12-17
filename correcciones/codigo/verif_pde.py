@@ -1,4 +1,4 @@
-"""P1 -- verification of the PDE numbers quoted in Section 5.3 (Table 2, Figure 4 text).
+"""P1 -- verification of the PDE numbers quoted in Section 5.3 (Table 2 of the submitted version = Table 3 of the revised one, Figure 4 text).
 
 Re-runs the original solver (pde.py in the repository root) and prints:
   * Table 2: growth rate of the peak-to-trough amplitude of B(t) on 8<=t<=25

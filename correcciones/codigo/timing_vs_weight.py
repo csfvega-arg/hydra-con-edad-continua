@@ -8,7 +8,8 @@ senior contribution rho*S~ to v = alpha J~ + beta A~ + rho S~.  We compare
       senior share rho S*/K* of the equilibrium size -- equal to its value for a_dag = 0.9.
 For each a_dag we report the threshold R0^c (smallest R0 <= 60 with a positive root count,
 bisection with relative tolerance 1e-4), the crossing pair Im(lambda) and its period
-2 pi/Im(lambda) at R0^c, and the period of the leading pair at R0 = 10.
+2 pi/Im(lambda) at R0^c, the period of the leading pair at R0 = 10, and whether the count is
+zero below and positive above R0^c on a grid of 40 values of R0 in (1,60].
 Counts use the controlled procedure of count_controlled.py.  Deterministic.
 Run:  python3 timing_vs_weight.py
 """
@@ -55,7 +56,11 @@ def job(args):
     Rc = thr(rho, ad)
     zc = crossing(Rc * 1.0002, rho, ad) if Rc else None
     z10 = crossing(10.0, rho, ad)
-    return dict(case=case, ad=ad, rho=rho, senior_share=float(share), rhoSt=float(rho * M.St), Rc=Rc,
+    # sign pattern of the count on 40 log-spaced R0 in (1,60] (zero below Rc, positive above)
+    grid = np.geomspace(1.0001, 60, 40)
+    cnts = [cnt(R, rho, ad) for R in grid]
+    mono = all((c == 0) == (R < Rc) for c, R in zip(cnts, grid) if not (Rc * (1 - 1e-4) <= R <= Rc))
+    return dict(monotone=mono, case=case, ad=ad, rho=rho, senior_share=float(share), rhoSt=float(rho * M.St), Rc=Rc,
                 Im_c=None if zc is None else float(abs(zc.imag)), Re_c=None if zc is None else float(zc.real),
                 period_c=None if zc is None else float(2 * np.pi / abs(zc.imag)),
                 lead10=[float(z10.real), float(abs(z10.imag))],
