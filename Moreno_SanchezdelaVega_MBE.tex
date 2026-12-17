@@ -1,0 +1,810 @@
+\documentclass{aims}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{txfonts}
+\def\typeofarticle{Research article}
+\def\currentvolume{x}
+\def\currentissue{x}
+\def\currentyear{2026}
+\def\currentmonth{}
+\def\ppages{xxx--xxx}
+\def\DOI{}
+\def\Received{}
+\def\Revised{}
+\def\Accepted{}
+\def\Published{}
+
+\newcommand{\ep}{\varepsilon}
+\newcommand{\eps}[1]{{#1}_{\varepsilon}}
+
+\numberwithin{equation}{section}
+\raggedbottom
+\DeclareMathOperator*{\essinf}{ess\,inf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% theorem-like environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% notation
+\newcommand{\adag}{a^{\dagger}}
+\newcommand{\Jt}{\widetilde{J}}
+\newcommand{\At}{\widetilde{A}}
+\newcommand{\St}{\widetilde{S}}
+\newcommand{\wb}{\bar{w}}
+\newcommand{\Ah}[1]{\widehat{A}_{#1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\begin{document}
+
+\title{Non-local vital rate dynamics in a three-stage population}
+
+\author{%
+  Rodrigo Moreno\affil{1,}\corrauth{}
+  and
+  Constanza S\'anchez de la Vega\affil{2}
+}
+
+% \shortauthors is used in copyright information in the end of the paper
+\shortauthors{the Author(s)}
+
+\address{%
+  \addr{\affilnum{1}}{Mathematics Department, Austral University, Mariano Acosta 1611, Pilar, Buenos Aires, Argentina}
+  \addr{\affilnum{2}}{Instituto de C\'alculo (UBA--CONICET) and Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Ciudad Universitaria, Pabell\'on I, C1428EGA, Buenos Aires, Argentina}}
+
+% corresponding author
+\corraddr{Email: RMoreno@austral.edu.ar.}
+
+\begin{abstract}
+We analyze a nonlinear age-structured model of Gurtin--MacCamy type for a population divided into juveniles, adults and post-reproductive seniors, in which juvenile mortality and adult fertility are regulated by a single non-local size $K=\alpha J+\beta A+\rho S$. Because density-dependent mortality acts on juveniles only, a non-trivial equilibrium exists if and only if the net reproduction number $R_0$ exceeds one, and its size $K^*$ depends neither on the weights nor on the senior life history; for the exponential feedback considered here, $K^*=\ln R_0/(1+\mu_1a_1)$ and every equilibrium quantity is explicit. We derive the characteristic equation of the linearization, show that it is invariant under a common rescaling of the weights, count its unstable roots with the argument principle and validate them against direct simulations of the partial differential equation. Stability is lost through a pair of complex roots, in a Hopf bifurcation that the simulations indicate to be supercritical; the critical value of $R_0$ decreases with the relative senior weight, increases with the relative juvenile weight and depends non-monotonically on senior mortality. Since $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. Consequently, for any monotone feedback functions, the total population increases with senior mortality (Hydra effect) if and only if $\rho$ exceeds a weighted mean $\rho_c$ of $\alpha$ and $\beta$ that does not depend on senior mortality, whereas juvenile density, adult density and the birth rate increase with senior mortality for every choice of weights. Juvenile and adult mortality carry an additional, strictly negative reproductive term; hence, near the persistence threshold the Hydra effect is exclusive to the senior stage, while for larger $R_0$ adult mortality can also produce a weak Hydra effect at stable equilibria.
+\end{abstract}
+
+\keywords{age-structured population; non-local density dependence; Gurtin--MacCamy model; characteristic equation; Hopf bifurcation; Hydra effect; stage-specific overcompensation; post-reproductive stage}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Population dynamics depend on a variety of interacting phenomena, and the age structure of a population is among the most influential. Age-structured models have been used to study the interaction among individuals sharing resources, cannibalism~\cite{Cushing1991cannibalism,Frauenthal1983,Diekmann1986}, intraspecific competition~\cite{Cushing1991delay,CushingLi1989}, interspecific interactions~\cite{CushingSaleem1982,GurtinLevine1979}, density regulation of the logistic type and Allee effects~\cite{Cushing1994,Cushing2014,VeprauskasCushing2017}, among other phenomena.
+
+Among ordinary differential equation (ODE) models, de~Roos~\cite{deRoos2018} analyzes a consumer--resource model with juvenile and adult stages, and Sierra et al.~\cite{Sierra2025} consider a population with three stages (juveniles, adults and seniors) in which seniors may cooperate with or compete against younger individuals. Concerning the effect of competition on stability, Cushing and Li~\cite{CushingLi1992} show that density-dependent juvenile growth typically destabilizes equilibria, producing generation cycles, although it can also stabilize systems with complex dynamics; Ebenman~\cite{Ebenman1987} shows that the effect of competition between age classes depends on the vital rate it regulates, being stabilizing when survival is affected and destabilizing when reproduction is impaired. The model of~\cite{Sierra2025} also exhibits a \emph{Hydra effect}: a higher mortality of seniors can increase the equilibrium size of the whole population. The Hydra effect, an increase of equilibrium population size in response to an increase of a per-capita mortality rate, has a long history in population ecology; its mechanisms are reviewed in~\cite{Abrams2009,Schroder2014}. In stage-structured consumer--resource models, increased mortality can also raise the density or biomass of particular stages, a phenomenon known as stage-specific overcompensation~\cite{deRoos2007}.
+
+In parallel, the theory of age-structured population dynamics based on partial differential equations (PDE) developed from the McKendrick--von Foerster equation into the nonlinear Gurtin--MacCamy model~\cite{GurtinMacCamy1974}. In contrast with stage-structured ODE models, in which mortality is constant within each compartment, a density $p(a,t)$ allows mortality $\mu(a)$ and fertility $b(a)$ to vary with age, and both rates can depend on a size $K(t)$ computed from the population at time $t$; see~\cite{Rorres1976} for an interpretation of different choices of size. Iannelli and Milner~\cite{IannelliMilner2017} study such models for a population divided into juveniles and adults, with fertility restricted to adults. The stability of steady states is usually analyzed through a characteristic equation whose roots can be computed explicitly only in special cases; in some cases the PDE can be reduced to delay differential equations~\cite{Cushing1991delay,May1974}.
+
+In this paper we study a population divided into juveniles, adults and seniors, in which a single size, given by a weighted sum of the three stages, increases juvenile mortality and decreases adult fertility. The model can be rewritten as a delay integro-differential equation, but we work directly with the PDE formulation, following the approach of~\cite{IannelliMilner2017} for the two-stage model. Our contributions are the following.
+\begin{enumerate}
+\item[(i)] The non-trivial equilibrium exists if and only if $R_0>1$ and is given in closed form. Its size $K^*$ does not depend on the weights or on the senior life history, for any monotone feedback functions.
+\item[(ii)] We derive the characteristic equation, prove that it is invariant under a common rescaling of the weights, and map the stability boundary with a root count certified by the argument principle. The roots are validated against direct simulations of the PDE, which also show that the oscillatory loss of stability is a supercritical Hopf bifurcation.
+\item[(iii)] Since $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. This yields a necessary and sufficient condition for a Hydra effect in senior mortality that holds for any monotone feedback functions, and shows that juvenile density, adult density and the birth rate always increase with senior mortality.
+\item[(iv)] Comparing with juvenile and adult mortality, we separate a reproductive effect, which only these mortalities carry, from a compositional effect shared by all stages, and we quantify when each stage can produce a Hydra effect.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:model} formulates the model. Section~\ref{sec:equilibrium} obtains the equilibrium. Section~\ref{sec:linear} derives the characteristic equation and its main properties. Section~\ref{sec:numerics} maps the stability boundary and validates it against simulations of the PDE. Section~\ref{sec:hydra} analyzes the sensitivity of the equilibrium to stage-specific mortality and the Hydra effect. Section~\ref{sec:conclusions} concludes. The closed forms of the Laplace transforms are derived in the Appendix.
+
+%=====================================================================
+\section{Model formulation}\label{sec:model}
+%=====================================================================
+
+Let $p(a,t)$ denote the density of individuals of age $a$ at time $t$. The population is divided into juveniles, adults and seniors,
+\begin{equation}\label{eq:stages}
+J(t)=\int_0^{a_1}p(a,t)\dd a,\qquad A(t)=\int_{a_1}^{a_2}p(a,t)\dd a,\qquad S(t)=\int_{a_2}^{\adag}p(a,t)\dd a,
+\end{equation}
+where $a_1$, $a_2$ and $\adag$ are the maturation age, the age at the end of reproduction and the maximum lifespan. The dynamics are given by
+\begin{equation}\label{eq:model}
+\begin{aligned}
+&p_t(a,t)+p_a(a,t)+\mu\big(a,K(t)\big)p(a,t)=0, && 0<a<\adag,\ t>0,\\
+&p(0,t)=B(t):=\int_0^{\adag}b\big(\sigma,K(t)\big)p(\sigma,t)\dd\sigma, && t>0,\\
+&p(a,0)=p_0(a), && 0\le a<\adag,\\
+&K(t)=\int_0^{\adag}\gamma(\sigma)p(\sigma,t)\dd\sigma, && t\ge 0,
+\end{aligned}
+\end{equation}
+where $p_0\in L^1(0,\adag)$, $p_0\ge0$, is the initial density and $B(t)$ is the total birth rate. The vital rates are
+\begin{equation}\label{eq:rates}
+\mu(a,x)=\mu_0(a)+\mu_1(a)\psi(x),\qquad b(a,x)=R_0\,b_0(a)\,\varphi(x),
+\end{equation}
+where $\mu_0\in L^1_{\mathrm{loc}}([0,\adag))$, $\mu_0\ge0$ and $\int_0^{\adag}\mu_0(\sigma)\dd\sigma=+\infty$ is the baseline mortality, $b_0$ is the baseline fertility and $R_0>0$ is the net reproduction number defined below. For the remaining functions we assume
+\begin{equation}\label{eq:hyp}
+\begin{aligned}
+&\mu_1\in L^\infty(0,\adag),\ \mu_1\ge0;\qquad \psi,\varphi\in C[0,\infty)\cap C^1(0,\infty),\\
+&\psi\ge0,\ \psi'>0,\ \psi(0)=0,\ \psi(+\infty)=+\infty;\qquad
+\varphi\ge0,\ \varphi'<0,\ \varphi(0)=1,\ \varphi(+\infty)=0.
+\end{aligned}
+\end{equation}
+The equilibrium results of Section~\ref{sec:equilibrium} and the Hydra condition of Section~\ref{sec:hydra1} hold under~\eqref{eq:hyp}. For the linearization and the numerical computations we follow~\cite{IannelliMilner2017} and take
+\begin{equation}\label{eq:choices}
+\psi(x)=x,\qquad \varphi(x)=e^{-x}.
+\end{equation}
+The baseline rates reflect the three-stage life history:
+\begin{equation}\label{eq:baseline}
+\begin{aligned}
+\mu_0(a)&=\mu_j\chi_{[0,a_1)}(a)+\mu_a\chi_{[a_1,a_2)}(a)+\frac{\mu_s}{\adag-a}\,\chi_{[a_2,\adag)}(a),\\
+\mu_1(a)&=\mu_1\chi_{[0,a_1)}(a),\qquad b_0(a)=b_A\chi_{[a_1,a_2)}(a),
+\end{aligned}
+\end{equation}
+with $\mu_j,\mu_a\ge0$, $\mu_s>0$, $\mu_1\ge0$ and $b_A>0$; with a slight abuse of notation, $\mu_1$ denotes both the function and its constant value on $[0,a_1)$. Mortality is constant in the juvenile and adult stages. In the senior stage it grows like $\mu_s/(\adag-a)$, so that $\int_0^{\adag}\mu_0=+\infty$ (this requires $\mu_s>0$) and survival vanishes at the maximum age. Note that $\mu_s$ is dimensionless, while $\mu_j$, $\mu_a$ are rates. Density-dependent mortality acts on juveniles only, and only adults reproduce.
+
+The size is
+\begin{equation}\label{eq:size}
+\gamma(a)=\alpha\chi_{[0,a_1)}(a)+\beta\chi_{[a_1,a_2)}(a)+\rho\chi_{[a_2,\adag)}(a),\qquad
+K(t)=\alpha J(t)+\beta A(t)+\rho S(t),
+\end{equation}
+with $\alpha,\beta,\rho\ge0$ not all zero. $K$ can be interpreted as the amount of resource consumed per unit time: the weights $\alpha,\beta,\rho$ are the consumption of a juvenile, an adult and a senior, and a larger $K$ raises juvenile mortality and lowers adult fertility through~\eqref{eq:hyp}. A size dominated by seniors corresponds, for instance, to $\max\{\alpha,\beta\}\ll\rho$.
+
+The survival probability from birth to age $a$ under the baseline mortality, and under the full mortality when the size is held at a constant value $x$, are
+\begin{equation}\label{eq:survival}
+\pi_0(a)=e^{-\int_0^a\mu_0(\sigma)\dd\sigma},\qquad
+\pi(a,x)=e^{-\int_0^a\mu(\sigma,x)\dd\sigma}=\pi_0(a)\,e^{-\psi(x)\int_0^a\mu_1(\sigma)\dd\sigma}.
+\end{equation}
+Under~\eqref{eq:baseline}, writing $h:=a_2-a_1$ and $m(x):=\mu_j+\mu_1\psi(x)$,
+\begin{equation}\label{eq:pi}
+\pi(a,x)=
+\begin{cases}
+e^{-m(x)a}, & 0\le a<a_1,\\[2pt]
+e^{-m(x)a_1-\mu_a(a-a_1)}, & a_1\le a<a_2,\\[2pt]
+e^{-m(x)a_1-\mu_ah}\left(\dfrac{\adag-a}{\adag-a_2}\right)^{\mu_s}, & a_2\le a<\adag.
+\end{cases}
+\end{equation}
+For $a\ge a_1$ the logistic factor is the constant $e^{-\mu_1a_1\psi(x)}$: the size raises the mortality of an individual only while it is a juvenile, and its effect on the older stages is the reduced probability of reaching them.
+
+As in~\cite{IannelliMilner2017}, the baseline fertility is normalized by
+\begin{equation}\label{eq:norm}
+\int_0^{\adag}b_0(a)\pi_0(a)\dd a=1
+\quad\Longleftrightarrow\quad
+b_A\,e^{-\mu_ja_1}\,\frac{1-e^{-\mu_ah}}{\mu_a}=1,
+\end{equation}
+so that $R_0$ is the expected number of offspring of a newborn in the absence of density effects.
+
+The vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$. Under these conditions, existence and uniqueness of a nonnegative solution of~\eqref{eq:model} follow from~\cite[Theorem~5.1]{IannelliMilner2017}.
+
+%=====================================================================
+\section{Equilibrium}\label{sec:equilibrium}
+%=====================================================================
+
+An equilibrium is a time-independent solution $p(a,t)=p^*(a)$ with constant size $K^*=\int_0^{\adag}\gamma p^*$ and constant birth rate $B^*=\int_0^{\adag}b(\cdot,K^*)p^*$. It satisfies $(p^*)'(a)+\mu(a,K^*)p^*(a)=0$ and $p^*(0)=B^*$, so $p^*(a)=B^*\pi(a,K^*)$. The trivial equilibrium $p^*\equiv0$ always exists. When the size is held at $x$, the net reproduction number is
+\begin{equation}\label{eq:Rx}
+R(x)=\int_0^{\adag}b(a,x)\pi(a,x)\dd a .
+\end{equation}
+
+\begin{lemma}\label{lem:R}
+Under~\eqref{eq:rates}--\eqref{eq:hyp}, \eqref{eq:baseline} and~\eqref{eq:norm},
+\begin{equation}\label{eq:Rx2}
+R(x)=R_0\,\varphi(x)\,e^{-\mu_1a_1\psi(x)}.
+\end{equation}
+There exists $K^*>0$ with $R(K^*)=1$ if and only if $R_0>1$, and it is unique. For the choices~\eqref{eq:choices},
+\begin{equation}\label{eq:Kstar}
+R(x)=R_0\,e^{-(1+\mu_1a_1)x},\qquad K^*=\frac{\ln R_0}{1+\mu_1a_1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integrand in~\eqref{eq:Rx} vanishes outside $[a_1,a_2)$, the support of $b_0$. For $a\in[a_1,a_2)$, $\int_0^a\mu_1=\mu_1a_1$, so by~\eqref{eq:survival} the logistic factor is the constant $e^{-\mu_1a_1\psi(x)}$ and, by~\eqref{eq:norm}, $R(x)=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}\int_0^{\adag}b_0\pi_0=R_0\varphi(x)e^{-\mu_1a_1\psi(x)}$. By~\eqref{eq:hyp}, $R$ is continuous and strictly decreasing, with $R(0)=R_0$ and $R(+\infty)=0$; hence $R(x)=1$ has a positive solution if and only if $R_0>1$, and the solution is unique. With~\eqref{eq:choices}, solving $R_0e^{-(1+\mu_1a_1)K^*}=1$ gives~\eqref{eq:Kstar}.
+\end{proof}
+
+\begin{remark}\label{rem:Kstar}
+The equilibrium size $K^*$ is determined by $R(K^*)=1$ alone. Since seniors do not reproduce and density dependence acts before age $a_2$, $K^*$ does not depend on the weights $(\alpha,\beta,\rho)$ nor on the senior parameters $\mu_s$ and $\adag$, for any $\psi,\varphi$ satisfying~\eqref{eq:hyp}. The weights only decide how a fixed amount of consumption $K^*$ is distributed among the stages. This structural fact drives the sensitivity analysis of Section~\ref{sec:hydra}.
+\end{remark}
+
+Let $K^*$ be as in Lemma~\ref{lem:R}. We introduce the total juvenile mortality at equilibrium and the per-birth stage occupancies,
+\begin{equation}\label{eq:occ}
+\begin{aligned}
+m&:=\mu_j+\mu_1\psi(K^*),\qquad
+\Jt:=\int_0^{a_1}\pi(a,K^*)\dd a=\frac{1-e^{-ma_1}}{m},\\
+\At&:=\int_{a_1}^{a_2}\pi(a,K^*)\dd a=e^{-ma_1}\,\frac{1-e^{-\mu_ah}}{\mu_a},\\
+\St&:=\int_{a_2}^{\adag}\pi(a,K^*)\dd a=e^{-ma_1-\mu_ah}\,\frac{\adag-a_2}{\mu_s+1},\qquad
+v:=\int_0^{\adag}\gamma(a)\pi(a,K^*)\dd a=\alpha\Jt+\beta\At+\rho\St .
+\end{aligned}
+\end{equation}
+The expression for $\St$ follows from~\eqref{eq:pi} with the substitution $u=(\adag-a)/(\adag-a_2)$.
+
+\begin{theorem}\label{thm:equilibrium}
+Under the assumptions of Lemma~\ref{lem:R}, problem~\eqref{eq:model} has a non-trivial equilibrium if and only if $R_0>1$, and it is unique:
+\begin{equation}\label{eq:pstar}
+p^*(a)=B^*\pi(a,K^*),\qquad B^*=\frac{K^*}{v},
+\end{equation}
+with $\pi(\cdot,K^*)$ given by~\eqref{eq:pi}. The stage densities are
+\begin{equation}\label{eq:JAS}
+J^*=B^*\Jt,\qquad A^*=B^*\At,\qquad S^*=B^*\St,\qquad P^*:=J^*+A^*+S^*=K^*\,\frac{\Jt+\At+\St}{v}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Any equilibrium has the form $p^*=B^*\pi(\cdot,K^*)$. Substituting into the birth condition gives $B^*=B^*R(K^*)$, so a non-trivial equilibrium ($B^*>0$) requires $R(K^*)=1$, i.e.\ $K^*$ is the value of Lemma~\ref{lem:R}, which exists if and only if $R_0>1$. Substituting into the definition of the size gives $K^*=B^*v$, hence $B^*=K^*/v$. Uniqueness follows from the uniqueness of $K^*$, and~\eqref{eq:JAS} follows by integrating~\eqref{eq:pstar} over each stage.
+\end{proof}
+
+\begin{proposition}\label{prop:scaling-eq}
+Replacing the weights $(\alpha,\beta,\rho)$ by $(c\alpha,c\beta,c\rho)$, $c>0$, leaves $K^*$, $m$, $\Jt$, $\At$, $\St$ unchanged and divides $p^*$, $B^*$, $J^*$, $A^*$, $S^*$ and $P^*$ by $c$.
+\end{proposition}
+
+\begin{proof}
+$K^*$ and the occupancies do not depend on the weights (Remark~\ref{rem:Kstar}), while $v$ is multiplied by $c$. The claim follows from~\eqref{eq:pstar}--\eqref{eq:JAS}.
+\end{proof}
+
+%=====================================================================
+\section{Linearization and characteristic equation}\label{sec:linear}
+%=====================================================================
+
+From now on we use the choices~\eqref{eq:choices}, so that $\psi'=1$ and $\partial_xb(a,x)=-b(a,x)$. Let $R_0>1$ and write $\Pi(a):=\pi(a,K^*)$. Setting $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$ and keeping first-order terms, we obtain
+\begin{equation}\label{eq:lin}
+\begin{aligned}
+&u_t+u_a+\mu(a,K^*)u=-\mu_1(a)\,p^*(a)\,k(t),\\
+&\eta(t)=u(0,t)=\int_0^{\adag}b(a,K^*)u(a,t)\dd a-B^*R(K^*)\,k(t),\qquad
+k(t)=\int_0^{\adag}\gamma(a)u(a,t)\dd a,
+\end{aligned}
+\end{equation}
+where we used $\int_0^{\adag}\partial_xb(a,K^*)p^*(a)\dd a=-B^*R(K^*)=-B^*$. We look for solutions $u=e^{\lambda t}U(a)$, $\eta=e^{\lambda t}\eta_0$, $k=e^{\lambda t}k_0$ with $\lambda\in\mathbb{C}$. The first equation in~\eqref{eq:lin} becomes $U'+(\lambda+\mu(a,K^*))U=-\mu_1(a)B^*\Pi(a)k_0$ with $U(0)=\eta_0$, whose solution is
+\begin{equation}\label{eq:eigenU}
+U(a)=\Pi(a)e^{-\lambda a}\big[\eta_0-B^*k_0\,G(a,\lambda)\big],\qquad
+G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^{\lambda s}\dd s .
+\end{equation}
+Substituting~\eqref{eq:eigenU} into the birth and size conditions gives the linear system
+\begin{equation}\label{eq:system}
+\eta_0=\Ah{00}(\lambda)\eta_0+\big(a_{01}+\Ah{01}(\lambda)\big)k_0,\qquad
+k_0=\Ah{10}(\lambda)\eta_0+\Ah{11}(\lambda)k_0,
+\end{equation}
+with $a_{01}=-B^*$ and
+\begin{equation}\label{eq:Ahat-def}
+\begin{aligned}
+\Ah{00}(\lambda)&=\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)\dd a, &
+\Ah{01}(\lambda)&=-B^*\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)G(a,\lambda)\dd a,\\
+\Ah{10}(\lambda)&=\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)\dd a, &
+\Ah{11}(\lambda)&=-B^*\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)G(a,\lambda)\dd a .
+\end{aligned}
+\end{equation}
+These functions are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}. Nontrivial solutions of~\eqref{eq:system} exist if and only if $\lambda$ is a root of the characteristic equation
+\begin{equation}\label{eq:char}
+\Delta(\lambda):=\big(1-\Ah{00}(\lambda)\big)\big(1-\Ah{11}(\lambda)\big)-\Ah{10}(\lambda)\big(a_{01}+\Ah{01}(\lambda)\big)=0 .
+\end{equation}
+By~\cite[Theorem~6.1]{IannelliMilner2017}, $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
+
+\paragraph{Closed forms.} Let
+\begin{equation}\label{eq:aux}
+E(\lambda)=e^{-(\lambda+m)a_1},\qquad F(\lambda)=\frac{1-e^{-(\lambda+\mu_a)h}}{\lambda+\mu_a},\qquad g(\lambda)=\frac{e^{\lambda a_1}-1}{\lambda},\qquad c_S=e^{-ma_1-\mu_ah},
+\end{equation}
+with $F(0)=(1-e^{-\mu_ah})/\mu_a$ and $g(0)=a_1$. As shown in the Appendix,
+\begin{equation}\label{eq:Ahat}
+\begin{aligned}
+\Ah{00}(\lambda)&=\frac{e^{-\lambda a_1}F(\lambda)}{F(0)},\qquad
+\Ah{01}(\lambda)=-B^*\mu_1\,g(\lambda)\,\Ah{00}(\lambda),\\
+\Ah{10}(\lambda)&=\alpha\,\frac{1-E(\lambda)}{\lambda+m}+\beta\,E(\lambda)F(\lambda)+\rho\,c_S\,I_S(\lambda),\\
+\Ah{11}(\lambda)&=-B^*\mu_1\left\{\frac{\alpha}{\lambda}\left[\frac{1-e^{-ma_1}}{m}-\frac{1-E(\lambda)}{\lambda+m}\right]+g(\lambda)\Big[\beta\,E(\lambda)F(\lambda)+\rho\,c_S\,I_S(\lambda)\Big]\right\},
+\end{aligned}
+\end{equation}
+where
+\begin{equation}\label{eq:IS}
+I_S(\lambda):=\int_{a_2}^{\adag}e^{-\lambda t}\left(\frac{\adag-t}{\adag-a_2}\right)^{\mu_s}\dd t
+=\frac{\adag-a_2}{\mu_s+1}\,e^{-\lambda\adag}\,M\big(\mu_s+1,\mu_s+2,\lambda(\adag-a_2)\big),
+\end{equation}
+and $M$ is Kummer's confluent hypergeometric function. At $\lambda=0$ the bracket multiplying $\alpha/\lambda$ in $\Ah{11}$ is replaced by its limit $-\frac{\dd}{\dd m}\big[(1-e^{-ma_1})/m\big]$. Note that $\Ah{00}$ depends only on the adult stage: it is the Laplace transform of the age distribution of reproduction at equilibrium, and it depends neither on $R_0$ nor on the weights.
+
+\begin{proposition}\label{prop:Delta}
+Let $R_0>1$. The function $\Delta$ is entire, satisfies $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ and
+\begin{equation}\label{eq:Delta0}
+\Delta(0)=\ln R_0>0,
+\end{equation}
+and $\Delta(\lambda)\to1$ as $|\lambda|\to\infty$ with $\Rea\lambda\ge0$. Consequently, $\lambda=0$ is never a root and, if $\Delta$ has no zeros on the imaginary axis, the number of roots with $\Rea\lambda>0$, counted with multiplicity, equals minus the winding number of the curve $\omega\mapsto\Delta(i\omega)$, $\omega\in\mathbb{R}$, around the origin.
+\end{proposition}
+
+\begin{proof}
+Each $\Ah{ij}$ is the Laplace transform of a bounded function with compact support in $[0,\adag]$, hence entire, and the coefficients in~\eqref{eq:Ahat-def} are real. At $\lambda=0$, $\Ah{00}(0)=1$, so the first product in~\eqref{eq:char} vanishes, while $G(a,0)=\mu_1a_1$ on $[a_1,\adag)$ and $\Ah{10}(0)=v$ give $a_{01}+\Ah{01}(0)=-B^*(1+\mu_1a_1)$ and $\Delta(0)=B^*v(1+\mu_1a_1)=K^*(1+\mu_1a_1)=\ln R_0$ by Theorem~\ref{thm:equilibrium} and~\eqref{eq:Kstar}. For $\Rea\lambda\ge0$ and $|\lambda|\to\infty$, $\Ah{00}$, $\Ah{10}$ and the $\alpha$-term of $\Ah{11}$ are $O(1/|\lambda|)$. In the remaining terms, the growth $g(\lambda)\sim e^{\lambda a_1}/\lambda$ is compensated by the factors $e^{-\lambda a_1}$ and $e^{-\lambda a_2}$ coming from the supports, so these terms are $O(1/|\lambda|^2)$. Hence $\Delta\to1$. The last statement is the argument principle applied on the boundary of the half-disc $\{\Rea\lambda\ge0,\ |\lambda|\le M\}$ with $M\to\infty$; the contribution of the arc vanishes because $\Delta\to1$.
+\end{proof}
+
+\begin{proposition}\label{prop:scaling}
+For every $c>0$, the characteristic function $\Delta$ is unchanged when $(\alpha,\beta,\rho)$ is replaced by $(c\alpha,c\beta,c\rho)$. Hence the stability of $p^*$ depends on the weights only through their ratios; when $\beta>0$, only through $\alpha/\beta$ and $\rho/\beta$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:scaling-eq}, $B^*$ is divided by $c$, while $m$ and $\Pi$ are unchanged. Therefore $\Ah{00}$ is unchanged, $\Ah{10}$ is multiplied by $c$, $\Ah{11}$ (which is proportional to $B^*\gamma$) is unchanged, and $a_{01}+\Ah{01}$ (proportional to $B^*$) is divided by $c$. The product $\Ah{10}(a_{01}+\Ah{01})$, and hence $\Delta$, is unchanged.
+\end{proof}
+
+Equation~\eqref{eq:char} is transcendental, combining exponentials of $\lambda$ with the confluent hypergeometric function in~\eqref{eq:IS}, and its roots cannot be found in closed form. In the next section we compute them numerically.
+
+%=====================================================================
+\section{Numerical stability analysis}\label{sec:numerics}
+%=====================================================================
+
+\subsection{Parameters and method}
+
+The parameters are listed in Table~\ref{tab:params}. Time is measured in arbitrary units, and the three stages have the same length $a_1=a_2-a_1=\adag-a_2=0.3$. With $\mu_s=4.1$, the mean time spent as a senior, $(\adag-a_2)/(\mu_s+1)\approx0.059$, is short, so the senior weight $\rho$ must be large for seniors to influence the size appreciably. By Proposition~\ref{prop:scaling}, fixing $\beta=1$ entails no loss of generality: the pair $(\alpha,\rho)$ then represents the relative weights $(\alpha/\beta,\rho/\beta)$. Increasing $\rho$ means a larger relative senior weight; increasing $\alpha$ with $\beta$ and $\rho$ fixed is equivalent to decreasing the relative weights of adults and seniors.
+
+\begin{table}[H]
+\begin{center}
+\caption{Model parameters used in the numerical computations}
+\label{tab:params}
+\begin{tabular}{lll}\hline
+Parameter & Value & Description \\\hline
+$a_1$ & 0.3 & End of the juvenile stage \\
+$a_2$ & 0.6 & End of the adult (reproductive) stage \\
+$\adag$ & 0.9 & Maximum age \\
+$\alpha$ & variable & Weight of juveniles in $K$ \\
+$\beta$ & 1 & Weight of adults in $K$ (no loss of generality, Proposition~\ref{prop:scaling}) \\
+$\rho$ & variable & Weight of seniors in $K$ \\
+$\mu_j$ & 0.3 & Baseline juvenile mortality \\
+$\mu_a$ & 0.7 & Baseline adult mortality \\
+$\mu_s$ & 4.1 & Senescence parameter (dimensionless); varied in Figure~\ref{fig:mus} and Section~\ref{sec:hydra} \\
+$\mu_1$ & 0.5 & Density-dependent juvenile mortality \\
+$R_0$ & variable & Net reproduction number \\
+$b_A$ & 4.0436 & Adult fertility, determined by~\eqref{eq:norm} \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+We evaluate $\Delta$ with the closed forms~\eqref{eq:Ahat}. The integral $I_S$ is computed by Gauss--Legendre quadrature in the form $I_S(\lambda)=(\adag-a_2)e^{-\lambda\adag}\int_0^1e^{\lambda(\adag-a_2)s}s^{\mu_s}\dd s$; the result agrees with the hypergeometric expression~\eqref{eq:IS} to machine precision. Since a local root solver can miss roots, every stability statement below relies on Proposition~\ref{prop:Delta}. We count the roots in the right half-plane as minus the winding number of $\Delta(\ep+i\omega)$, $\ep=10^{-7}$, for $|\omega|\le150$; by the symmetry $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$, this equals $-\pi^{-1}$ times the continuous change of $\arg\Delta(\ep+i\omega)$ over $0\le\omega\le150$, which we sample with step $0.02$. The counts are unchanged with $|\omega|\le800$ and with step $0.002$. Truncation at $|\omega|=150$ is justified because $|\Delta(\ep+i\omega)-1|\le0.38$ for $150\le|\omega|\le3000$ for every parameter set we examined, including the extreme ones, and $\Delta(i\omega)-1=O(1/|\omega|)$; hence the curve cannot wind around the origin for $|\omega|>150$. Individual roots are located with SciPy's root solver~\cite{Virtanen2020}, started from the local minima of $|\Delta|$ on a grid of the strip $-3\le\Rea\lambda\le1.5$, $0\le\Ima\lambda\le40$. For each $(\alpha,\rho)$ we define the threshold $R_0^c(\rho)$ as the smallest $R_0\le60$ at which the count becomes positive, and compute it by bisection on the count with relative tolerance $2\times10^{-4}$. The Python scripts that reproduce all computations and figures are available from the corresponding author.
+
+\subsection{Stability thresholds}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.68\textwidth]{figures/fig1_thresholds.pdf}
+\caption{Stability thresholds $R_0^c$ as functions of the senior weight $\rho$ for $\alpha\in\{1,3,5\}$ ($\beta=1$, $\mu_s=4.1$; logarithmic vertical axis). Equilibria above a curve are unstable and equilibria below it are asymptotically stable. Each curve starts at the smallest $\rho$ for which instability occurs with $R_0\le60$}
+\label{fig:thresholds}
+\end{center}
+\end{figure}
+
+Figure~\ref{fig:thresholds} shows $R_0^c(\rho)$ for $\alpha\in\{1,3,5\}$. In the explored range $1<R_0\le60$, the root count is zero below the threshold and positive above it. No instability occurs for $R_0\le60$ when $\rho<7.42$ ($\alpha=1$), $\rho<14.24$ ($\alpha=3$) or $\rho<21.27$ ($\alpha=5$). The thresholds decrease with $\rho$: when seniors regulate the vital rates strongly, the equilibrium remains stable only for low reproduction numbers. The curves are nested and shift upwards and to the right as $\alpha$ increases, so a larger relative juvenile weight enlarges the stability region. At every computed threshold the root that crosses the imaginary axis belongs to a complex-conjugate pair with $\Ima\lambda\in[14.58,15.80]$, so the loss of stability is oscillatory, with period $2\pi/\Ima\lambda\approx0.40$--$0.43$.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig2_leading_root.pdf}
+\caption{Real part (a) and imaginary part (b) of the leading characteristic root $\lambda_1$ as functions of $R_0$ ($\alpha=\beta=1$, $\rho=20$). The kink near $R_0\approx1.47$ is the exchange of dominance between a real root and a complex pair}
+\label{fig:leading}
+\end{center}
+\end{figure}
+
+Figure~\ref{fig:leading} follows the leading root for $\alpha=\beta=1$, $\rho=20$. Close to the persistence threshold the leading root is real and tends to $0^-$ as $R_0\downarrow1$, consistently with $\Delta(0)=\ln R_0$; perturbations then return monotonically to the equilibrium. Between $R_0=1.45$ and $R_0=1.50$ a complex pair becomes dominant, and it crosses the imaginary axis transversally at $R_0^c=4.997$ with $\Ima\lambda=14.75$ and $\dd\Rea\lambda/\dd R_0\approx0.13>0$. For larger $R_0$ further pairs cross; for instance, three pairs lie in the right half-plane at $R_0=30$.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.68\textwidth]{figures/fig3_threshold_mus.pdf}
+\caption{Stability threshold $R_0^c$ as a function of the senior parameter $\mu_s$ for $\rho\in\{10,20,40\}$ ($\alpha=\beta=1$). For $\rho=10$ and $\mu_s\ge7$ no instability occurs with $R_0\le60$. The dotted line marks the value of Table~\ref{tab:params}}
+\label{fig:mus}
+\end{center}
+\end{figure}
+
+Since Section~\ref{sec:hydra} varies $\mu_s$, we also computed the threshold as a function of $\mu_s$ (Figure~\ref{fig:mus}). The dependence is not monotone: $R_0^c$ attains its minimum near $\mu_s\approx1$ for $\rho=10$ ($R_0^c=7.51$), near $\mu_s\approx2$ for $\rho=20$ ($R_0^c=4.37$) and near $\mu_s\approx3$ for $\rho=40$ ($R_0^c=3.33$), and grows quickly for large $\mu_s$, when seniors are short-lived and contribute little to the size. The type of the destabilizing mode also depends on the senior life history. With a longer senior stage, $\adag=1.5$, and $\alpha=\beta=1$, $\rho=20$, the threshold rises to $R_0^c=6.72$, and at $R_0=10$ the leading pair has period $\approx1.67$ instead of $\approx0.42$.
+
+\paragraph{Interpretation.} In the present model every contribution to the size acts simultaneously on juvenile survival and on adult fertility; juveniles, adults and seniors differ only in when and for how long they contribute to $K$. Therefore the contrasting effects of $\alpha$ and $\rho$ cannot be attributed to different regulated vital rates, as in the dichotomy of Ebenman~\cite{Ebenman1987}; they must arise from the timing of the feedback. A cohort contributes through its juvenile weight immediately after birth, whereas its senior contribution arrives only after age $a_2$. The period of the oscillations at the threshold, $0.40$--$0.43$, lies between $a_1$ and $2a_1$ and is close to the mean age at reproduction, $a_1+s_A=0.445$ (with $s_A$ defined in~\eqref{eq:tau}). This is the range that Gurney and Nisbet~\cite{GurneyNisbet1985} and Murdoch et al.~\cite{Murdoch2002} associate with single-generation (cohort) cycles. With $\adag=1.5$, on the other hand, the dominant period exceeds $2a_1$, as in delayed-feedback cycles. These observations suggest that the destabilizing mechanism changes with the senior life history; a mechanistic explanation, for example through a systematic study of the period as a function of $a_1$, $a_2$ and $\adag$, is left for future work. For juvenile--adult competition, related conclusions are discussed in~\cite{CushingLi1989,CushingLi1991,CushingLi1992}.
+
+\subsection{Validation by direct simulation of the PDE}\label{sec:pde}
+
+We solved~\eqref{eq:model} directly by the method of characteristics on a uniform grid with $\Delta a=\Delta t=\adag/N$, so that transport along characteristics is exact. Over each time step, the survival factor of every age cell is computed exactly for the piecewise mortality~\eqref{eq:baseline}, with $K$ frozen at its value at the beginning of the step; the birth rate and the size are computed with the rectangle rule. Long runs converge to the closed-form equilibrium of Theorem~\ref{thm:equilibrium}: for $N=3600$, the computed $P^*$ and $K^*$ differ from the exact values by at most $2\times10^{-4}$ (relative) for $R_0\in\{1.3,4\}$, the size of the $O(\Delta a)$ discretization error.
+
+To validate the characteristic roots, we started from $p^*(a)\big(1+\ep\cos(2\pi a/\adag+0.3)\big)$ with $\ep=10^{-3}$ and fitted the exponential growth rate of the peak-to-trough amplitude of $B(t)$ over $8\le t\le25$. Table~\ref{tab:pde} shows that the rates converge, with first order in $\Delta a$, to the real part of the leading root on both sides of the threshold, and that the periods agree to three decimals.
+
+\begin{table}[H]
+\begin{center}
+\caption{Leading characteristic root versus direct simulation of the PDE ($\alpha=\beta=1$, $\rho=20$; $R_0^c=4.997$)}
+\label{tab:pde}
+\begin{tabular}{ccccc}\hline
+$R_0$ & $\Rea\lambda_1$ & PDE growth rate, $N=900$ / $1800$ / $3600$ & Period (root) & Period (PDE) \\\hline
+3.0 & $-0.3743$ & $-0.3712$ / $-0.3727$ / $-0.3735$ & 0.4301 & 0.4301 \\
+4.0 & $-0.1491$ & $-0.1461$ / $-0.1476$ / $-0.1483$ & 0.4275 & 0.4276 \\
+4.5 & $-0.0678$ & $-0.0649$ / $-0.0663$ / $-0.0670$ & 0.4266 & 0.4267 \\
+5.5 & $\phantom{-}0.0588$ & $\phantom{-}0.0616$ / $\phantom{-}0.0602$ / $\phantom{-}0.0595$ & 0.4252 & 0.4253 \\
+6.0 & $\phantom{-}0.1095$ & $\phantom{-}0.1123$ / $\phantom{-}0.1109$ / $\phantom{-}0.1102$ & 0.4247 & 0.4247 \\
+7.0 & $\phantom{-}0.1939$ & $\phantom{-}0.1966$ / $\phantom{-}0.1952$ / $\phantom{-}0.1945$ & 0.4237 & 0.4238 \\\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig4_pde_validation.pdf}
+\caption{Direct simulation of the PDE ($\alpha=\beta=1$, $\rho=20$, $N=1800$). (a) Peak-to-trough amplitude of $B(t)/B^*$ for $R_0=4.5$ and $R_0=5.5$; the grey bands have slope $\Rea\lambda_1$ given by the characteristic equation. (b) Limit cycle for $R_0=5.5$. (c) Amplitude of the limit cycle versus $R_0$; the dashed curve is $1.88\sqrt{R_0-R_0^c}$}
+\label{fig:pde}
+\end{center}
+\end{figure}
+
+Figure~\ref{fig:pde} shows the nonlinear behaviour beyond the linear regime. Above the threshold the perturbation grows at the rate predicted by the leading root and saturates on a limit cycle with period $\approx0.425$. The amplitude of the cycle grows like $\sqrt{R_0-R_0^c}$ near the threshold, as expected for a supercritical Hopf bifurcation. Below the threshold, at $R_0=4.8$, a perturbation of $50\%$ of the equilibrium density decays to the equilibrium, so we found no evidence of bistability. The cycles are large even close to the threshold: at $R_0=5.5$ the birth rate oscillates between about $0.48B^*$ and $1.79B^*$. A rigorous Hopf bifurcation theory for age-structured models is developed in~\cite{MagalRuan2009}; verifying its nondegeneracy conditions for the present model is beyond the scope of this paper.
+
+%=====================================================================
+\section{Sensitivity of the equilibrium and Hydra effect}\label{sec:hydra}
+%=====================================================================
+
+In this section we study how the stage densities $J^*$, $A^*$, $S^*$ and the total population $P^*=J^*+A^*+S^*$ respond to stage-specific mortality. Sierra et al.~\cite{Sierra2025} showed, in a stage-structured ODE model with competition and cooperation between stages, that increasing senior mortality can increase the total equilibrium population (a Hydra effect), depending on the relative magnitude of stage-specific consumption rates; see also~\cite{Blaustein2023}. In the present non-local model the mechanism is structurally different, but a comparable dependence on the stage weights emerges. Throughout, $R_0>1$.
+
+\subsection{Senior mortality}\label{sec:hydra1}
+
+\begin{theorem}\label{thm:hydra}
+Assume~\eqref{eq:rates}--\eqref{eq:hyp},~\eqref{eq:baseline} and~\eqref{eq:norm}, and let $\Jt,\At,\St,v$ be as in~\eqref{eq:occ}. Then the total equilibrium population is
+\begin{equation}\label{eq:Pwbar}
+P^*=\frac{K^*}{\wb},\qquad \wb:=\frac{K^*}{P^*}=\frac{\alpha\Jt+\beta\At+\rho\St}{\Jt+\At+\St},
+\end{equation}
+where $\wb$ is the mean weight per individual at equilibrium, and
+\begin{equation}\label{eq:dPdmus}
+\frac{\partial P^*}{\partial\mu_s}=\frac{K^*\St}{(\mu_s+1)v^2}\Big[(\rho-\alpha)\Jt+(\rho-\beta)\At\Big].
+\end{equation}
+Consequently, $P^*$ is strictly increasing in $\mu_s$ (Hydra effect) if and only if
+\begin{equation}\label{eq:rhoc}
+\rho>\rho_c:=\frac{\alpha\Jt+\beta\At}{\Jt+\At},
+\end{equation}
+it is constant if $\rho=\rho_c$, and strictly decreasing (anti-Hydra effect) if $\rho<\rho_c$. Since $\rho_c$ does not depend on $\mu_s$, $P^*$ is monotone in $\mu_s$ on the whole range $\mu_s>0$, and $P^*(\mu_s)\to K^*(\Jt+\At)/(\alpha\Jt+\beta\At)$ as $\mu_s\to\infty$ (if $\alpha+\beta>0$). Moreover, if $\rho>0$, then $J^*$, $A^*$ and the birth rate $B^*$ are strictly increasing in $\mu_s$ for every choice of weights, and $S^*$ is strictly decreasing whenever $\alpha+\beta>0$.
+\end{theorem}
+
+\begin{proof}
+Formula~\eqref{eq:Pwbar} is~\eqref{eq:JAS}. By Remark~\ref{rem:Kstar}, $K^*$, $m$, $\Jt$ and $\At$ do not depend on $\mu_s$, while $\partial\St/\partial\mu_s=-\St/(\mu_s+1)<0$ by~\eqref{eq:occ}. Differentiating~\eqref{eq:JAS},
+\[
+\frac{\partial P^*}{\partial\mu_s}=K^*\,\frac{\partial_{\mu_s}\St\,\big(\alpha\Jt+\beta\At+\rho\St\big)-\big(\Jt+\At+\St\big)\rho\,\partial_{\mu_s}\St}{v^2}
+=\frac{K^*\,\partial_{\mu_s}\St}{v^2}\Big[(\alpha-\rho)\Jt+(\beta-\rho)\At\Big],
+\]
+which is~\eqref{eq:dPdmus}. The factor in front of the bracket in~\eqref{eq:dPdmus} is positive, and the bracket has the sign of $\rho(\Jt+\At)-(\alpha\Jt+\beta\At)$. Finally, $\partial_{\mu_s}B^*=-K^*\rho\,\partial_{\mu_s}\St/v^2>0$ if $\rho>0$, so $J^*=B^*\Jt$ and $A^*=B^*\At$ increase, and $\partial_{\mu_s}S^*=K^*\partial_{\mu_s}\St\,(\alpha\Jt+\beta\At)/v^2<0$ if $\alpha+\beta>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:hydra}
+Under the assumptions of Theorem~\ref{thm:hydra}:
+\begin{enumerate}
+\item[(a)] $\rho_c=\theta\alpha+(1-\theta)\beta$ with $\theta=\Jt/(\Jt+\At)\in(0,1)$. The weight $\theta$ depends on $R_0$ and on the juvenile and adult parameters ($\mu_j$, $\mu_a$, $\mu_1$, $a_1$, $a_2$ and, through $K^*$, on $\psi$ and $\varphi$), but not on $\mu_s$, $\adag$ or the weights. For the parameters of Table~\ref{tab:params} and $R_0=1.3$, $\theta=0.5414$.
+\item[(b)] If $\rho\ge\max\{\alpha,\beta\}$ and the three weights are not all equal, $P^*$ is strictly increasing in $\mu_s$.
+\item[(c)] If $\rho\le\min\{\alpha,\beta\}$ and the three weights are not all equal, $P^*$ is strictly decreasing in $\mu_s$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{rem:interpretation}
+Theorem~\ref{thm:hydra} has a simple interpretation. The equilibrium consumption $K^*$ is fixed by $R_0$ (Remark~\ref{rem:Kstar}), so the total number of individuals is that consumption divided by the mean consumption per individual. Removing seniors frees consumption that is taken up by juveniles and adults, and the total population grows exactly when the mean weight $\wb$ decreases, that is, when each removed senior consumed more than the average juvenile or adult that replaces it. The Hydra effect therefore concerns the number of individuals $P^*$; the regulated quantity $K^*$ is invariant. The robust part of the result is that juvenile density, adult density and the birth rate increase with senior mortality for every choice of weights with $\rho>0$, a form of stage-specific overcompensation~\cite{deRoos2007}; see~\cite{Schroder2014} for a review of positive population-level effects of mortality. Because the result holds for any $\psi,\varphi$ satisfying~\eqref{eq:hyp}, it is not an artifact of the exponential feedback~\eqref{eq:choices}. In the ODE model of~\cite{Sierra2025}, the condition for a Hydra effect in the absence of control of the non-transitional interactions between stages is
+\begin{equation}\label{eq:sierra}
+\big(f_S(R^*)-f_J(R^*)\big)\,g_A\big(f_A(R^*)\big)+\big(f_S(R^*)-f_A(R^*)\big)\big(g_J(f_J(R^*))+\mu_J\big)>0,
+\end{equation}
+where $R^*$ is the equilibrium resource, $f_J,f_A,f_S$ are stage-specific foraging functions, $g_A$ is the fertility rate, $g_J$ the maturation rate and $\mu_J$ the juvenile mortality rate. As in~\eqref{eq:rhoc}, the senior consumption has to exceed a combination of the juvenile and adult consumptions; although the mechanisms differ, the two conditions have a closely related structure.
+\end{remark}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig5_equilibria_mus.pdf}
+\caption{Equilibrium densities as functions of $\mu_s$ for $R_0=1.3$ and four choices of weights; the equilibrium is asymptotically stable in all cases. (a) and (d): $\rho>\rho_c$, Hydra effect. (b) and (c): $\rho<\rho_c$, anti-Hydra effect}
+\label{fig:mus-eq}
+\end{center}
+\end{figure}
+
+Figure~\ref{fig:mus-eq} illustrates Theorem~\ref{thm:hydra} with the parameters of Table~\ref{tab:params}, $R_0=1.3$ (so $K^*=0.2281$ and $\theta=0.5414$) and four choices of weights: $\beta=2$ in panel (a) ($\rho_c=1.46$), $\beta=3$ in panel (b) ($\rho_c=2.46$) and $\beta=5$ in panels (c) and (d) ($\rho_c=2.83$). In all cases the root count is zero for every $\mu_s\in[0.5,12]$, so the equilibria are asymptotically stable, and the sign of $\partial P^*/\partial\mu_s$ is constant, as predicted. In every panel $J^*$ and $A^*$ increase and $S^*$ decreases with $\mu_s$; the total population increases or decreases according to whether the gain in juveniles and adults outweighs the loss of seniors.
+
+\subsection{Juvenile and adult mortality}\label{sec:hydra2}
+
+We now ask whether an increase of juvenile mortality $\mu_j$ or adult mortality $\mu_a$ can produce the same effect, using the choices~\eqref{eq:choices}. Since $b_A$ is tied to the mortalities by~\eqref{eq:norm}, a meaningful comparison keeps the absolute fertility $\mathcal{F}:=R_0b_A$ fixed. The reproduction number then becomes a function of the mortalities,
+\begin{equation}\label{eq:R0mort}
+R_0(\mu_j,\mu_a)=\mathcal{F}\int_{a_1}^{a_2}\pi_0(a)\dd a=\mathcal{F}\,e^{-\mu_ja_1}\,\frac{1-e^{-\mu_ah}}{\mu_a},\qquad L:=\ln R_0,
+\end{equation}
+while $\mu_s$ does not enter $R_0$ because seniors are post-reproductive. We write $f_J=J^*/P^*$, $f_A=A^*/P^*$, $f_S=S^*/P^*$ for the stage composition, so that $\wb=\alpha f_J+\beta f_A+\rho f_S$, and $\Cov_f(x,w)=\sum_if_i(x_i-\bar x)(w_i-\wb)$ for the covariance of a stage quantity $x=(x_J,x_A,x_S)$ with the weights $w=(\alpha,\beta,\rho)$, where $\bar x=\sum_if_ix_i$. Two life-history quantities appear, the mean age of juveniles and the mean time spent as an adult before age $a_2$,
+\begin{equation}\label{eq:tau}
+\bar\tau_J=\frac1m-\frac{a_1e^{-ma_1}}{1-e^{-ma_1}}\in\Big(0,\frac{a_1}{2}\Big),\qquad
+s_A=\frac1{\mu_a}-\frac{h\,e^{-\mu_ah}}{1-e^{-\mu_ah}}\in\Big(0,\frac h2\Big).
+\end{equation}
+
+\begin{proposition}\label{prop:sens}
+Let $R_0>1$ and $c:=1/(1+\mu_1a_1)$. Then
+\begin{align}
+\frac1{P^*}\frac{\partial P^*}{\partial\mu_s}&=\frac{f_S\,(\rho-\wb)}{(\mu_s+1)\,\wb},\label{eq:sens-s}\\
+\frac1{P^*}\frac{\partial P^*}{\partial\mu_j}&=-\frac{a_1}{L}+c\,\frac{f_J(1-f_J)(a_1-\bar\tau_J)(\wb_{AS}-\alpha)}{\wb},\qquad \wb_{AS}:=\frac{\beta A^*+\rho S^*}{A^*+S^*},\label{eq:sens-j}\\
+\frac1{P^*}\frac{\partial P^*}{\partial\mu_a}&=-\frac{s_A}{L}-\frac{\Cov_f(\delta,w)}{\wb},\qquad \delta=\big(c\mu_1s_A\bar\tau_J,\ -c\,s_A,\ -h+c\mu_1a_1s_A\big),\label{eq:sens-a}
+\end{align}
+where in~\eqref{eq:sens-j}--\eqref{eq:sens-a} the absolute fertility $\mathcal{F}$ is fixed.
+\end{proposition}
+
+\begin{proof}
+Write $P^*=K^*N/v$ with $N=\Jt+\At+\St$. For any parameter $\theta$, with $\delta_i=\partial_\theta\ln\widetilde{O}_i$ for $\widetilde{O}\in\{\Jt,\At,\St\}$,
+\[
+\partial_\theta\ln P^*=\partial_\theta\ln K^*+\sum_if_i\delta_i-\sum_i\frac{w_if_i}{\wb}\,\delta_i=\partial_\theta\ln K^*-\frac{\Cov_f(\delta,w)}{\wb},
+\]
+because $\widetilde{O}_i/N=f_i$, $w_i\widetilde{O}_i/v=w_if_i/\wb$ and $\sum_if_i(w_i-\wb)=0$. By~\eqref{eq:Kstar}, $\partial_\theta\ln K^*=\partial_\theta L/L$. By~\eqref{eq:occ}, $\partial_m\ln\Jt=-\bar\tau_J$ and $\partial_m\ln\At=\partial_m\ln\St=-a_1$.
+
+(a) Senior mortality: $\partial_{\mu_s}L=0$ and $\delta=(0,0,-1/(\mu_s+1))$, so $-\Cov_f(\delta,w)/\wb=f_S(\rho-\wb)/((\mu_s+1)\wb)$.
+
+(b) Juvenile mortality: by~\eqref{eq:R0mort}, $\partial_{\mu_j}L=-a_1$, and $\partial_{\mu_j}m=1+\mu_1\partial_{\mu_j}K^*=1-\mu_1a_1c=c$, so $\delta=-c\,\tau$ with $\tau=(\bar\tau_J,a_1,a_1)$. Since $\tau$ takes the value $\bar\tau_J$ on juveniles and $a_1$ on the other two stages, $\Cov_f(\tau,w)=f_J(1-f_J)(a_1-\bar\tau_J)(\wb_{AS}-\alpha)$.
+
+(c) Adult mortality: $\partial_{\mu_a}L=\partial_{\mu_a}\ln[(1-e^{-\mu_ah})/\mu_a]=-s_A$, hence $\partial_{\mu_a}K^*=-cs_A$ and $\partial_{\mu_a}m=-c\mu_1s_A$. The juvenile occupancy depends on $\mu_a$ only through $m$; $\At$ carries in addition the factor $(1-e^{-\mu_ah})/\mu_a$ and $\St$ the factor $e^{-\mu_ah}$. This gives the vector $\delta$ in~\eqref{eq:sens-a}, using $-a_1\partial_{\mu_a}m-s_A=-cs_A$.
+\end{proof}
+
+Proposition~\ref{prop:sens} separates two mechanisms. The term $\partial L/L$ is the \emph{reproductive effect}: a higher juvenile or adult mortality lowers the expected lifetime fertility $R_0$, hence the equilibrium consumption $K^*$, and pushes $P^*$ down. It is strictly negative for $\mu_j$ and $\mu_a$, vanishes for $\mu_s$, and dominates as $R_0\downarrow1$ ($L\downarrow0$). The covariance term is the \emph{compositional effect} of Theorem~\ref{thm:hydra}: it is positive when the stages that lose individuals are the heavily weighted ones, so that the freed consumption is taken up by more numerous, lighter individuals. Since $\mu_s$ is dimensionless while $\mu_j$ and $\mu_a$ are rates, the signs of~\eqref{eq:sens-s}--\eqref{eq:sens-a} can be compared but their magnitudes cannot. With the general feedback~\eqref{eq:hyp} the same decomposition holds, with $\partial_\theta\ln K^*$ obtained by differentiating $R(K^*)=1$ in~\eqref{eq:Rx2}.
+
+\begin{corollary}\label{cor:juvadult}
+Under the assumptions of Proposition~\ref{prop:sens}:
+\begin{enumerate}
+\item[(a)] $\partial P^*/\partial\mu_j<0$ whenever $\alpha\ge\wb_{AS}$ (in particular if $\alpha\ge\max\{\beta,\rho\}$), and whenever $R_0\le e^{1+\mu_1a_1}$, for any weights.
+\item[(b)] $\partial P^*/\partial\mu_a<0$ whenever $\alpha\ge\beta\ge\rho$, and whenever $R_0\le e^{s_A/h}$, for any weights.
+\end{enumerate}
+Hence, near the persistence threshold $R_0=1$, only senior mortality can produce a Hydra effect.
+\end{corollary}
+
+\begin{proof}
+(a) If $\alpha\ge\wb_{AS}$, the covariance term in~\eqref{eq:sens-j} is $\le0$, and $P^{*-1}\partial_{\mu_j}P^*\le-a_1/L<0$. Otherwise, since
+$\wb=f_J\alpha+(1-f_J)\wb_{AS}\ge(1-f_J)(\wb_{AS}-\alpha)>0$,
+the covariance term is at most $c\,f_J(a_1-\bar\tau_J)<c\,a_1$, so
+$P^{*-1}\partial_{\mu_j}P^*<a_1(c-1/L)\le0$ when $L\le1/c=1+\mu_1a_1$.
+
+(b) The components of $\delta$ satisfy $\delta_J>0>\delta_A>\delta_S$, because $\delta_A=-cs_A<0$ and $\delta_A-\delta_S=h-s_A>0$. If $\alpha\ge\beta\ge\rho$, then $\delta$ and $w$ are similarly ordered and Chebyshev's sum inequality gives $\Cov_f(\delta,w)\ge0$. In general,
+$-\Cov_f(\delta,w)/\wb=\sum_if_i\delta_i-\sum_i(w_if_i/\wb)\delta_i$
+is a difference of two weighted averages of $\delta$, hence at most $\delta_J-\delta_S=h-c\mu_1s_A(a_1-\bar\tau_J)<h$; thus $P^{*-1}\partial_{\mu_a}P^*<h-s_A/L\le0$ when $L\le s_A/h$.
+\end{proof}
+
+For the parameters of Table~\ref{tab:params}, $s_A=0.1448$, so Corollary~\ref{cor:juvadult} excludes a Hydra effect in adult mortality for $R_0\le e^{s_A/h}=1.62$ and in juvenile mortality for $R_0\le e^{1+\mu_1a_1}=3.16$, whatever the weights. In the configuration of Figure~\ref{fig:mus-eq} ($R_0=1.3$) both are excluded. Figure~\ref{fig:three} illustrates this: the same equilibrium that increases with $\mu_s$ decreases with $\mu_j$ and with $\mu_a$.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig6_mortalities_R13.pdf}
+\caption{Equilibrium densities as each mortality varies, with the others at the baseline (dotted lines) and the absolute fertility fixed ($\alpha=1$, $\beta=2$, $\rho=3$, $R_0=1.3$ at the baseline). Only senior mortality increases the total population. The equilibrium is asymptotically stable along all curves}
+\label{fig:three}
+\end{center}
+\end{figure}
+
+The bounds of Corollary~\ref{cor:juvadult} are sufficient, not necessary, and for larger $R_0$ adult mortality can also produce a Hydra effect. Figure~\ref{fig:hydramap} summarizes the case $\alpha=\beta=1$. The Hydra effect in $\mu_s$ occurs for $\rho>\rho_c=1$ at every $R_0>1$. Adult mortality joins it above a curve $R_0^{(a)}(\rho)$ that decreases with $\rho$ ($R_0^{(a)}=22.5$, $5.61$, $3.22$ and $2.31$ for $\rho=5$, $10$, $20$ and $60$) and lies below the stability threshold $R_0^c(\rho)$ of Figure~\ref{fig:thresholds}, so there is a band of stable equilibria with a Hydra effect in both $\mu_s$ and $\mu_a$. Over all weights, the smallest reproduction number with a Hydra effect in adult mortality is attained for a size made of seniors only ($\alpha=\beta=0$): then $R_0^{(a)}=1.98$, and the equilibrium is stable up to $R_0^c=2.43$. A senior-dominated size is not necessary, however: with adults only ($\alpha=\rho=0$, $\beta=1$), adult mortality produces a Hydra effect for $R_0>10.54$, at stable equilibria up to $R_0^c=11.37$.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.71\textwidth]{figures/fig7_hydra_map.pdf}
+\caption{Hydra effects in the $(\rho,R_0)$ plane for $\alpha=\beta=1$. Left of $\rho_c=1$: anti-Hydra effect in $\mu_s$ and no Hydra effect. Right of $\rho_c$: Hydra effect in $\mu_s$; above the dashed curve $R_0^{(a)}(\rho)$, also in $\mu_a$ (light grey: equilibrium still stable). Dark grey: unstable equilibrium, bounded by $R_0^c(\rho)$ (markers, Figure~\ref{fig:thresholds}). No Hydra effect in $\mu_j$ occurs in this range}
+\label{fig:hydramap}
+\end{center}
+\end{figure}
+
+To assess how common these situations are, we drew three independent samples of $1500$ parameter sets ($R_0$ log-uniform in $[1.02,40]$, $\alpha,\beta\sim U[0,6]$, $\rho\sim U[0,60]$, other parameters as in Table~\ref{tab:params}). Between $1054$ and $1069$ equilibria per sample were stable. Among them, $\partial P^*/\partial\mu_s>0$ in $985$--$995$ cases, $\partial P^*/\partial\mu_a>0$ in $227$--$247$ cases (all with $R_0\ge2.34$), and $\partial P^*/\partial\mu_j>0$ in none. A Hydra effect in juvenile mortality requires $\alpha<\wb_{AS}$ and a very large $R_0$. With $\beta=\rho=1$, it appears for $R_0>42.2$ if $\alpha=0$ and for $R_0>61.5$ if $\alpha=0.05$, where the equilibrium is unstable, and for $R_0>906$ if $\alpha=0.3$, where it is stable.
+
+The adult Hydra effect is also weak. Figure~\ref{fig:hydra4} shows a stable equilibrium in the band of Figure~\ref{fig:hydramap}. Total population increases with $\mu_a$ near the baseline, but by at most $1.6\%$ ($P^*$ grows from $0.509$ to $0.517$ at $\mu_a\approx2.2$), and decreases again as $R_0$ approaches one. Over $\mu_s\in[0.5,12]$, by contrast, $P^*$ grows from $0.243$ to $0.772$.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/fig8_mortalities_R4.pdf}
+\caption{As Figure~\ref{fig:three}, for a senior-dominated size and a larger reproduction number ($\alpha=\beta=1$, $\rho=20$, $R_0=4$ at the baseline). The total population increases with $\mu_s$, and also, slightly, with $\mu_a$ near the baseline, but not with $\mu_j$. The equilibrium is asymptotically stable along all curves}
+\label{fig:hydra4}
+\end{center}
+\end{figure}
+
+\begin{remark}\label{rem:stage}
+The stage dependence reported in~\cite{Sierra2025} is therefore reproduced by the present model close to the persistence threshold, where it is a theorem (Corollary~\ref{cor:juvadult}): the reproductive term $-\partial L/L$, which only juvenile and adult mortality carry, dominates as $R_0\downarrow1$. Away from the threshold, the single size makes the compositional mechanism available to any heavily weighted stage, and adult mortality can also produce a weak overcompensation. Juvenile mortality does so only for unrealistically large $R_0$, because juveniles both carry the largest share of the population and feed the reproductive stage.
+\end{remark}
+
+%=====================================================================
+\section{Conclusions}\label{sec:conclusions}
+%=====================================================================
+
+We have analyzed a non-local, age-structured population model with three stages (juveniles, adults and seniors) of Gurtin--MacCamy type, in which fertility and juvenile mortality depend on a size $K(t)$ defined as a weighted sum of the stage densities. Because density-dependent mortality acts on juveniles only, the equilibrium size is fixed by the condition $R(K^*)=1$: it exists if and only if $R_0>1$, it depends neither on the weights nor on the senior life history, and all equilibrium quantities are explicit.
+
+By linearizing the system we derived a characteristic equation that is invariant under a common rescaling of the weights. We computed its roots with a count certified by the argument principle and validated them against direct simulations of the PDE. For the life history considered, a larger relative senior weight is destabilizing and a larger relative juvenile weight is stabilizing; stability is lost through an oscillatory crossing that the simulations identify as a supercritical Hopf bifurcation, with large-amplitude cycles close to the threshold. The threshold depends non-monotonically on senior mortality, and the type of the destabilizing mode changes with the length of the senior stage, so the mechanism behind the oscillations deserves further study.
+
+The most ecologically relevant result is the characterization of the Hydra effect. Because $K^*$ is fixed, the total equilibrium population equals $K^*$ divided by the mean weight per individual. An increase of senior mortality raises the total population if and only if the senior weight $\rho$ exceeds a weighted mean $\rho_c$ of the juvenile and adult weights, independently of senior mortality itself and of the form of the feedback functions; juvenile density, adult density and the birth rate increase for every choice of weights. Comparing with juvenile and adult mortality, we separated a reproductive effect, which only these mortalities carry and which dominates near the persistence threshold, from a compositional effect shared by all stages. Close to $R_0=1$ the Hydra effect is exclusive to the senior stage, while for larger reproduction numbers adult mortality can also produce a weak Hydra effect at stable equilibria. The emergence of compensatory population growth thus depends on how differently the age classes consume resources and on how far the population is from its persistence threshold.
+
+These results suggest that uncalibrated interventions targeting the senior class could have counter-productive effects on population size. A natural continuation is the study of optimal control problems~\cite{FisterLenhart2004,Fu2014,Ainseba2003,Anita2000,Anita2009}, in which age-specific harvesting is the control variable: applying Pontryagin's maximum principle to this non-local system could reveal non-intuitive management strategies and the conditions under which targeted culling benefits long-term persistence.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%          AI TOOLS, USE AND LOCATION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Use of AI tools declaration}
+The authors declare they have used Artificial Intelligence (AI) tools in the creation of this article. AI tool used: Claude (Anthropic). How the AI tool was used: to check the analytical computations independently; to re-implement the numerical computations (characteristic roots, direct simulations of the PDE and sensitivity analyses) in independent Python code, which was used to cross-check the results and to reproduce the figures; and to assist with language editing and with the preparation of the manuscript in the journal template. Where in the article: Sections~\ref{sec:linear}--\ref{sec:hydra}, all figures and tables, and the text throughout. The authors reviewed and verified all results and take full responsibility for the content of this article.
+
+\section*{Acknowledgments}
+
+The authors thank the reviewers of an earlier version of this work for their valuable comments. This research received no specific funding.
+
+\section*{Conflict of interest}
+
+The authors declare there is no conflict of interest.
+
+\begin{thebibliography}{99}
+
+\bibitem{Cushing1991cannibalism}
+\newblock J. M. Cushing,
+\newblock A simple model of cannibalism,
+\newblock \emph{Math. Biosci.}, \textbf{107} (1991), 47--71.
+\doilink{https://doi.org/10.1016/0025-5564(91)90071-P}
+
+\bibitem{Frauenthal1983}
+\newblock J. C. Frauenthal,
+\newblock Some simple models of cannibalism,
+\newblock \emph{Math. Biosci.}, \textbf{63} (1983), 87--98.
+\doilink{https://doi.org/10.1016/0025-5564(83)90052-4}
+
+\bibitem{Diekmann1986}
+\newblock O. Diekmann, R. M. Nisbet, W. S. C. Gurney, F. van den Bosch,
+\newblock Simple mathematical models for cannibalism: a critique and a new approach,
+\newblock \emph{Math. Biosci.}, \textbf{78} (1986), 21--46.
+\doilink{https://doi.org/10.1016/0025-5564(86)90029-5}
+
+\bibitem{Cushing1991delay}
+\newblock J. M. Cushing,
+\newblock Some delay models for juvenile vs. adult competition,
+\newblock in \emph{Differential Equations Models in Biology, Epidemiology and Ecology} (eds. S. Busenberg and M. Martelli), Lecture Notes in Biomathematics, \textbf{92}, Springer, Berlin, (1991), 177--188.
+\doilink{https://doi.org/10.1007/978-3-642-45692-3\_12}
+
+\bibitem{CushingLi1989}
+\newblock J. M. Cushing, J. Li,
+\newblock On Ebenman's model for the dynamics of a population with competing juveniles and adults,
+\newblock \emph{Bull. Math. Biol.}, \textbf{51} (1989), 687--713.
+\doilink{https://doi.org/10.1016/S0092-8240(89)80058-8}
+
+\bibitem{CushingSaleem1982}
+\newblock J. M. Cushing, M. Saleem,
+\newblock A predator prey model with age structure,
+\newblock \emph{J. Math. Biol.}, \textbf{14} (1982), 231--250.
+\doilink{https://doi.org/10.1007/BF01832847}
+
+\bibitem{GurtinLevine1979}
+\newblock M. E. Gurtin, D. S. Levine,
+\newblock On predator-prey interactions with predation dependent on age of prey,
+\newblock \emph{Math. Biosci.}, \textbf{47} (1979), 207--219.
+\doilink{https://doi.org/10.1016/0025-5564(79)90038-5}
+
+\bibitem{Cushing1994}
+\newblock J. M. Cushing,
+\newblock Oscillations in age-structured population models with an Allee effect,
+\newblock \emph{J. Comput. Appl. Math.}, \textbf{52} (1994), 71--80.
+\doilink{https://doi.org/10.1016/0377-0427(94)90349-2}
+
+\bibitem{Cushing2014}
+\newblock J. M. Cushing,
+\newblock Backward bifurcations and strong Allee effects in matrix models for the dynamics of structured populations,
+\newblock \emph{J. Biol. Dyn.}, \textbf{8} (2014), 57--73.
+\doilink{https://doi.org/10.1080/17513758.2014.899638}
+
+\bibitem{VeprauskasCushing2017}
+\newblock A. Veprauskas, J. M. Cushing,
+\newblock A juvenile--adult population model: climate change, cannibalism, reproductive synchrony, and strong Allee effects,
+\newblock \emph{J. Biol. Dyn.}, \textbf{11} (2017), 1--24.
+\doilink{https://doi.org/10.1080/17513758.2015.1131853}
+
+\bibitem{deRoos2018}
+\newblock A. M. de Roos,
+\newblock When individual life history matters: conditions for juvenile-adult stage structure effects on population dynamics,
+\newblock \emph{Theor. Ecol.}, \textbf{11} (2018), 397--416.
+\doilink{https://doi.org/10.1007/s12080-018-0374-3}
+
+\bibitem{Sierra2025}
+\newblock C. Sierra, J. Maxwell, N. Flaibani, C. S\'anchez de la Vega, A. C. Ventura, N. J. Lavagnino, et al.,
+\newblock Coevolution of cooperative lifestyles and reduced cancer prevalence in mammals,
+\newblock \emph{Sci. Adv.}, \textbf{11} (2025), eadw0685.
+\doilink{https://doi.org/10.1126/sciadv.adw0685}
+
+\bibitem{CushingLi1992}
+\newblock J. M. Cushing, J. Li,
+\newblock Intra-specific competition and density dependent juvenile growth,
+\newblock \emph{Bull. Math. Biol.}, \textbf{54} (1992), 503--519.
+\doilink{https://doi.org/10.1016/S0092-8240(05)80074-6}
+
+\bibitem{Ebenman1987}
+\newblock B. Ebenman,
+\newblock Niche differences between age classes and intraspecific competition in age-structured populations,
+\newblock \emph{J. Theor. Biol.}, \textbf{124} (1987), 25--33.
+\doilink{https://doi.org/10.1016/S0022-5193(87)80249-7}
+
+\bibitem{Abrams2009}
+\newblock P. A. Abrams,
+\newblock When does greater mortality increase population size? The long history and diverse mechanisms underlying the hydra effect,
+\newblock \emph{Ecol. Lett.}, \textbf{12} (2009), 462--474.
+\doilink{https://doi.org/10.1111/j.1461-0248.2009.01282.x}
+
+\bibitem{Schroder2014}
+\newblock A. Schr\"oder, A. van Leeuwen, T. C. Cameron,
+\newblock When less is more: positive population-level effects of mortality,
+\newblock \emph{Trends Ecol. Evol.}, \textbf{29} (2014), 614--624.
+\doilink{https://doi.org/10.1016/j.tree.2014.08.006}
+
+\bibitem{deRoos2007}
+\newblock A. M. de Roos, T. Schellekens, T. van Kooten, K. van de Wolfshaar, D. Claessen, L. Persson,
+\newblock Food-dependent growth leads to overcompensation in stage-specific biomass when mortality increases: the influence of maturation versus reproduction regulation,
+\newblock \emph{Am. Nat.}, \textbf{170} (2007), E59--E76.
+\doilink{https://doi.org/10.1086/520119}
+
+\bibitem{GurtinMacCamy1974}
+\newblock M. E. Gurtin, R. C. MacCamy,
+\newblock Non-linear age-dependent population dynamics,
+\newblock \emph{Arch. Ration. Mech. Anal.}, \textbf{54} (1974), 281--300.
+\doilink{https://doi.org/10.1007/BF00250793}
+
+\bibitem{Rorres1976}
+\newblock C. Rorres,
+\newblock Stability of an age specific population with density dependent fertility,
+\newblock \emph{Theor. Popul. Biol.}, \textbf{10} (1976), 26--46.
+\doilink{https://doi.org/10.1016/0040-5809(76)90004-6}
+
+\bibitem{IannelliMilner2017}
+\newblock M. Iannelli, F. Milner,
+\newblock \emph{The Basic Approach to Age-Structured Population Dynamics: Models, Methods and Numerics},
+\newblock Lecture Notes on Mathematical Modelling in the Life Sciences, Springer, Dordrecht, 2017.
+\doilink{https://doi.org/10.1007/978-94-024-1146-1}
+
+\bibitem{May1974}
+\newblock R. M. May, G. R. Conway, M. P. Hassell, T. R. E. Southwood,
+\newblock Time delays, density-dependence and single-species oscillations,
+\newblock \emph{J. Anim. Ecol.}, \textbf{43} (1974), 747--770.
+\doilink{https://doi.org/10.2307/3535}
+
+\bibitem{Virtanen2020}
+\newblock P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, D. Cournapeau, et al.,
+\newblock SciPy 1.0: fundamental algorithms for scientific computing in Python,
+\newblock \emph{Nat. Methods}, \textbf{17} (2020), 261--272.
+\doilink{https://doi.org/10.1038/s41592-019-0686-2}
+
+\bibitem{GurneyNisbet1985}
+\newblock W. S. C. Gurney, R. M. Nisbet,
+\newblock Fluctuation periodicity, generation separation, and the expression of larval competition,
+\newblock \emph{Theor. Popul. Biol.}, \textbf{28} (1985), 150--180.
+\doilink{https://doi.org/10.1016/0040-5809(85)90026-7}
+
+\bibitem{Murdoch2002}
+\newblock W. W. Murdoch, B. E. Kendall, R. M. Nisbet, C. J. Briggs, E. McCauley, R. Bolser,
+\newblock Single-species models for many-species food webs,
+\newblock \emph{Nature}, \textbf{417} (2002), 541--543.
+\doilink{https://doi.org/10.1038/417541a}
+
+\bibitem{CushingLi1991}
+\newblock J. M. Cushing, J. Li,
+\newblock Juvenile versus adult competition,
+\newblock \emph{J. Math. Biol.}, \textbf{29} (1991), 457--473.
+\doilink{https://doi.org/10.1007/BF00160472}
+
+\bibitem{MagalRuan2009}
+\newblock P. Magal, S. Ruan,
+\newblock Center manifolds for semilinear equations with non-dense domain and applications to Hopf bifurcation in age structured models,
+\newblock \emph{Mem. Amer. Math. Soc.}, \textbf{202} (2009), no. 951.
+\doilink{https://doi.org/10.1090/S0065-9266-09-00568-7}
+
+\bibitem{Blaustein2023}
+\newblock M. Blaustein, N. Flaibani, N. Lavagnino, J. Maxwell, C. S\'anchez de la Vega, C. Sierra, et al.,
+\newblock Analysing consequences of increased mortality in resource-consumer models,
+\newblock in \emph{Proceedings of MACI 2023 (Congreso de Matem\'atica Aplicada, Computacional e Industrial)}, 2023.
+
+\bibitem{FisterLenhart2004}
+\newblock K. R. Fister, S. Lenhart,
+\newblock Optimal control of a competitive system with age-structure,
+\newblock \emph{J. Math. Anal. Appl.}, \textbf{291} (2004), 526--537.
+\doilink{https://doi.org/10.1016/j.jmaa.2003.11.031}
+
+\bibitem{Fu2014}
+\newblock J. Fu, X. Wu, H. Zhu,
+\newblock Optimal harvesting control for an age-dependent competing population with diffusion,
+\newblock \emph{Bound. Value Probl.}, \textbf{2014} (2014), 145.
+\doilink{https://doi.org/10.1186/s13661-014-0145-z}
+
+\bibitem{Ainseba2003}
+\newblock B. Ainseba, S. Ani\c{t}a, M. Langlais,
+\newblock Optimal control for a nonlinear age-structured population dynamics model,
+\newblock \emph{Electron. J. Differ. Equ.}, \textbf{2003} (2003), 1--9.
+
+\bibitem{Anita2000}
+\newblock S. Ani\c{t}a,
+\newblock \emph{Analysis and Control of Age-Dependent Population Dynamics},
+\newblock Mathematical Modelling: Theory and Applications, \textbf{11}, Springer, Dordrecht, 2000.
+\doilink{https://doi.org/10.1007/978-94-015-9436-3}
+
+\bibitem{Anita2009}
+\newblock L. I. Ani\c{t}a, S. Ani\c{t}a, V. Arn\u{a}utu,
+\newblock Optimal harvesting for periodic age-dependent population dynamics with logistic term,
+\newblock \emph{Appl. Math. Comput.}, \textbf{215} (2009), 2701--2715.
+\doilink{https://doi.org/10.1016/j.amc.2009.09.010}
+
+\end{thebibliography}
+
+%=====================================================================
+\section*{Appendix: closed forms of the transforms}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A.\arabic{equation}}
+%=====================================================================
+
+We derive~\eqref{eq:Ahat} from the definitions~\eqref{eq:Ahat-def}, using~\eqref{eq:pi} with $x=K^*$ and the notation~\eqref{eq:aux}.
+
+\emph{The transform $\Ah{00}$.} On $[a_1,a_2)$, $b(a,K^*)=R_0b_Ae^{-K^*}$ and $\Pi(a)=e^{-ma_1-\mu_a(a-a_1)}$, so
+\begin{equation}
+\Ah{00}(\lambda)=R_0b_Ae^{-K^*}e^{-ma_1}\int_{a_1}^{a_2}e^{-\lambda a}e^{-\mu_a(a-a_1)}\dd a=R_0b_Ae^{-K^*}E(\lambda)F(\lambda).
+\end{equation}
+Since $R(K^*)=R_0b_Ae^{-K^*}e^{-ma_1}F(0)=1$ by~\eqref{eq:norm} and Lemma~\ref{lem:R}, we have $R_0b_Ae^{-K^*}e^{-ma_1}=1/F(0)$ and $\Ah{00}(\lambda)=e^{-\lambda a_1}F(\lambda)/F(0)$. In particular $\Ah{00}(0)=1$, and $a_{01}=-B^*R(K^*)=-B^*$.
+
+\emph{The transform $\Ah{01}$.} On the support $[a_1,a_2)$ of $b_0$ we have $a\ge a_1$, hence $G(a,\lambda)=\mu_1\int_0^{a_1}e^{\lambda s}\dd s=\mu_1g(\lambda)$, which is independent of $a$. Therefore $\Ah{01}(\lambda)=-B^*\mu_1g(\lambda)\Ah{00}(\lambda)$.
+
+\emph{The transform $\Ah{10}$.} Splitting the integral over the three stages,
+\begin{equation}
+\Ah{10}(\lambda)=\alpha\int_0^{a_1}e^{-(\lambda+m)a}\dd a+\beta e^{-ma_1}\int_{a_1}^{a_2}e^{-\lambda a-\mu_a(a-a_1)}\dd a+\rho\,c_S\int_{a_2}^{\adag}e^{-\lambda a}\left(\frac{\adag-a}{\adag-a_2}\right)^{\mu_s}\dd a,
+\end{equation}
+which gives the expression in~\eqref{eq:Ahat}, with $I_S$ as in~\eqref{eq:IS}. The substitution $s=(\adag-a)/(\adag-a_2)$ gives $I_S(\lambda)=(\adag-a_2)e^{-\lambda\adag}\int_0^1e^{\lambda(\adag-a_2)s}s^{\mu_s}\dd s$, and the integral representation $M(\mu_s+1,\mu_s+2,z)=(\mu_s+1)\int_0^1e^{zs}s^{\mu_s}\dd s$ of Kummer's function yields~\eqref{eq:IS}. In particular $I_S(0)=(\adag-a_2)/(\mu_s+1)$ and $\Ah{10}(0)=v$.
+
+\emph{The transform $\Ah{11}$.} For $a\ge a_1$, $G(a,\lambda)=\mu_1g(\lambda)$ as before, so the adult and senior parts of $\Ah{11}$ equal $-B^*\mu_1g(\lambda)$ times the corresponding parts of $\Ah{10}$. For $a<a_1$, $G(a,\lambda)=\mu_1(e^{\lambda a}-1)/\lambda$, and the juvenile part is
+\begin{equation}
+-B^*\mu_1\,\frac{\alpha}{\lambda}\int_0^{a_1}\big(e^{-ma}-e^{-(\lambda+m)a}\big)\dd a=-B^*\mu_1\,\frac{\alpha}{\lambda}\left[\frac{1-e^{-ma_1}}{m}-\frac{1-E(\lambda)}{\lambda+m}\right].
+\end{equation}
+Adding the three parts gives the expression for $\Ah{11}$ in~\eqref{eq:Ahat}. Equivalently, $\Ah{11}$ is the Laplace transform of the kernel $A_{11}(t)=-B^*\int_0^{\infty}\mu_1(\sigma)A_{10}(t+\sigma)\dd\sigma$ of~\cite{IannelliMilner2017}, with $A_{10}(t)=\gamma(t)\Pi(t)$; the same holds for $\Ah{01}$ with $A_{00}(t)=b(t,K^*)\Pi(t)$.
+
+\end{document}
