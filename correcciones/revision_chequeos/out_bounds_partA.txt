@@ -1,0 +1,12 @@
+--- (a) max |Delta-1|/Phi(|lambda|) y max|Delta'|/L en Re>=0 (deben ser <=1) ---
+{'R0': 60, 'al': 5, 'be': 1, 'rho': 80}  tail ratio 0.566   lip ratio 0.474   L=3.064
+{'R0': 60, 'al': 1, 'be': 1, 'rho': 80}  tail ratio 0.519   lip ratio 0.511   L=3.715
+{'R0': 5, 'al': 1, 'be': 1, 'rho': 20}  tail ratio 0.550   lip ratio 0.404   L=1.549
+{'R0': 2.43, 'al': 0, 'be': 0, 'rho': 1}  tail ratio 0.599   lip ratio 0.503   L=1.222
+{'R0': 11.37, 'al': 0, 'be': 1, 'rho': 0}  tail ratio 0.357   lip ratio 0.302   L=1.947
+{'R0': 1.0001, 'al': 1, 'be': 1, 'rho': 20}  tail ratio 1.000   lip ratio 1.000   L=0.445
+{'R0': 40, 'al': 1, 'be': 1, 'rho': 40, 'ms': 0.25}  tail ratio 0.747   lip ratio 0.535   L=3.888
+{'R0': 60, 'al': 1, 'be': 1, 'rho': 10, 'ms': 12}  tail ratio 0.480   lip ratio 0.382   L=2.375
+{'R0': 6.7, 'al': 1, 'be': 1, 'rho': 20, 'ad': 1.5}  tail ratio 0.609   lip ratio 0.408   L=2.138
+{'R0': 3000, 'al': 0.3, 'be': 1, 'rho': 1}  tail ratio 0.319   lip ratio 0.525   L=4.426
+--- (c) conteo fuerza bruta (dw=5e-4, hasta 2W) vs controlado vs raices de Newton ---

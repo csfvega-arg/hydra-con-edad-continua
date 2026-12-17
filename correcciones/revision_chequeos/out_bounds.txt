@@ -1,0 +1,20 @@
+--- (a) max |Delta-1|/Phi(|lambda|) y max|Delta'|/L en Re>=0 (deben ser <=1) ---
+--- (c) conteo fuerza bruta (dw=5e-4, hasta 2W) vs controlado vs raices de Newton ---
+{'R0': 60, 'al': 5, 'be': 1, 'rho': 80}  brute=6.041 controlled=6 newton(RHP, con conj.)=6 [(0.3361+24.6628j), (0.278+35.1385j), (1.081+15.3457j)]
+{'R0': 60, 'al': 1, 'be': 1, 'rho': 80}  brute=9.943 controlled=10 newton(RHP, con conj.)=10 [(1.5887+14.9124j), (0.9892+24.5458j), (0.1613+44.987j), (0.7176+34.8924j)]
+{'R0': 5, 'al': 1, 'be': 1, 'rho': 20}  brute=1.962 controlled=2 newton(RHP, con conj.)=2 [(0.0004+14.7534j)]
+{'R0': 2.43, 'al': 0, 'be': 0, 'rho': 1}  brute=-0.009 controlled=0 newton(RHP, con conj.)=0 []
+{'R0': 11.37, 'al': 0, 'be': 1, 'rho': 0}  brute=1.966 controlled=2 newton(RHP, con conj.)=2 [(0.0001+7.4887j)]
+{'R0': 1.0001, 'al': 1, 'be': 1, 'rho': 20}  brute=-0.077 controlled=0 newton(RHP, con conj.)=0 []
+{'R0': 40, 'al': 1, 'be': 1, 'rho': 40, 'ms': 0.25}  brute=4.014 controlled=4 newton(RHP, con conj.)=4 [(0.8433+13.5012j), (1.2621+4.0214j)]
+{'R0': 60, 'al': 1, 'be': 1, 'rho': 10, 'ms': 12}  brute=0.045 controlled=0 newton(RHP, con conj.)=0 []
+{'R0': 6.7, 'al': 1, 'be': 1, 'rho': 20, 'ad': 1.5}  brute=0.012 controlled=0 newton(RHP, con conj.)=0 []
+{'R0': 3000, 'al': 0.3, 'be': 1, 'rho': 1}  brute=0.017 controlled=0 newton(RHP, con conj.)=0 []
+--- (b) conjuntos de umbrales: 2385 evaluaciones ---
+W in [8.1, 205.7], L in [0.445, 4.262], eta max 2.07e-11, all sampling_ok=True
+max W at {'R0': 60.0, 'al': 1, 'be': 1, 'rho': 40.0, 'kw': {'ms': 10.5}, 'W': 205.723888946255, 'L': 3.032047838405799, 'eta': 1.573384803831623e-11, 'count': 12, 'ok': True}
+max L at {'R0': 60.0, 'al': 1, 'be': 1, 'rho': 40.0, 'kw': {'ms': 0.25}, 'W': 44.77151216276195, 'L': 4.262198284644969, 'eta': 2.9970535838777467e-12, 'count': 4, 'ok': True}
+--- (d) conteos para R0 > 60 (Sec. 6.2, Hydra juvenil, beta=rho=1) ---
+alpha=0.00 [(42.2, 2, 49), (51.8, 2, 54), (63.5, 2, 54), (77.9, 2, 54), (95.6, 2, 60), (117.3, 2, 60), (143.9, 2, 66), (176.6, 2, 66), (216.6, 2, 66), (265.7, 2, 72), (326.0, 2, 72), (400.0, 2, 72)]
+alpha=0.05 [(61.5, 2, 54), (72.9, 2, 54), (86.4, 2, 54), (102.5, 2, 60), (121.5, 2, 60), (144.0, 2, 60), (170.8, 2, 66), (202.5, 2, 66), (240.0, 2, 66), (284.6, 2, 72), (337.4, 2, 72), (400.0, 2, 72)]
+alpha=0.30 [(906.0, 0, 79), (1058.2, 0, 79), (1236.0, 0, 79), (1443.6, 0, 79), (1686.1, 0, 79), (1969.4, 0, 87), (2300.2, 0, 87), (2686.6, 0, 87), (3138.0, 0, 87), (3665.1, 0, 87), (4280.8, 0, 96), (5000.0, 0, 96)]
