@@ -23,7 +23,10 @@ By default the samples lie on the imaginary axis itself (eps = 0): no shift of t
 At lambda = 0 the closed forms are 0/0; the exact value Delta(0) = ln R0 (Proposition 4.1) is used.
 I_S is computed by Gauss-Legendre quadrature after the substitution s = u^3, which removes the
 singularity of s^{mu_s} at s = 0 (accurate also for mu_s < 1).
-The procedure is rigorous up to floating-point rounding (no interval arithmetic).
+L is computed in closed form (moments of eq:moments).  The procedure is rigorous up to
+floating-point rounding and up to the quadrature error of I_S, which is not bounded rigorously:
+it is estimated a posteriori (eta) and checked against the hypergeometric expression (eq:IS)
+evaluated with mpmath (diagnostics.py).  No interval arithmetic.
 """
 import numpy as np
 from scipy.integrate import quad
@@ -38,8 +41,8 @@ def _stage_int(M, f):
     return tot
 
 
-def lipschitz_bound(M):
-    """L of eq:lipbound (moments computed by quadrature)"""
+def lipschitz_bound_quad(M):
+    """L of eq:lipbound with the moments computed by adaptive quadrature (cross-check only)"""
     a1 = M.a1
     beta_eq = M.R0 * M.bA * np.exp(-M.K)
     b = lambda a: beta_eq if M.a1 <= a < M.a2 else 0.0
@@ -57,6 +60,24 @@ def lipschitz_bound(M):
     n11 = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * mn(a))    # = B* mu1 q0
     n11p = Bs * mu1 * _stage_int(M, lambda a: g(a) * Pi(a) * H(a))    # = B* mu1 q1
     return n00p * (1 + n11) + (1 + n00) * n11p + n10p * (Bs + n01) + n10 * n01p
+
+
+def lipschitz_bound(M):
+    """L of eq:lipbound, with the moments v1, q0, q1 of eq:moments in closed form
+    (no quadrature error; agrees with lipschitz_bound_quad to ~1e-12)"""
+    a1, a2, h, T, m, ma, ms = M.a1, M.a2, M.h, M.ad - M.a2, M.m, M.ma, M.ms
+    sA = 1 / ma - h * np.exp(-ma * h) / (1 - np.exp(-ma * h))
+    E = np.exp(-m * a1)
+    J1 = (1 - (1 + m * a1) * E) / m ** 2                          # int_0^a1 a e^{-ma} da
+    J2 = (2 - (2 + 2 * m * a1 + (m * a1) ** 2) * E) / m ** 3      # int_0^a1 a^2 e^{-ma} da
+    bA, rS = M.be * M.At, M.rho * M.St
+    tS = a2 + T / (ms + 2)                                        # mean age of seniors
+    v1 = M.al * J1 + bA * (a1 + sA) + rS * tS
+    q0 = M.al * J1 + a1 * (bA + rS)
+    q1 = M.al * J2 / 2 + a1 * (bA * (a1 / 2 + sA) + rS * (tS - a1 / 2))
+    Bs, mu1 = M.B, M.mu1
+    return ((a1 + sA) * (1 + mu1 * Bs * q0) + 2 * mu1 * Bs * q1 + (1 + mu1 * a1) * Bs * v1
+            + mu1 * a1 * (a1 / 2 + sA) * M.K)
 
 
 def phi_tail(M, r):
@@ -91,7 +112,10 @@ def _delta(M, lam, nGL, p=3):
         M.gl_s, M.gl_w = s0, w0
 
 
-def count_rhp_controlled(M, eps=0.0, theta=0.45, h0=0.02, max_iter=80, nGL=None):
+def count_rhp_controlled(M, eps=0.0, theta=0.45, h0=0.02, max_iter=80, nGL=None, strict=True):
+    """Controlled count of the roots with Re(lambda) > 0.  If the procedure cannot certify the
+    count (root on/extremely close to the axis, non-integer raw count, criterion violated), it
+    raises RuntimeError (strict=True, default) or returns count=None with a 'reason'."""
     L = lipschitz_bound(M)
     W = 5.0
     while phi_tail(M, W) > 0.9:
@@ -114,11 +138,11 @@ def count_rhp_controlled(M, eps=0.0, theta=0.45, h0=0.02, max_iter=80, nGL=None)
             continue
         mid = 0.5 * (w[:-1] + w[1:])[bad]
         if np.min(np.diff(w)[bad]) < 1e-13:
-            return dict(count=None, reason='root on or extremely close to the contour', W=W, L=L)
+            return _fail(dict(count=None, reason='root on or extremely close to the contour', W=W, L=L), strict)
         w = np.concatenate([w, mid]); D = np.concatenate([D, _delta(M, eps + 1j * mid, nGL)])
         o = np.argsort(w); w, D = w[o], D[o]
     else:
-        return dict(count=None, reason='max_iter', W=W, L=L)
+        return _fail(dict(count=None, reason='max_iter', W=W, L=L), strict)
     assert abs(D[0].imag) < 1e-12 and D[0].real > 0
     Phi = np.sum(np.angle(D[1:] / D[:-1]))
     N = -(Phi - np.angle(D[-1])) / np.pi
@@ -126,7 +150,22 @@ def count_rhp_controlled(M, eps=0.0, theta=0.45, h0=0.02, max_iter=80, nGL=None)
     sampling_ok = bool(np.all(L * (np.diff(w) + 2 * eps) + 2 * eta < aD[:-1] + aD[1:]))
     # lower bound of |Delta| on the sampled segment (eq:sampling proof), minus evaluation error
     m_low = float(np.min((aD[:-1] + aD[1:] - L * np.diff(w)) / 2 - eta))
-    return dict(count=int(round(N)), N_raw=float(N), W=float(W), Phi_W=float(phi_tail(M, W)), L=float(L),
-                nsamples=int(len(w)), delta_eval=float(eta), sampling_ok=sampling_ok,
-                m_low=m_low, strip_ok=bool(m_low > L * eps), ok_steps=sampling_ok,
-                min_absD=float(np.min(aD)), eps=eps)
+    res = dict(count=int(round(N)), N_raw=float(N), W=float(W), Phi_W=float(phi_tail(M, W)), L=float(L),
+               nsamples=int(len(w)), delta_eval=float(eta), sampling_ok=sampling_ok,
+               m_low=m_low, ok_steps=sampling_ok, min_absD=float(np.min(aD)), eps=eps,
+               # the strip check (no root with 0 <= Re lambda <= eps) is only meaningful for eps > 0;
+               # for eps = 0 it is part of eq:sampling
+               strip_ok=bool(m_low > L * eps) if eps > 0 else None)
+    if abs(N - round(N)) > 1e-6:          # (eq:count) must give an integer
+        res.update(count=None, reason='non-integer raw count %.3g' % N)
+        return _fail(res, strict)
+    if not sampling_ok:
+        res.update(count=None, reason='sampling criterion (eq:sampling) not satisfied')
+        return _fail(res, strict)
+    return res
+
+
+def _fail(res, strict):
+    if strict:
+        raise RuntimeError('controlled root count failed: %s (W=%.3g, L=%.3g)' % (res['reason'], res['W'], res['L']))
+    return res

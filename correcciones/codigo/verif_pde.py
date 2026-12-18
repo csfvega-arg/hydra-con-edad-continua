@@ -9,7 +9,11 @@ Re-runs the original solver (pde.py in the repository root) and prints:
 Deterministic (no random numbers).  Run:  python3 verif_pde.py
 """
 import sys, json
-sys.path.insert(0, '/home/user/hydra-con-edad-continua')
+from pathlib import Path
+HERE = Path(__file__).resolve().parent          # correcciones/codigo
+ROOT = HERE.parents[1]                          # repository root (original modules and data)
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import numpy as np
 from model import Model
 from pde import simulate, envelope_rate
@@ -55,4 +59,4 @@ t, B = rec[:, 0], rec[:, 1] / M.B
 dev = [float(np.max(np.abs(B[(t > a) & (t < a + 10)] - 1))) for a in [0, 50, 100, 190]]
 print('R0=4.8, 50% perturbation: max|B/B*-1| on [0,10],[50,60],[100,110],[190,200] =', dev)
 out['decay48'] = dev
-json.dump(out, open('/home/user/hydra-con-edad-continua/correcciones/codigo/out_verif_pde.json', 'w'), indent=1)
+json.dump(out, open(HERE / 'out_verif_pde.json', 'w'), indent=1)

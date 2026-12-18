@@ -3,12 +3,15 @@ that rely on root counts outside Section 5.2 (Figures 5, 6, 8 and the Monte Carl
 Section 6.2), and collect the ranges of the truncation frequency W, the Lipschitz constant L and
 the evaluation-error estimate eta over all these parameter sets.
 Monte Carlo: numpy default_rng with seeds 0, 1, 2 (same sampling as verif_char.py; these seeds reproduce the ranges of Section 6.2).
-Run:  python3 verif_counts_sec6.py   (4 processes)
+Run:  python3 verif_counts_sec6.py   (4 processes, ~2 min)
 """
 import sys, json, os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
-sys.path.insert(0, '/home/user/hydra-con-edad-continua')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+HERE = Path(__file__).resolve().parent          # correcciones/codigo
+ROOT = HERE.parents[1]                          # repository root (original modules and data)
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import numpy as np
 from multiprocessing import Pool
 from scipy.optimize import brentq
@@ -16,7 +19,7 @@ from model import Model
 from sens import R0_of, prop7
 from count_controlled import count_rhp_controlled
 
-KEYS = ('count', 'W', 'L', 'delta_eval', 'sampling_ok', 'strip_ok', 'min_absD')
+KEYS = ('count', 'W', 'L', 'delta_eval', 'sampling_ok', 'm_low', 'min_absD')
 
 
 def cc(args):
@@ -65,10 +68,11 @@ if __name__ == '__main__':
             out[g] = res
             cnts = [r['count'] for r in res]
             print(g, 'n=%d' % len(res), 'unstable=%d' % sum(c > 0 for c in cnts),
-                  'all checks ok=%s' % all(r['sampling_ok'] and r['strip_ok'] for r in res),
-                  'W in [%.0f, %.0f], L in [%.2f, %.2f], eta max %.1e' % (
+                  'all certified=%s' % all(r['sampling_ok'] for r in res),
+                  'W in [%.0f, %.0f], L in [%.2f, %.2f], eta max %.1e, min lower bound |Delta| %.1e' % (
                       min(r['W'] for r in res), max(r['W'] for r in res), min(r['L'] for r in res),
-                      max(r['L'] for r in res), max(r['delta_eval'] for r in res)), flush=True)
+                      max(r['L'] for r in res), max(r['delta_eval'] for r in res),
+                      min(r['m_low'] for r in res)), flush=True)
             if g.startswith('mc'):
                 st = [(st_, r) for st_, r in zip(groups[g], res) if r['count'] == 0]
                 d = [prop7(a, b, c, R0) for (R0, a, b, c, _), r in st]
@@ -76,4 +80,4 @@ if __name__ == '__main__':
                     len(st), sum(x[0] > 0 for x in d), sum(x[2] > 0 for x in d), sum(x[1] > 0 for x in d),
                     min(s_[0] for (s_, r), x in zip(st, d) if x[2] > 0)), flush=True)
     json.dump({g: [{k: v for k, v in r.items()} for r in res] for g, res in out.items()},
-              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_verif_counts_sec6.json'), 'w'))
+              open(HERE / 'out_verif_counts_sec6.json', 'w'))

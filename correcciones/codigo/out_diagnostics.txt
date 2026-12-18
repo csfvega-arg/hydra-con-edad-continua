@@ -1,0 +1,10 @@
+(a) alpha=0.00, beta=rho=1, R0 in [42.25, 5000] (14 points): counts [2, 4]
+(a) alpha=0.05, beta=rho=1, R0 in [61.55, 5000] (14 points): counts [2]
+(a) alpha=0.30, beta=rho=1, R0 in [906.50, 5000] (14 points): counts [0]
+(b) thresholds (Figs 1, 3, text)   n=  8839  Omega in [8.1, 205.7]  L in [0.445, 4.262]  eta max 2.1e-11  min lower bound |Delta| 5.2e-08
+(b) Table 2 (timing_vs_weight)     n=   456  Omega in [8.1, 187.0]  L in [0.445, 4.040]  eta max 1.0e-11  min lower bound |Delta| 2.5e-07
+(b) Figs 5, 6, 8 and Monte Carlo   n=  6496  Omega in [8.1, 127.7]  L in [0.366, 3.487]  eta max 1.0e-11  min lower bound |Delta| 1.9e-05
+(b) Section 6.2, R0 up to 5000     n=    42  Omega in [49.2, 105.6]  L in [2.903, 6.038]  eta max 3.9e-12  min lower bound |Delta| 1.6e-02
+(b) ALL: Omega in [8.1, 205.7], L in [0.366, 6.038], eta max 2.1e-11, min lower bound |Delta| 5.2e-08
+(c) I_S: Gauss-Legendre (s=u^3) vs mpmath 1F1, 32 (mu_s, a_dag) pairs, Omega up to 400.0: max error 1.3e-13
+(d) Proposition 6.4 vs centred finite differences, 30 random sets: max |difference| 1.1e-09

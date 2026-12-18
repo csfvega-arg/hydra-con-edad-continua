@@ -37,7 +37,8 @@ def simulate(R0, al, be, rho, N=1800, T=30.0, pert=1e-3, rec_every=1, p_init=Non
         newp[0] = Bn
         p = newp
         if n % rec_every == 0:
-            rec.append((n * da, Bn, K, p.sum() * da))
+            # Bn and p are the values at t_{n+1} = (n+1) da; K is the size used during the step (at t_n)
+            rec.append(((n + 1) * da, Bn, K, p.sum() * da))
     return M, np.array(rec), p
 
 

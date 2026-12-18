@@ -6,8 +6,7 @@ from model import Model
 from pde import simulate, envelope_rate
 from sens import prop7, Pstar, R0_of
 
-OUT = 'figdata'
-os.makedirs(OUT, exist_ok=True)
+OUT = os.path.dirname(os.path.abspath(__file__))   # the *.json data sets live in the repository root
 
 
 def cnt(R0, al, be, rho, **kw):

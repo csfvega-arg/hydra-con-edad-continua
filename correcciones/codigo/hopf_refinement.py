@@ -9,11 +9,15 @@ amplitude of B(t)/B* is measured on two consecutive windows of length 20 at the 
 (i) with the exact Rc of the characteristic equation through the points R0 <= 5.5 (as in the
 dashed curve of Figure 4c), and (ii) amplitude^2 = k (R0 - Rc_N) with Rc_N free, which
 estimates the threshold of the discretized problem.  Deterministic.
-Run:  python3 hopf_refinement.py   (uses 3 processes, a few minutes)
+Run:  python3 hopf_refinement.py   (uses 3 processes, ~2 min)
 """
 import sys, json, os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
-sys.path.insert(0, '/home/user/hydra-con-edad-continua')
+from pathlib import Path
+HERE = Path(__file__).resolve().parent          # correcciones/codigo
+ROOT = HERE.parents[1]                          # repository root (original modules and data)
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import numpy as np
 from multiprocessing import Pool
 from pde import simulate
@@ -55,4 +59,4 @@ if __name__ == '__main__':
             print('N=%4d R0=%.2f amp=%.4f (prev window %.4f)  B/B* in [%.3f, %.3f]' % (row[1], row[0], row[2], row[3], row[4], row[5]))
         print('N=%d: c (exact Rc, 5.1-5.5)=%.3f, c (exact Rc, all)=%.3f; free fit Rc_N=%.4f, c=%.3f' %
               (N, c3, c, -b / k, np.sqrt(k)))
-    json.dump(out, open('/home/user/hydra-con-edad-continua/correcciones/codigo/out_hopf_refinement.json', 'w'), indent=1)
+    json.dump(out, open(HERE / 'out_hopf_refinement.json', 'w'), indent=1)

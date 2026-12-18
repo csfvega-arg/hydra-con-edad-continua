@@ -15,8 +15,11 @@ Run:  python3 timing_vs_weight.py
 """
 import sys, json, os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
-sys.path.insert(0, '/home/user/hydra-con-edad-continua')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+HERE = Path(__file__).resolve().parent          # correcciones/codigo
+ROOT = HERE.parents[1]                          # repository root (original modules and data)
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import numpy as np
 from multiprocessing import Pool
 from model import Model
@@ -25,8 +28,13 @@ from count_controlled import count_rhp_controlled
 ADS = [0.75, 0.9, 1.2, 1.5]
 
 
+ACC = []   # (W, L, eta, m_low) of every count made in this process
+
+
 def cnt(R0, rho, ad):
-    return count_rhp_controlled(Model(R0, 1, 1, rho, nGL=200, ad=ad))['count']
+    r = count_rhp_controlled(Model(R0, 1, 1, rho, nGL=200, ad=ad))
+    ACC.append((r['W'], r['L'], r['delta_eval'], r['m_low']))
+    return r['count']
 
 
 def thr(rho, ad, hi=60.0, tol=1e-4):
@@ -50,6 +58,7 @@ def crossing(R0, rho, ad):
 
 def job(args):
     case, ad = args
+    ACC.clear()
     rho = 20.0 if case == 'A' else 20.0 * 0.3 / (ad - 0.6)
     M = Model(2.0, 1, 1, rho, ad=ad)   # senior share reported at R0=2 (same for all a_dag in case B at any R0)
     share = rho * M.St / M.v
@@ -60,7 +69,10 @@ def job(args):
     grid = np.geomspace(1.0001, 60, 40)
     cnts = [cnt(R, rho, ad) for R in grid]
     mono = all((c == 0) == (R < Rc) for c, R in zip(cnts, grid) if not (Rc * (1 - 1e-4) <= R <= Rc))
-    return dict(monotone=mono, case=case, ad=ad, rho=rho, senior_share=float(share), rhoSt=float(rho * M.St), Rc=Rc,
+    A = np.array(ACC)
+    stats = dict(W=[A[:, 0].min(), A[:, 0].max()], L=[A[:, 1].min(), A[:, 1].max()], eta_max=A[:, 2].max(),
+                 m_low_min=A[:, 3].min(), n=len(A))
+    return dict(stats=stats, monotone=mono, case=case, ad=ad, rho=rho, senior_share=float(share), rhoSt=float(rho * M.St), Rc=Rc,
                 Im_c=None if zc is None else float(abs(zc.imag)), Re_c=None if zc is None else float(zc.real),
                 period_c=None if zc is None else float(2 * np.pi / abs(zc.imag)),
                 lead10=[float(z10.real), float(abs(z10.imag))],
@@ -73,4 +85,4 @@ if __name__ == '__main__':
         res = pool.map(job, jobs)
     for r in res:
         print(r)
-    json.dump(res, open('/home/user/hydra-con-edad-continua/correcciones/codigo/out_timing_vs_weight.json', 'w'), indent=1)
+    json.dump(res, open(HERE / 'out_timing_vs_weight.json', 'w'), indent=1)

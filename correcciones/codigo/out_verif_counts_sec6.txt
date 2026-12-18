@@ -1,9 +1,9 @@
-fig5 n=800 unstable=0 all checks ok=True W in [10, 12], L in [0.56, 0.62], eta max 1.3e-13
-fig6 n=598 unstable=0 all checks ok=True W in [8, 13], L in [0.43, 0.65], eta max 1.8e-13
-fig8 n=598 unstable=0 all checks ok=True W in [8, 60], L in [0.37, 1.66], eta max 4.3e-12
-mc0 n=1500 unstable=431 all checks ok=True W in [8, 116], L in [0.46, 3.41], eta max 9.7e-12
+fig5 n=800 unstable=0 all certified=True W in [10, 12], L in [0.56, 0.62], eta max 1.3e-13, min lower bound |Delta| 2.6e-01
+fig6 n=598 unstable=0 all certified=True W in [8, 13], L in [0.43, 0.65], eta max 1.8e-13, min lower bound |Delta| 1.5e-03
+fig8 n=598 unstable=0 all certified=True W in [8, 60], L in [0.37, 1.66], eta max 4.3e-12, min lower bound |Delta| 4.0e-03
+mc0 n=1500 unstable=431 all certified=True W in [8, 116], L in [0.46, 3.41], eta max 9.7e-12, min lower bound |Delta| 2.3e-04
    stable 1069, Hydra mu_s 987, mu_a 227, mu_j 0, min R0 with Hydra mu_a 2.34
-mc1 n=1500 unstable=433 all checks ok=True W in [8, 128], L in [0.46, 3.49], eta max 1.0e-11
+mc1 n=1500 unstable=433 all certified=True W in [8, 128], L in [0.46, 3.49], eta max 1.0e-11, min lower bound |Delta| 1.9e-05
    stable 1067, Hydra mu_s 985, mu_a 247, mu_j 0, min R0 with Hydra mu_a 2.38
-mc2 n=1500 unstable=446 all checks ok=True W in [8, 106], L in [0.45, 3.24], eta max 8.5e-12
+mc2 n=1500 unstable=446 all certified=True W in [8, 106], L in [0.45, 3.24], eta max 8.5e-12, min lower bound |Delta| 1.2e-04
    stable 1054, Hydra mu_s 995, mu_a 238, mu_j 0, min R0 with Hydra mu_a 2.39

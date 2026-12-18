@@ -1,8 +1,8 @@
 thresholds compared: 145  max rel. difference: 0.0009990720224359873
 existence mismatches: []
 non-monotone count in R0: []
-strip check failed at an end point: []
-step check failed: []
+all counts certified (sampling criterion eq:sampling, integer raw count): yes, 8839 counts
+Omega in [8.1, 205.7], L in [0.445, 4.262], eta max 2.1e-11, min lower bound of |Delta| 5.2e-08
 Im range at Figure 1 thresholds: [14.58, 15.80]
 rho_min new {'1': 7.415363311767578, '3': 14.2391357421875, '5': 21.266353607177734} old {'1': 7.415363311767578, '3': 14.2391357421875, '5': 21.266353607177734}
 text 1 1 20 {} Rc= 4.996737808504761 old 4.996737808504761 Im 14.7533951626934

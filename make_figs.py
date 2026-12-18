@@ -9,8 +9,9 @@ from model import Model
 from sens import Pstar, R0_of, prop7
 from matplotlib.ticker import NullFormatter
 
-D = 'figdata'
-OUT = '../figures'
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = HERE                                   # data sets (*.json) written by compute_data.py
+OUT = os.path.join(HERE, 'figures')        # figures/*.pdf, inside the repository
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams.update({

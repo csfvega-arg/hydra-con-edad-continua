@@ -5,10 +5,14 @@ Uses the original modules (model.py, sens.py, compute_data.py functions) of the 
 root with the ORIGINAL counting procedure (count_rhp, W=150, step 0.02), so that it checks
 what the submitted manuscript reports.  The Monte Carlo check uses fixed seeds 0, 1, 2
 (seeds 0, 1, 2 reproduce exactly the ranges quoted in Section 6.2).
-Run:  python3 verif_char.py   (about 5-10 minutes on one core)
+Run:  python3 verif_char.py   (about 3-4 minutes)
 """
 import sys, json
-sys.path.insert(0, '/home/user/hydra-con-edad-continua')
+from pathlib import Path
+HERE = Path(__file__).resolve().parent          # correcciones/codigo
+ROOT = HERE.parents[1]                          # repository root (original modules and data)
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(HERE))
 import numpy as np
 from scipy.optimize import brentq
 from model import Model
@@ -87,7 +91,7 @@ print('Rc', Rc, res['Im at Rc'], res['dRe/dR0'], res['count R0=30'], flush=True)
 res['rho_min'] = {al: rho_min(al) for al in [1, 3, 5]}
 print('rho_min', res['rho_min'], flush=True)
 # spot check of thresholds.json
-tj = json.load(open('/home/user/hydra-con-edad-continua/thresholds.json'))
+tj = json.load(open(ROOT / 'thresholds.json'))
 spot = []
 for al in ['1', '3', '5']:
     rows = tj[al]['rows']
@@ -141,5 +145,5 @@ for seed in [0, 1, 2]:
     mc.append([seed, nst, int(ns), int(na), int(nj), float(minR)])
     print('MC', mc[-1], flush=True)
 res['MC [seed, stable, Hs, Ha, Hj, min R0 with Ha]'] = mc
-json.dump(res, open('/home/user/hydra-con-edad-continua/correcciones/codigo/out_verif_char.json', 'w'), indent=1,
+json.dump(res, open(HERE / 'out_verif_char.json', 'w'), indent=1,
           default=float)
