@@ -188,7 +188,8 @@ Let Assumption~\ref{ass:reg} hold. Then, for every $p_0\in L^1(0,\adag)$ with $p
 \end{proposition}
 }
 
-\rev{Indeed, under Assumption~\ref{ass:reg} the} vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$\rev{, so that they are locally Lipschitz continuous in the size, uniformly in age: for $0\le x,y\le M$,
+\begin{proof}
+\rev{Under Assumption~\ref{ass:reg} the} vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$\rev{, so that they are locally Lipschitz continuous in the size, uniformly in age: for $0\le x,y\le M$,
 \begin{equation*}
 |\mu(a,x)-\mu(a,y)|\le\|\mu_1\|_\infty\max_{[0,M]}|\psi'|\,|x-y|,\qquad
 |b(a,x)-b(a,y)|\le R_0\|b_0\|_\infty\max_{[0,M]}|\varphi'|\,|x-y| .
@@ -198,6 +199,7 @@ These constants, and the density-dependent mortality $\mu_1(a)\psi(x)$ itself, a
 0\le K(t)\le\|\gamma\|_\infty\|p(\cdot,t)\|_{L^1}\le\|\gamma\|_\infty\|p_0\|_{L^1}\,e^{R_0\|b_0\|_\infty t},\qquad t\ge0 .
 \end{equation*}
 Hence, on every bounded time interval $[0,T]$, the size remains in a bounded interval $[0,M]$, with $M=\|\gamma\|_\infty\|p_0\|_{L^1}e^{R_0\|b_0\|_\infty T}$, and the solutions do not change if $\psi(x)$ and $\varphi(x)$ are replaced by $\psi(\min\{x,M\})$ and $\varphi(\min\{x,M\})$, which are bounded and globally Lipschitz continuous}. Under these conditions, existence and uniqueness of a nonnegative solution of~\eqref{eq:model} \rev{for all $t\ge0$} follow from~\cite[Theorem~5.1]{IannelliMilner2017}.
+\end{proof}
 
 %=====================================================================
 \section{\rev{Equilibrium: existence and uniqueness}}\label{sec:equilibrium}
