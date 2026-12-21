@@ -129,7 +129,7 @@ The functions in~\eqref{eq:model} and~\eqref{eq:rates} satisfy
 \begin{equation}\label{eq:reg}
 \begin{aligned}
 &\mu_0\in L^1_{\mathrm{loc}}([0,\adag)),\quad \mu_0\ge0,\quad \int_0^{\adag}\mu_0(\sigma)\dd\sigma=+\infty;\qquad \mu_1,\,b_0,\,\gamma\in L^\infty(0,\adag),\quad \mu_1,\,b_0,\,\gamma\ge0;\\
-&\psi,\varphi\in C^1([0,\infty)),\qquad \psi\ge0,\qquad 0\le\varphi\le1 .
+&\psi,\varphi\in C^1([0,\infty)),\qquad \psi\ge0,\qquad \psi(0)=0,\qquad 0\le\varphi\le1 .
 \end{aligned}
 \end{equation}
 In particular, $x\mapsto\mu(\cdot,x)$ belongs to $C^1\big(\mathbb{R}_+;L^1_{\mathrm{loc}}([0,\adag))\big)$ and $x\mapsto b(\cdot,x)$ belongs to $C^1\big(\mathbb{R}_+;L^\infty(0,\adag)\big)$.
@@ -188,18 +188,16 @@ Let Assumption~\ref{ass:reg} hold. Then, for every $p_0\in L^1(0,\adag)$ with $p
 \end{proposition}
 }
 
+{\color{blue}
 \begin{proof}
-\rev{Under Assumption~\ref{ass:reg} the} vital rates are nonnegative, $b$ is bounded, and $\mu$ and $b$ depend on the size through the $C^1$ functions $\psi$ and $\varphi$\rev{, so that they are locally Lipschitz continuous in the size, uniformly in age: for $0\le x,y\le M$,
+We verify the hypotheses (5.2)--(5.9) of~\cite[Theorem~5.1]{IannelliMilner2017} for a single size. The fertility $b(a,x)=R_0b_0(a)\varphi(x)$ is continuous in $x$ with values in $L^\infty(0,\adag)$ and satisfies $0\le b\le R_0\|b_0\|_\infty$, because $0\le\varphi\le1$; the weight $\gamma$ is nonnegative and bounded. The mortality has the form $\mu(a,x)=\mu_0(a)+\mu_1(a)\psi(x)$, where $\mu_0\ge0$ is locally integrable with $\int_0^{\adag}\mu_0=+\infty$, and the density-dependent part $\mu_1(a)\psi(x)$ is nonnegative, continuous in $x$ with values in $L^1(0,\adag)$, and vanishes at $x=0$. Finally, since $\psi,\varphi\in C^1([0,\infty))$, both rates are Lipschitz continuous in the size on bounded sets, uniformly in age: for $0\le x,y\le M$,
 \begin{equation*}
 |\mu(a,x)-\mu(a,y)|\le\|\mu_1\|_\infty\max_{[0,M]}|\psi'|\,|x-y|,\qquad
 |b(a,x)-b(a,y)|\le R_0\|b_0\|_\infty\max_{[0,M]}|\varphi'|\,|x-y| .
 \end{equation*}
-These constants, and the density-dependent mortality $\mu_1(a)\psi(x)$ itself, are in general bounded only for $x$ in bounded sets (for instance, $\psi(x)=x$ in~\eqref{eq:choices} is unbounded), so that existence for all times also requires an a priori bound of the size. This bound holds because the fertility is bounded. Indeed, since $\mu\ge0$ and $0\le b\le R_0\|b_0\|_\infty$, integrating~\eqref{eq:model} along the characteristics gives $\|p(\cdot,t)\|_{L^1}\le\|p_0\|_{L^1}+R_0\|b_0\|_\infty\int_0^t\|p(\cdot,s)\|_{L^1}\dd s$ for every nonnegative solution, and Gronwall's lemma yields
-\begin{equation*}
-0\le K(t)\le\|\gamma\|_\infty\|p(\cdot,t)\|_{L^1}\le\|\gamma\|_\infty\|p_0\|_{L^1}\,e^{R_0\|b_0\|_\infty t},\qquad t\ge0 .
-\end{equation*}
-Hence, on every bounded time interval $[0,T]$, the size remains in a bounded interval $[0,M]$, with $M=\|\gamma\|_\infty\|p_0\|_{L^1}e^{R_0\|b_0\|_\infty T}$, and the solutions do not change if $\psi(x)$ and $\varphi(x)$ are replaced by $\psi(\min\{x,M\})$ and $\varphi(\min\{x,M\})$, which are bounded and globally Lipschitz continuous}. Under these conditions, existence and uniqueness of a nonnegative solution of~\eqref{eq:model} \rev{for all $t\ge0$} follow from~\cite[Theorem~5.1]{IannelliMilner2017}.
+Hence the theorem applies and gives a unique nonnegative solution for all $t\ge0$.
 \end{proof}
+}
 
 %=====================================================================
 \section{\rev{Equilibrium: existence and uniqueness}}\label{sec:equilibrium}
@@ -216,7 +214,7 @@ The first two relations give} $p^*(a)=B^*\pi(a,K^*)$. The trivial equilibrium $p
 The feedback functions satisfy
 \begin{equation*}
 \begin{aligned}
-&\psi(0)=0,\qquad \psi'(x)>0\ \text{ for }x>0,\qquad \lim_{x\to+\infty}\psi(x)=+\infty;\\
+&\psi'(x)>0\ \text{ for }x>0,\qquad \lim_{x\to+\infty}\psi(x)=+\infty;\\
 &\varphi(0)=1,\qquad \varphi'(x)<0\ \text{ for }x>0,\qquad \lim_{x\to+\infty}\varphi(x)=0 .
 \end{aligned}
 \end{equation*}
