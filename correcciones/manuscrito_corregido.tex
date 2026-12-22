@@ -388,17 +388,15 @@ Equation~\eqref{eq:char} is transcendental, combining exponentials of $\lambda$ 
 \section{Numerical stability analysis}\label{sec:numerics}
 %=====================================================================
 
-{\color{blue}
-The numerical analysis of this section relies on the following properties of the characteristic function $\Delta$ defined in~\eqref{eq:char}, which reduce the count of the roots with positive real part to the computation of a winding number.
+\rev{The numerical analysis of this section relies on the following properties of the characteristic function $\Delta$ defined in~\eqref{eq:char}, which reduce the count of the roots with positive real part to the computation of a winding number.}
 
 \begin{proposition}\label{prop:Delta}
-Let the assumptions of Theorem~\ref{thm:char} hold. The function $\Delta$ is entire, satisfies $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ and
+\rev{Let the assumptions of Theorem~\ref{thm:char} hold.} The function $\Delta$ is entire, satisfies $\Delta(\bar\lambda)=\overline{\Delta(\lambda)}$ and
 \begin{equation}\label{eq:Delta0}
-\Delta(0)=K^*\big(\kappa_\varphi+\kappa_\psi\,\mu_1a_1\big)>0\qquad\big(\Delta(0)=\ln R_0\ \text{for the choices~\eqref{eq:choices}}\big),
+\rev{\Delta(0)=K^*\big(\kappa_\varphi+\kappa_\psi\,\mu_1a_1\big)>0\qquad\big(\Delta(0)=\ln R_0\ \text{for the choices~\eqref{eq:choices}}\big),}
 \end{equation}
 and $\Delta(\lambda)\to1$ as $|\lambda|\to\infty$ with $\Rea\lambda\ge0$. Consequently, $\lambda=0$ is never a root and, if $\Delta$ has no zeros on the imaginary axis, the number of roots with $\Rea\lambda>0$, counted with multiplicity, equals minus the winding number of the curve $\omega\mapsto\Delta(i\omega)$, $\omega\in\mathbb{R}$, around the origin.
 \end{proposition}
-}
 
 \begin{proof}
 Each $\Ah{ij}$ is the Laplace transform of a bounded function with compact support in $[0,\adag]$, hence entire, and the coefficients in~\eqref{eq:Ahat-def} are real. At $\lambda=0$, $\Ah{00}(0)=\rev{R(K^*)={}}1$, so the first product in~\eqref{eq:char} vanishes, while $G(a,0)=\mu_1a_1$ on $[a_1,\adag)$ and $\Ah{10}(0)=v$ give $a_{01}+\Ah{01}(0)=-B^*(\rev{\kappa_\varphi+\kappa_\psi}\mu_1a_1)$ and $\Delta(0)=B^*v(\rev{\kappa_\varphi+\kappa_\psi}\mu_1a_1)=K^*(\rev{\kappa_\varphi+\kappa_\psi}\mu_1a_1)$ by Theorem~\ref{thm:equilibrium}\rev{; this is positive because $\kappa_\psi,\kappa_\varphi>0$, and it equals $\ln R_0$ for the choices~\eqref{eq:choices}, for which $\kappa_\psi=\kappa_\varphi=1$ and $K^*$ is given by}~\eqref{eq:Kstar}. \rev{As $|\lambda|\to\infty$ with $\Rea\lambda\ge0$, each $\Ah{ij}(\lambda)$ tends to zero by the Riemann--Lebesgue lemma, hence $\Delta\to1$. With the closed forms~\eqref{eq:Ahat} the rate is explicit:} for $\Rea\lambda\ge0$ and $|\lambda|\to\infty$, $\Ah{00}$, $\Ah{10}$ and the $\alpha$-term of $\Ah{11}$ are $O(1/|\lambda|)$\rev{, and in} the remaining terms the growth $g(\lambda)\sim e^{\lambda a_1}/\lambda$ is compensated by the factors $e^{-\lambda a_1}$ and $e^{-\lambda a_2}$ coming from the supports, so these terms are $O(1/|\lambda|^2)$ \rev{(an explicit bound is given in~\eqref{eq:tailbound})}. The last statement is the argument principle applied on the boundary of the half-disc $\{\Rea\lambda\ge0,\ |\lambda|\le M\}$ with $M\to\infty$; the contribution of the arc vanishes because $\Delta\to1$.
