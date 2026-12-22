@@ -322,7 +322,7 @@ G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^
 \begin{equation}\label{eq:char}
 \Delta(\lambda):=\big(1-\Ah{00}(\lambda)\big)\big(1-\Ah{11}(\lambda)\big)-\Ah{10}(\lambda)\big(a_{01}+\Ah{01}(\lambda)\big)=0 ;
 \end{equation}
-\item[\rev{(b)}] \rev{if, in addition, $\psi$ and $\varphi$ are twice continuously differentiable (as are the choices~\eqref{eq:choices}), the equilibrium} $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
+\item[\rev{(b)}] \rev{the equilibrium} $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
 \end{enumerate}
 \end{theorem}
 
@@ -372,14 +372,11 @@ k_0=\Ah{10}(\lambda)\eta_0+\Ah{11}(\lambda)k_0,
 \end{equation}
 with \rev{$a_{01}$ and $\Ah{ij}$ as in the statement. Since $\eta_0=U(0)$ and $k_0=\int_0^{\adag}\gamma U$, we have $U\not\equiv0$ if and only if $(\eta_0,k_0)\neq(0,0)$, and~\eqref{eq:system} has a non-trivial solution if and only if its determinant $\Delta(\lambda)$ vanishes.}
 
-\rev{(b) The functions~\eqref{eq:Ahat-def}} are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}\rev{, so that~\eqref{eq:char} is the characteristic equation of that theory. Two facts are needed to apply the principle of linearized stability. First, the remainders of the expansions~\eqref{eq:expansion} are of second order in $k$, uniformly in age: since $\psi$ and $\varphi$ are twice continuously differentiable, Taylor's formula gives, for $|k|\le K^*/2$,
+\rev{(b) The functions~\eqref{eq:Ahat-def}} are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}\rev{, with a single size: in the notation of that chapter, $a_{00}=a_{10}=a_{11}=0$ and $a_{01}=B^*\int_0^{\adag}\partial_xb(a,K^*)\Pi(a)\dd a=-\kappa_\varphi B^*$, so that~\eqref{eq:char} is the characteristic equation (6.10) there. The hypotheses of~\cite[Theorem~6.1]{IannelliMilner2017} are the conditions (5.2)--(5.8), verified in the proof of Proposition~\ref{prop:wellposed}, and the condition (6.1): the fertility and the density-dependent part of the mortality have continuous partial derivatives with respect to the size, uniformly in age. This holds by Assumption~\ref{ass:reg}, because
 \begin{equation*}
-\begin{aligned}
-\big|\mu(a,K^*+k)-\mu(a,K^*)-\partial_x\mu(a,K^*)\,k\big|&\le\tfrac12\,C_\psi\,\mu_1(a)\,k^2,\\
-\big|b(a,K^*+k)-b(a,K^*)-\partial_xb(a,K^*)\,k\big|&\le\tfrac12\,C_\varphi\,R_0b_0(a)\,k^2,
-\end{aligned}
+\partial_xb(a,x)=R_0b_0(a)\varphi'(x),\qquad \partial_x\big(\mu_1(a)\psi(x)\big)=\mu_1(a)\psi'(x),
 \end{equation*}
-where $C_\psi$ and $C_\varphi$ are the maxima of $|\psi''|$ and $|\varphi''|$ on $[K^*/2,3K^*/2]$, and $\mu_1,b_0\in L^\infty(0,\adag)$. Second, if all the roots of $\Delta$ lie in the open left half-plane, they are bounded away from the imaginary axis. Indeed, each $\Ah{ij}$ is the Laplace transform of a bounded function with compact support in $[0,\adag]$; hence $\Delta$ is entire and, by the Riemann--Lebesgue lemma, $\Delta(\lambda)\to1$ as $|\lambda|\to\infty$ in every half-plane $\Rea\lambda\ge-c$, $c>0$. Therefore $\Delta$ has finitely many roots in each of these half-planes, so that $\sup\{\Rea\lambda:\Delta(\lambda)=0\}<0$ whenever all the roots satisfy $\Rea\lambda<0$. Under these conditions the statement follows from}~\cite[Theorem~6.1]{IannelliMilner2017}.
+with $b_0,\mu_1\in L^\infty(0,\adag)$ and $\varphi',\psi'$ continuous. Hence the statement follows from that theorem, where stability is understood in the norm of $L^1(0,\adag)$.}
 \end{proof}
 
 Equation~\eqref{eq:char} is transcendental, combining exponentials of $\lambda$ with the confluent hypergeometric function in~\eqref{eq:IS}, and its roots cannot be found in closed form\rev{, so that we have no analytical criterion for the sign of their real parts. In the next section we therefore study the stability of $p^*$ numerically.}
