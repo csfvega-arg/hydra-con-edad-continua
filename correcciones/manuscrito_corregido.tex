@@ -290,14 +290,14 @@ $K^*$ and the occupancies do not depend on the weights (Remark~\ref{rem:Kstar}),
 %=====================================================================
 
 {\color{blue}
-Let $R_0>1$, let $(p^*,K^*,B^*)$ be the non-trivial equilibrium of Theorem~\ref{thm:equilibrium}, and write $\Pi(a):=\pi(a,K^*)$. We set $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$. At first order in $k$,
+Let $R_0>1$, let $(p^*,K^*,B^*)$ be the non-trivial equilibrium of Theorem~\ref{thm:equilibrium}, and write $\Pi(a):=\pi(a,K^*)$. We set $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$. Since $\psi$ and $\varphi$ are continuously differentiable, as $k\to0$ we have, uniformly in $a$,
 \begin{equation}\label{eq:expansion}
 \begin{aligned}
-\mu(a,K)&=\mu(a,K^*)+\partial_x\mu(a,K^*)\,k, &\qquad \partial_x\mu(a,K^*)&=\psi'(K^*)\,\mu_1(a)=:\kappa_\psi\,\mu_1(a),\\
-b(a,K)&=b(a,K^*)+\partial_xb(a,K^*)\,k, &\qquad \partial_xb(a,K^*)&=\frac{\varphi'(K^*)}{\varphi(K^*)}\,b(a,K^*)=:-\kappa_\varphi\,b(a,K^*),
+\mu(a,K)&=\mu(a,K^*)+\partial_x\mu(a,K^*)\,k+o(k), &\qquad \partial_x\mu(a,K^*)&=\psi'(K^*)\,\mu_1(a)=:\kappa_\psi\,\mu_1(a),\\
+b(a,K)&=b(a,K^*)+\partial_xb(a,K^*)\,k+o(k), &\qquad \partial_xb(a,K^*)&=\frac{\varphi'(K^*)}{\varphi(K^*)}\,b(a,K^*)=:-\kappa_\varphi\,b(a,K^*),
 \end{aligned}
 \end{equation}
-where $\kappa_\psi=\psi'(K^*)>0$ and $\kappa_\varphi=-\varphi'(K^*)/\varphi(K^*)>0$ by Assumption~\ref{ass:mono}. Keeping first-order terms in~\eqref{eq:model}, we obtain the linearized problem
+where $\kappa_\psi=\psi'(K^*)>0$ and $\kappa_\varphi=-\varphi'(K^*)/\varphi(K^*)>0$ by Assumption~\ref{ass:mono}. Substituting into~\eqref{eq:model} and keeping only the terms of first order in $(u,\eta,k)$, we obtain the linearized problem
 \begin{equation}\label{eq:lin}
 \begin{aligned}
 &u_t+u_a+\mu(a,K^*)u=-\kappa_\psi\,\mu_1(a)\,p^*(a)\,k(t),\\
