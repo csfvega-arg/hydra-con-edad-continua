@@ -289,61 +289,62 @@ $K^*$ and the occupancies do not depend on the weights (Remark~\ref{rem:Kstar}),
 \section{\rev{Equilibrium: local stability and characteristic equation}}\label{sec:linear}
 %=====================================================================
 
+Let $R_0>1$\rev{, let $(p^*,K^*,B^*)$ be the non-trivial equilibrium of Theorem~\ref{thm:equilibrium},} and write $\Pi(a):=\pi(a,K^*)$. \rev{We set} $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$. \rev{Since $\psi$ and $\varphi$ are continuously differentiable, as $k\to0$ we have, uniformly in $a$,}
 {\color{blue}
-Let $R_0>1$, let $(p^*,K^*,B^*)$ be the non-trivial equilibrium of Theorem~\ref{thm:equilibrium}, and write $\Pi(a):=\pi(a,K^*)$. We set $p=p^*+u$, $B=B^*+\eta$ and $K=K^*+k$. Since $\psi$ and $\varphi$ are continuously differentiable, as $k\to0$ we have, uniformly in $a$,
 \begin{equation}\label{eq:expansion}
 \begin{aligned}
 \mu(a,K)&=\mu(a,K^*)+\partial_x\mu(a,K^*)\,k+o(k), &\qquad \partial_x\mu(a,K^*)&=\psi'(K^*)\,\mu_1(a)=:\kappa_\psi\,\mu_1(a),\\
 b(a,K)&=b(a,K^*)+\partial_xb(a,K^*)\,k+o(k), &\qquad \partial_xb(a,K^*)&=\frac{\varphi'(K^*)}{\varphi(K^*)}\,b(a,K^*)=:-\kappa_\varphi\,b(a,K^*),
 \end{aligned}
 \end{equation}
-where $\kappa_\psi=\psi'(K^*)>0$ and $\kappa_\varphi=-\varphi'(K^*)/\varphi(K^*)>0$ by Assumption~\ref{ass:mono}. Substituting into~\eqref{eq:model} and keeping only the terms of first order in $(u,\eta,k)$, we obtain the linearized problem
+where $\kappa_\psi=\psi'(K^*)>0$ and $\kappa_\varphi=-\varphi'(K^*)/\varphi(K^*)>0$ by Assumption~\ref{ass:mono}. Substituting into~\eqref{eq:model} and keeping only the terms of first order in $(u,\eta,k)$,} we obtain \rev{the linearized problem}
 \begin{equation}\label{eq:lin}
 \begin{aligned}
-&u_t+u_a+\mu(a,K^*)u=-\kappa_\psi\,\mu_1(a)\,p^*(a)\,k(t),\\
-&\eta(t)=u(0,t)=\int_0^{\adag}b(a,K^*)u(a,t)\dd a-\kappa_\varphi B^*\,k(t),\qquad
+&u_t+u_a+\mu(a,K^*)u=-\rev{\kappa_\psi\,}\mu_1(a)\,p^*(a)\,k(t),\\
+&\eta(t)=u(0,t)=\int_0^{\adag}b(a,K^*)u(a,t)\dd a-\rev{\kappa_\varphi B^*}\,k(t),\qquad
 k(t)=\int_0^{\adag}\gamma(a)u(a,t)\dd a,
 \end{aligned}
 \end{equation}
-where we used $\int_0^{\adag}\partial_xb(a,K^*)p^*(a)\dd a=-\kappa_\varphi B^*R(K^*)=-\kappa_\varphi B^*$. Thus the feedback functions enter the linearization only through the equilibrium itself and the two numbers $\kappa_\psi$ and $\kappa_\varphi$, and no particular form of $\psi$ and $\varphi$ is needed at this stage; for the choices~\eqref{eq:choices}, $\kappa_\psi=\kappa_\varphi=1$. We also write
+where we used $\int_0^{\adag}\partial_xb(a,K^*)p^*(a)\dd a=-\rev{\kappa_\varphi} B^*R(K^*)=-\rev{\kappa_\varphi} B^*$. \rev{Thus the feedback functions enter the linearization only through the equilibrium itself and the two numbers $\kappa_\psi$ and $\kappa_\varphi$, and no particular form of $\psi$ and $\varphi$ is needed at this stage; for the choices~\eqref{eq:choices}, $\kappa_\psi=\kappa_\varphi=1$. We also write}
 \begin{equation}\label{eq:G}
-G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^{\lambda s}\dd s,\qquad \lambda\in\mathbb{C}.
+G(a,\lambda):=\int_0^{a}\mu_1(s)e^{\lambda s}\dd s=\mu_1\int_0^{\min\{a,a_1\}}e^{\lambda s}\dd s\rev{,\qquad \lambda\in\mathbb{C}}.
 \end{equation}
 
 \begin{theorem}\label{thm:char}
-Let Assumptions~\ref{ass:reg} and~\ref{ass:mono} hold, with the three-stage rates~\eqref{eq:baseline} and the normalization~\eqref{eq:norm}, and let $R_0>1$. Define $a_{01}:=-\kappa_\varphi B^*$ and
+\rev{Let Assumptions~\ref{ass:reg} and~\ref{ass:mono} hold, with the three-stage rates~\eqref{eq:baseline} and the normalization~\eqref{eq:norm}, and let $R_0>1$. Define $a_{01}:=-\kappa_\varphi B^*$ and}
 \begin{equation}\label{eq:Ahat-def}
 \begin{aligned}
 \Ah{00}(\lambda)&=\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)\dd a, &
-\Ah{01}(\lambda)&=-\kappa_\psi B^*\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)G(a,\lambda)\dd a,\\
+\Ah{01}(\lambda)&=-\rev{\kappa_\psi} B^*\int_0^{\adag}e^{-\lambda a}b(a,K^*)\Pi(a)G(a,\lambda)\dd a,\\
 \Ah{10}(\lambda)&=\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)\dd a, &
-\Ah{11}(\lambda)&=-\kappa_\psi B^*\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)G(a,\lambda)\dd a .
+\Ah{11}(\lambda)&=-\rev{\kappa_\psi} B^*\int_0^{\adag}e^{-\lambda a}\gamma(a)\Pi(a)G(a,\lambda)\dd a .
 \end{aligned}
 \end{equation}
-Then:
+\rev{Then:}
 \begin{enumerate}
-\item[(a)] the linearized problem~\eqref{eq:lin} has a non-trivial solution of the form $u(a,t)=e^{\lambda t}U(a)$, with $\lambda\in\mathbb{C}$, if and only if $\lambda$ is a root of the characteristic equation
+\item[\rev{(a)}] \rev{the linearized problem~\eqref{eq:lin} has a non-trivial solution of the form $u(a,t)=e^{\lambda t}U(a)$, with $\lambda\in\mathbb{C}$, if and only if} $\lambda$ is a root of the characteristic equation
 \begin{equation}\label{eq:char}
 \Delta(\lambda):=\big(1-\Ah{00}(\lambda)\big)\big(1-\Ah{11}(\lambda)\big)-\Ah{10}(\lambda)\big(a_{01}+\Ah{01}(\lambda)\big)=0 ;
 \end{equation}
-\item[(b)] if, in addition, $\psi$ and $\varphi$ are twice continuously differentiable (as are the choices~\eqref{eq:choices}), the equilibrium $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
+\item[\rev{(b)}] \rev{if, in addition, $\psi$ and $\varphi$ are twice continuously differentiable (as are the choices~\eqref{eq:choices}), the equilibrium} $p^*$ is locally asymptotically stable if all roots of~\eqref{eq:char} satisfy $\Rea\lambda<0$, and unstable if some root has $\Rea\lambda>0$.
 \end{enumerate}
 \end{theorem}
 
+{\color{blue}
 The proof is given at the end of this section. Its main line is the following. Solving the first equation of~\eqref{eq:lin} for $u=e^{\lambda t}U(a)$ expresses $U$ in terms of the two numbers $\eta_0=U(0)$ and $k_0=\int_0^{\adag}\gamma U$; the birth and size conditions then become a homogeneous $2\times2$ linear system for $(\eta_0,k_0)$, whose determinant is $\Delta(\lambda)$. The functions $\Ah{ij}$ are the Laplace transforms of the kernels $A_{ij}$ of the general linearization in~\cite[Chapter~6]{IannelliMilner2017}, and (b) is the corresponding principle of linearized stability~\cite[Theorem~6.1]{IannelliMilner2017}.
 
 A first consequence is that a common rescaling of the weights does not change the roots of~\eqref{eq:char}, and therefore does not change the stability of $p^*$.
+}
 
 \begin{corollary}\label{prop:scaling}
 For every $c>0$, the characteristic function $\Delta$ is unchanged when $(\alpha,\beta,\rho)$ is replaced by $(c\alpha,c\beta,c\rho)$. Hence the stability of $p^*$ depends on the weights only through their ratios; when $\beta>0$, only through $\alpha/\beta$ and $\rho/\beta$.
 \end{corollary}
-}
 
 \begin{proof}
 By Proposition~\ref{prop:scaling-eq}, $B^*$ is divided by $c$, while \rev{$K^*$,} $m$ and $\Pi$ \rev{(and hence $\kappa_\psi$ and $\kappa_\varphi$)} are unchanged. Therefore $\Ah{00}$ is unchanged, $\Ah{10}$ is multiplied by $c$, $\Ah{11}$ (which is proportional to $B^*\gamma$) is unchanged, and $a_{01}+\Ah{01}$ (proportional to $B^*$) is divided by $c$. The product $\Ah{10}(a_{01}+\Ah{01})$, and hence $\Delta$, is unchanged.
 \end{proof}
 
-\paragraph{Closed forms.} \rev{From now on we use the choices~\eqref{eq:choices}, so that $\kappa_\psi=\kappa_\varphi=1$ and $a_{01}=-B^*$. The explicit form of $\psi$ and $\varphi$ is not needed for the linearization itself, but it gives $K^*$, and with it $m$, $B^*$ and $\Pi$, in closed form as functions of $R_0$ (Lemma~\ref{lem:R}), so that the characteristic equation can be evaluated explicitly.} Let
+\paragraph{Closed forms.} \leavevmode\rev{From now on we use the choices~\eqref{eq:choices}, so that $\kappa_\psi=\kappa_\varphi=1$ and $a_{01}=-B^*$. The explicit form of $\psi$ and $\varphi$ is not needed for the linearization itself, but it gives $K^*$, and with it $m$, $B^*$ and $\Pi$, in closed form as functions of $R_0$ (Lemma~\ref{lem:R}), so that the characteristic equation can be evaluated explicitly.} Let
 \begin{equation}\label{eq:aux}
 E(\lambda)=e^{-(\lambda+m)a_1},\qquad F(\lambda)=\frac{1-e^{-(\lambda+\mu_a)h}}{\lambda+\mu_a},\qquad g(\lambda)=\frac{e^{\lambda a_1}-1}{\lambda},\qquad c_S=e^{-ma_1-\mu_ah},
 \end{equation}
